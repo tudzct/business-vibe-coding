@@ -29,11 +29,38 @@ def select_dataset(version: str) -> Path:
     return candidate
 
 
-def normalize_uc(value: str) -> str:
+def _parse_uc_number(value: str) -> int:
     match = re.search(r"(?i)uc[-_ ]*0*(\d{1,3})", value)
     if not match:
         raise ValueError(f"Cannot identify the UC from: {value}")
-    return f"UC-{int(match.group(1)):03d}"
+    return int(match.group(1))
+
+
+def normalize_uc(value: str) -> str:
+    return f"UC-{_parse_uc_number(value):02d}"
+
+
+def _source_uc_id(entry: dict, num: int) -> str:
+    source_uc = entry.get("source_uc")
+    if isinstance(source_uc, str) and source_uc.strip():
+        source_path = (ROOT / source_uc).resolve()
+        if source_path.is_relative_to(ROOT.resolve()) and source_path.is_file():
+            text = source_path.read_text(encoding="utf-8")
+            match = re.search(r"(?m)^uc_id:\s*([A-Za-z0-9_-]+)\s*$", text)
+            if match:
+                return match.group(1).upper()
+    return f"UC-{num:02d}"
+
+
+def resolve_uc_entry(manifest: dict, value: str) -> tuple[str, str, dict]:
+    """Resolve a UC ID or path to (canonical_uc_id, manifest_key, manifest_entry)."""
+    num = _parse_uc_number(value)
+    use_cases = manifest.get("use_cases") or {}
+    for candidate in (f"UC-{num:02d}", f"UC-{num:03d}", f"UC-{num}"):
+        entry = use_cases.get(candidate)
+        if entry is not None:
+            return _source_uc_id(entry, num), candidate, entry
+    raise ValueError(f"UC-{num:02d} (or UC-{num:03d}) is not in the manifest")
 
 
 def digest(path: Path) -> str:
@@ -107,16 +134,20 @@ def main() -> int:
     if not args.target:
         parser.error("target or --validate-all is required")
     try:
-        key = normalize_uc(args.target)
+        uc_id, manifest_key, entry = resolve_uc_entry(manifest, args.target)
     except ValueError as error:
         print(json.dumps({"error": str(error)}, ensure_ascii=False), file=sys.stderr)
         return 2
-    entry = manifest["use_cases"].get(key)
-    if entry is None:
-        print(json.dumps({"error": f"{key} is not in the manifest"}, ensure_ascii=False), file=sys.stderr)
-        return 2
     node = manifest["nodes"].get(entry["node_id"]) if entry["node_id"] else None
-    output = {"uc_id": key, "status": entry["status"], "dataset_id": manifest["dataset_id"], "node_id": entry["node_id"], "integrity_ok": integrity_ok}
+    output = {
+        "uc_id": uc_id,
+        "manifest_uc_key": manifest_key,
+        "source_uc": entry.get("source_uc"),
+        "status": entry["status"],
+        "dataset_id": manifest["dataset_id"],
+        "node_id": entry["node_id"],
+        "integrity_ok": integrity_ok,
+    }
     if node:
         output.update({"frame_name": node["frame_name"], "snapshot_dir": str(dataset / node["snapshot_dir"]) if node["snapshot_dir"] else None})
     print(json.dumps(output, ensure_ascii=False, indent=2))

@@ -6,7 +6,7 @@ import json
 import sys
 from pathlib import Path
 
-from metrics_contract import ROOT, digest, epoch, require, validate_canonical_path, writable, validate_metrics
+from metrics_contract import ROOT, current_source_revision, digest, epoch, require, validate_canonical_path, writable, validate_metrics
 from validate_experiment_configuration import (configured_business_rule_baseline, frozen_uc_api_ids,
                                                 read_configuration_json as read_json, validate)
 from flow_baseline_contract import validate_baseline as validate_flow_baseline
@@ -210,6 +210,7 @@ def preflight(uc_id, configuration=None, run_id=None, run_json=None,
     require(digest(path.read_bytes()) == checksum, "configuration changed during preflight")
     require(digest(canonical_path.read_bytes()) == canonical_checksum, "Canonical Run JSON changed during preflight")
     result = {"status": "valid", "uc_id": uc_id, "run_id": assignment["run_id"],
+            "source_revision": current_source_revision(),
             "experiment_configuration": {"artifact": path.relative_to(ROOT).as_posix(),
                                          "configuration_id": data["configuration_id"], "checksum": checksum,
                                          "comparison_group_id": data["comparison_group_id"],

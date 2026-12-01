@@ -27,6 +27,40 @@ def digest(raw):
     return "sha256:" + hashlib.sha256(raw).hexdigest()
 
 
+_SOURCE_SKIP_DIRS = {"node_modules", "dist", "coverage", "__pycache__", ".git", ".idea", ".vscode", ".tmp", "tmp"}
+_SOURCE_SKIP_FILES = {".DS_Store", "Thumbs.db"}
+
+
+def _include_source_file(name):
+    if name in _SOURCE_SKIP_FILES:
+        return False
+    if (name == ".env" or name.startswith(".env.")) and name != ".env.example":
+        return False
+    if name.endswith((".local", ".tsbuildinfo", ".log", ".pyc", ".pyo", ".pyd", ".swp", ".swo", ".tmp")):
+        return False
+    return True
+
+
+def current_source_revision(source_root=None):
+    base = writable(source_root or (ROOT / "finalsource"))
+    require(base.is_dir(), f"missing application source directory: {base}")
+    files = []
+    for dirpath, dirnames, filenames in os.walk(base):
+        dirnames[:] = sorted(d for d in dirnames if d not in _SOURCE_SKIP_DIRS)
+        current_dir = Path(dirpath)
+        for fname in sorted(filenames):
+            if _include_source_file(fname):
+                files.append(current_dir / fname)
+    hasher = hashlib.sha256()
+    for file_path in sorted(files, key=lambda p: p.relative_to(base).as_posix()):
+        rel = file_path.relative_to(base).as_posix()
+        hasher.update(rel.encode("utf-8"))
+        hasher.update(b"\0")
+        hasher.update(file_path.read_bytes())
+        hasher.update(b"\0")
+    return "sha256:" + hasher.hexdigest()
+
+
 def read_json(path):
     return json.loads(Path(path).read_text(encoding="utf-8-sig"))
 

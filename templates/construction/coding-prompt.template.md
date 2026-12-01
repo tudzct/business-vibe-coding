@@ -29,7 +29,7 @@ Use the information obtained from these sources to follow every instruction belo
 3. **Prompt B (Figma reading & inline embedding):**
    - Inspect the checksum-valid frozen Figma dataset to identify all frames relevant to the active use case using the UC name, purpose, application-user actions, screen titles, visible UI text, and semantically related terms.
    - If relevant frames cannot be identified unambiguously, stop during prompt generation and report the matching candidates instead of selecting/inventing a frame or emitting an incomplete prompt.
-   - Extract and embed all target frame metadata (frame names, node IDs, native-design SHA-256 hashes), viewport scope (desktop-only vs. responsive per UC), layout dimensions, design tokens, component/modal/menu/fallback states, exact copy, and inline `<svg>...</svg>` markup (or CSS/HTML equivalents) directly into Prompt B. Never instruct downstream source generation to read or copy files from `resource/figma-design-dataset/...`.
+   - Extract and embed all target frame metadata (frame names, node IDs, native-design SHA-256 hashes), viewport scope (desktop-only vs. responsive per UC), layout dimensions, design tokens, component/modal/menu/fallback states, exact copy, and deduplicated inline `<svg>...</svg>` markup (indexed by asset SHA-256 and mapped to each frame/control) plus CSS/HTML equivalents for any raster `image/png` fills directly into Prompt B. Use `.codex/skills/resolve-figma-design-dataset/scripts/extract_uc_design.py` when extracting multi-frame datasets. Never instruct downstream source generation to read or copy files from `resource/figma-design-dataset/...`.
 4. **Cleanup when completing the coding prompt (MANDATORY):**
    - Delete ALL prompt-filling instructions once the coding prompt is completed, including:
      - this entire `## Instruction for Prompts A-D` section;
@@ -91,7 +91,7 @@ The component MUST display:
 
 **Component & State Specifications:** `[EXACT COPY, PLACEHOLDERS, ENABLED/DISABLED/MUTED/ACTIVE/LOADING/MODAL/MENU STATES, AND FALLBACK TREATMENTS]`
 
-**Embedded Inline SVG Assets:** `[INLINE <svg>...</svg> MARKUP FOR EVERY ICON/GRAPHIC EXTRACTED FROM ASSET-MAP / ASSETS, OR PURE CSS EQUIVALENTS]`
+**Embedded Inline SVG Assets:** `[DEDUPLICATED INLINE <svg>...</svg> MARKUP KEYED BY ASSET SHA-256 FOR EVERY NATIVE REFERENCED ICON/GRAPHIC AND ITS FRAME/CONTROL MAPPING, PLUS CSS/HTML FALLBACKS FOR ANY RASTER PNG ASSETS]`
 
 ### Implementation Requirements
 

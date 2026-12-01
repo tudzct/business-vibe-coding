@@ -4,7 +4,7 @@
   "status": "Frozen",
   "uc_id": "UC-01",
   "use_case_path": "docs/01-inception/use-cases/uc-01-review-join-preview-and-permissions.md",
-  "use_case_sha256": "sha256:3b4e88ba9688d0353f14e50d646d5a0b7afe6e06e6d593d8c70a75331f47992e",
+  "use_case_sha256": "sha256:e4a5da5526b0c821e8aaff4dbb6c588fe583ff86340b8622891ba91218e89993",
   "ordered_flow_ids": [
     "BF-1",
     "AF-1",

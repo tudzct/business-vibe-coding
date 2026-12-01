@@ -16,9 +16,11 @@ Never start a generation timer merely because a request arrived or a phase remai
 Resolve an available Python executable first; do not assume python/python3 is on PATH. Substitute it for <python-executable> (PowerShell: & '<absolute-python-path>' ...).
 
 ```text
-<python-executable> .codex/scripts/capture_timestamp.py --run-json <canonical.json> --phase prompt_generation --event start --segment-id prompt-001 --source-revision sha256:<actual-64-hex>
-<python-executable> .codex/scripts/capture_timestamp.py --run-json <canonical.json> --phase prompt_generation --event end --segment-id prompt-001 --source-revision sha256:<actual-64-hex>
+<python-executable> .codex/scripts/capture_timestamp.py --run-json <canonical.json> --phase prompt_generation --event start --segment-id prompt-001 --source-revision <source-revision-or-auto>
+<python-executable> .codex/scripts/capture_timestamp.py --run-json <canonical.json> --phase prompt_generation --event end --segment-id prompt-001 --source-revision <source-revision-or-auto>
 ```
+
+Pass the `sha256:<64-hex>` `source_revision` emitted by `preflight_configuration.py` or an active handoff, or omit `--source-revision` (or pass `auto`) so `capture_timestamp.py` computes the deterministic SHA-256 of the current `finalsource/` tree directly.
 
 For complete bug-fixing prompt generation, pass `--phase sub_prompt_generation`. For the complete source-correction invocation, pass `--phase repair`. Each phase has one START/END pair and one unique segment ID. The Sub-prompt Generation pair encloses the complete prompt set. The Repair pair encloses all correction rounds and subordinate verification in that invocation. Preserve failed/blocked canonical round records, but never create timing/token splits by prompt, defect or round.
 

@@ -7,8 +7,15 @@ import sys
 from datetime import datetime
 from pathlib import Path
 
-from metrics_contract import (CORE, AUX, TIMING_PROTOCOL, context, journal, require, run_lock, save_journal)
+from metrics_contract import (CORE, AUX, TIMING_PROTOCOL, context, current_source_revision, journal, require, run_lock, save_journal)
 from rollout_contract import analyze_session, classified_phase, find_turn
+
+
+def resolve_source_revision(raw_value):
+    if raw_value is None or raw_value.strip().lower() in {"", "auto"}:
+        return current_source_revision()
+    require(re.fullmatch(r"sha256:[0-9a-fA-F]{64}", raw_value), "source revision needs full SHA-256")
+    return raw_value.lower()
 
 
 def main():
@@ -17,7 +24,8 @@ def main():
     parser.add_argument("--phase", choices=CORE + AUX, required=True)
     parser.add_argument("--event", choices=("start", "end", "abandon"), required=True)
     parser.add_argument("--segment-id", required=True)
-    parser.add_argument("--source-revision", required=True)
+    parser.add_argument("--source-revision", default=None,
+                        help="Full sha256:<64-hex> revision, or omit/'auto' to hash current finalsource/")
     parser.add_argument("--reason", help="Required for abandoning a missing endpoint after interruption")
     args = parser.parse_args()
     _, run, folder = context(args.run_json)
@@ -25,7 +33,7 @@ def main():
         from preflight_configuration import preflight
         preflight(run["uc_id"], run_id=run["run_id"], run_json=args.run_json,
                   stage="prompt" if args.phase == "prompt_generation" else "source")
-    require(re.fullmatch(r"sha256:[0-9a-fA-F]{64}", args.source_revision), "source revision needs full SHA-256")
+    source_revision = resolve_source_revision(args.source_revision)
     session = analyze_session()
     require(session["turns"], "rollout contains no turns")
     turn = session["turns"][-1]
@@ -122,7 +130,7 @@ def main():
                  "timing_protocol": TIMING_PROTOCOL,
                  "uc_id": run["uc_id"], "run_id": run["run_id"], "session_id": session["session_id"],
                  "turn_id": turn_id, "phase": args.phase, "event": args.event,
-                 "segment_id": args.segment_id, "source_revision": args.source_revision}
+                 "segment_id": args.segment_id, "source_revision": source_revision}
         if args.event == "start":
             require(not matches, "segment ID already exists; timestamps are immutable")
             require(all("end" in s or s.get("timing_unavailable_reason") for s in segments),

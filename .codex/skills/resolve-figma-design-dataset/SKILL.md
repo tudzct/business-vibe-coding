@@ -21,7 +21,8 @@ Resolve required Figma inputs before generation START. If this subordinate opera
 ## Resolve
 
 1. Run `python3 .codex/skills/resolve-figma-design-dataset/scripts/resolve.py <UC-ID-or-path> --dataset-version <version>` from the repository root. Use the exact researcher-selected version before configuration and the pinned version afterward.
-2. If status is `complete`, use only the returned local snapshot directory, require valid checksums, and verify `resource/figma-design-dataset/CAPTURE-SPEC.md` before implementation or audit.
+2. When a UC maps to multiple `required_node_ids` or large `native-design.json` snapshots, run the execute-only extractor `python3 .codex/skills/resolve-figma-design-dataset/scripts/extract_uc_design.py <UC-ID-or-path> --dataset-version <version> --summary-only`, `--node <NODE_ID>`, and `--assets-only [--asset-slice 0:9]` to obtain checksum-verified multi-frame provenance, compact layout trees, tokens, copy, and deduplicated SVG markup without reading raw multi-hundred-KB JSON files directly.
+3. If status is `complete`, use only the returned local snapshot directory, require valid checksums, and verify `resource/figma-design-dataset/CAPTURE-SPEC.md` before implementation or audit.
 3. If status is `no-design`, record that no design is applicable; do not invent a mapping.
 4. If status is `partial-content` or `pending-rate-limit`, stop design-dependent generation and report the exact missing capture state. Refresh through the installed Figma plugin using the approved review mapping; do not fall back to a UC link.
 5. Treat two UCs mapped to one node as deliberate shared evidence. Never duplicate or mutate a snapshot per UC.
