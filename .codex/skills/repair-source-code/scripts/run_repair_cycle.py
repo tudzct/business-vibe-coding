@@ -167,6 +167,15 @@ def verification_schemas(assessment_id, defect_id):
                 "limitations", "execution_blocker_defect_ids", "flows",
                 "business_rules", "defects"
             ],
+            "limitation_example": {
+                "category": "missing_evidence",
+                "affected_targets": "<FLOW-AND-OR-BR-IDS>",
+                "reason": "<SPECIFIC-RUNTIME-LIMITATION>",
+                "impact": "<IMPACT-ON-VERIFICATION-CONCLUSION>"
+            },
+            "limitation_categories": [
+                "application", "environment", "missing_evidence", "ambiguous_cause"
+            ],
             "flow_action_example": {
                 "sequence": 1,
                 "action": "<ACTION-PERFORMED>",
@@ -243,16 +252,37 @@ def verification_flow_skeleton(flow):
     }
 
 
+def ensure_mutable_assessment(run_data, assessment_id):
+    """Reject mutations against terminal runs or already-committed Repair assessments."""
+    require(run_data.get("run_status") not in {"complete", "blocked", "stopped", "repair_declined"},
+            "terminal runs cannot modify or commit another Repair attempt")
+    require(run_data.get("repair_status") in {"not_started", "in_progress"},
+            "Repair verification cannot mutate a terminal Repair status")
+    marker = f"/evidence/{assessment_id}/"
+    for round_entry in run_data.get("repairs", []):
+        if round_entry.get("outcome") == "in_progress":
+            continue
+        for ev in round_entry.get("evidence_after", []):
+            ev_path = (ev.get("path") if isinstance(ev, dict) else str(ev or "")).replace("\\", "/")
+            require(marker not in ev_path,
+                    f"Assessment '{assessment_id}' is already committed in {round_entry.get('repair_id')}; "
+                    f"use a new assessment ID instead of overwriting committed evidence")
+    final_br = (run_data.get("business_rules") or {}).get("final") or {}
+    if final_br.get("assessment_id") == assessment_id and run_data.get("repairs"):
+        last_outcome = run_data["repairs"][-1].get("outcome")
+        if last_outcome != "in_progress":
+            raise ValueError(
+                f"Assessment '{assessment_id}' is already committed; use a new assessment ID"
+            )
+
+
 def prepare_verification(run_path, run_data, run_dir, evidence_root, assessment_id,
                          flow_ids, defect_id):
-    require(run_data.get("run_status") not in {"complete", "blocked", "stopped", "repair_declined"},
-            "terminal runs cannot prepare another Repair attempt")
+    ensure_mutable_assessment(run_data, assessment_id)
     require(run_data.get("gates", {}).get("current") == "repair",
             "Repair verification preparation requires the active Repair gate")
     require(run_data.get("repair_authorization", {}).get("approved") is True,
             "Repair verification preparation requires recorded researcher authorization")
-    require(run_data.get("repair_status") in {"not_started", "in_progress"},
-            "Repair verification may be prepared only while Repair is not started or in progress")
     initial_defects = {
         item.get("defect_id") for item in run_data.get("defects", [])
         if item.get("stage") == "initial"
@@ -543,6 +573,29 @@ def validate_verification_results(path, run_data, assessment_id, flow_ids, defec
         blocker_ids = []
     execution_blocked = bool(blocker_ids)
 
+    limitations = data.get("limitations")
+    if not isinstance(limitations, list):
+        errors.append("limitations must be an array")
+    else:
+        for lidx, limitation in enumerate(limitations):
+            llabel = f"limitations[{lidx}]"
+            if not isinstance(limitation, dict):
+                errors.append(
+                    f"{llabel} must be an object with category, affected_targets, reason, and impact"
+                )
+                continue
+            if limitation.get("category") not in {
+                "application", "environment", "missing_evidence", "ambiguous_cause"
+            }:
+                errors.append(
+                    f"{llabel}.category must be one of: "
+                    "application, environment, missing_evidence, ambiguous_cause"
+                )
+            for req_key in ("affected_targets", "reason", "impact"):
+                val = limitation.get(req_key)
+                if not (isinstance(val, str) and val.strip()):
+                    errors.append(f"{llabel}.{req_key} is required and must be a non-empty string")
+
     flows = data.get("flows")
     if not isinstance(flows, list) or [item.get("flow_id") for item in flows] != flow_ids:
         errors.append(
@@ -682,6 +735,7 @@ def main():
     if args.capture_deployment:
         require(args.verification_results is None and not args.validate_only,
                 "--capture-deployment cannot be combined with --verification-results or --validate-only")
+        ensure_mutable_assessment(run_data, assessment_id)
         deployment_path, payload = capture_deployment_evidence(evidence_root)
         print(f"Captured runtime deployment evidence: {deployment_path.relative_to(ROOT)}")
         print(json.dumps(payload, ensure_ascii=False, indent=2))
@@ -704,6 +758,8 @@ def main():
             "deployment": deployment_path.relative_to(ROOT).as_posix(),
         }, ensure_ascii=False, indent=2))
         return
+
+    ensure_mutable_assessment(run_data, assessment_id)
 
     # Source manifest
     source_dir = evidence_root / "_source"

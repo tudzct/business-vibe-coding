@@ -102,6 +102,13 @@ Allowed BR/step/terminal statuses are `correct`, `incorrect` and `not_evaluable`
 - `incorrect` requires non-empty unique `caused_by_defect_ids` and no `unavailable_reason`;
 - `not_evaluable` requires non-empty `unavailable_reason` and no `caused_by_defect_ids`.
 
+Each entry in `limitations` (keep `[]` when all Flows and BRs are verified directly) MUST be an object with:
+
+- `category`: one of `application`, `environment`, `missing_evidence`, `ambiguous_cause`;
+- `affected_targets`: non-empty string listing affected Flow/BR IDs;
+- `reason`: non-empty string explaining why runtime observation was limited;
+- `impact`: non-empty string describing the impact on verification conclusions.
+
 The assembler validates identities, frozen inventories, evidence existence and hashes; it never supplies a successful default.
 
 For a ready runtime, every Flow uses a unique observation ID and its evidence files stay under `<assessment-id>/<observation-id>/`. The first action covers `entry`; when `entry_kind` is `ui`, that action includes evidence with `kind: ui`. The last action covers `terminal_outcome`, every recorded step target is linked to an actual action, and every Alternative or Exception Flow includes an observed `branch` target in its action sequence.
