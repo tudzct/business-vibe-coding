@@ -17,20 +17,33 @@ from flow_summary import refresh_summary
 OBSERVATION_STATUSES = {"correct", "incorrect", "not_evaluable"}
 DEFECT_CATEGORIES = {"business_rule", "flow", "technical", "ui"}
 DEFECT_STATUSES = {"open", "resolved"}
+REPAIRABLE_SOURCE_ROOT = (ROOT / "finalsource").resolve()
+SHA256_RE = re.compile(r"sha256:[0-9a-f]{64}")
 
 
-def validate_evidence(item):
+def is_repairable_source_path(path):
+    """Return True when a resolved path lives inside the mutable application source tree."""
+    return path.resolve().is_relative_to(REPAIRABLE_SOURCE_ROOT)
+
+
+def validate_evidence(item, allow_repairable_source=False):
     if isinstance(item, str):
         item = {"path": item}
     require(isinstance(item, dict) and nonempty(item.get("path")), "evidence path required")
     path = writable(ROOT / item["path"])
     require(path.is_file(), f"missing evidence: {item['path']}")
-    raw = path.read_bytes()
     expected = item.get("sha256")
     if expected:
-        actual = digest(raw)
-        normalized = digest(raw.replace(b"\r\n", b"\n"))
-        require(expected in (actual, normalized), f"changed evidence: {item['path']}")
+        # Application source files under finalsource/ are mutated by Repair; keep their
+        # recorded initial sha256 well-formed without locking live disk bytes.
+        if allow_repairable_source and is_repairable_source_path(path):
+            require(isinstance(expected, str) and SHA256_RE.fullmatch(expected),
+                    f"invalid evidence sha256: {item['path']}")
+        else:
+            raw = path.read_bytes()
+            actual = digest(raw)
+            normalized = digest(raw.replace(b"\r\n", b"\n"))
+            require(expected in (actual, normalized), f"changed evidence: {item['path']}")
     return path
 
 
@@ -93,7 +106,7 @@ def validate_defects(run, stage=None, source_revision=None, ordered_flow_ids=Non
         evidence = defect.get("evidence")
         require(isinstance(evidence, list) and evidence, f"{label} needs evidence")
         for ref in evidence:
-            validate_evidence(ref)
+            validate_evidence(ref, allow_repairable_source=True)
             require(ref.get("source_revision") == revision, f"{label} evidence source revision mismatch")
         if (stage is None or defect["stage"] == stage) and (
                 source_revision is None or revision == source_revision):

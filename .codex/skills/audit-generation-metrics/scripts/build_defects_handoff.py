@@ -378,8 +378,12 @@ def enriched_evidence(reference, annotation):
     raw = path.read_bytes()
     expected = reference.get("sha256")
     if expected:
-        require(expected in (digest(raw), digest(raw.replace(b"\r\n", b"\n"))),
-                f"changed evidence: {relative}")
+        if path.resolve().is_relative_to((ROOT / "finalsource").resolve()):
+            require(isinstance(expected, str) and HASH.fullmatch(expected),
+                    f"invalid evidence sha256: {relative}")
+        else:
+            require(expected in (digest(raw), digest(raw.replace(b"\r\n", b"\n"))),
+                    f"changed evidence: {relative}")
     start, end = annotation["line_start"], annotation["line_end"]
     return {
         "source_file": safe_relative(annotation["source_file"], "evidence.source_file"),
