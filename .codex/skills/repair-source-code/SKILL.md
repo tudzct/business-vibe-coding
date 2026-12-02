@@ -54,7 +54,7 @@ To guarantee seamless, fully autonomous execution without human operator interru
    - A recoverable validation failure or audit script adjustment must not close the Repair timing interval, leave Repair `in_progress`, set a premature terminal Repair status or return mid-way to the operator. Close timing only after every fixed defect is processed and Repair is `completed`, `unresolved`, or truly `blocked` by an external authority/input condition.
    - If the current defect remains unresolved after attempt N, use the verifier result only to decide that the same fixed target requires another attempt. Technical diagnostics may explain why the current implementation failed, but they must not add or rewrite requirements. Derive attempt N+1's strategy from the same fixed sub-prompt and then-current source and proceed without pausing.
 6. **Hard Turn-Exit Gate & Pre-END Guard**:
-   - **Pre-END Guard**: Never run `capture_timestamp.py --phase repair --event end` while `repair_status` is `in_progress`, while any defect in `repairs/` remains uncommitted, or before `validate_repair_rounds.py --final` exits `0`. Any missing flow/step/BR/evidence reported by `--populate`, `--validate-only`, `run_repair_cycle.py`, or `validate_repair_rounds.py --final` is recoverable in this turn: expand `audit_runtime.cjs`, re-run it, re-populate, and continue processing all remaining defects sequentially with zero interim text.
+   - **Pre-END Guard**: Never run `capture_timestamp.py --phase repair --event end` while `repair_status` is `in_progress`, while any defect in `repairs/` remains uncommitted, or before `validate_repair_rounds.py --final` exits `0` (`capture_timestamp.py` enforces final Repair validation before recording END). Any missing flow/step/BR/evidence reported by `--populate`, `--validate-only`, `run_repair_cycle.py`, or `validate_repair_rounds.py --final` is recoverable in this turn: expand `audit_runtime.cjs`, re-run it, re-populate, and continue processing all remaining defects sequentially with zero interim text. Committed `evidence/<assessment-id>/` directories are sealed read-only upon commit and `--populate` rejects committed `assessment_id`s—never re-run `audit_runtime.cjs` or `--populate` against an already-committed attempt.
    - You are **ONLY** permitted to output a final response to the operator after ALL four of the following terminal steps have been executed sequentially and verified passing in this turn:
      1. `python -B .codex/skills/repair-source-code/scripts/run_repair_cycle.py` has committed terminal results (`completed`, `unresolved`, or `blocked`) for all defects in `repairs/`;
      2. `python -B .codex/skills/repair-source-code/scripts/validate_repair_rounds.py --run-json <canonical.json> --prompt-dir <repair-prompt-directory> --final` exits `0` (PASS);
@@ -103,6 +103,12 @@ async function main() {
   const baseUrl = process.env.APP_URL || resolveServiceUrl("frontend", 8080);
   const evidenceRoot = process.argv[2]; // docs/02-construction/implementation/<UC-ID>/runs/<RUN-ID>/flow-accuracy/evidence/<assessment-id>
   if (!evidenceRoot) throw new Error("Usage: node audit_runtime.cjs <assessment-evidence-dir>");
+  for (const sealedFile of [path.join(evidenceRoot, "_runtime", "audit-summary.json"), path.join(evidenceRoot, "verification-results.json")]) {
+    if (fs.existsSync(sealedFile)) {
+      try { fs.accessSync(sealedFile, fs.constants.W_OK); }
+      catch { throw new Error(`Refusing to overwrite sealed/committed evidence: ${sealedFile}`); }
+    }
+  }
 
   const plan = JSON.parse(fs.readFileSync(path.join(evidenceRoot, "verification-plan.json"), "utf8"));
   const summary = {

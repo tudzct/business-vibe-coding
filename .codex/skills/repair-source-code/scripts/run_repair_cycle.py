@@ -6,6 +6,7 @@ import hashlib
 import json
 import os
 import re
+import stat
 import subprocess
 import sys
 import tempfile
@@ -780,6 +781,17 @@ def populate_verification_results(plan_path, results_path, summary_path, now_iso
     return results_path
 
 
+def seal_committed_evidence(evidence_root):
+    """Mark all files inside a committed evidence directory read-only to prevent post-commit mutation."""
+    if not evidence_root.is_dir():
+        return
+    readonly_mode = stat.S_IREAD | stat.S_IRGRP | stat.S_IROTH
+    for path in evidence_root.rglob("*"):
+        if path.is_file():
+            current_mode = path.stat().st_mode
+            os.chmod(path, (current_mode & ~0o222) | readonly_mode)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--run-json", type=Path, required=True)
@@ -843,6 +855,7 @@ def main():
                     else evidence_root / "verification-results.json")
     deployment_path = evidence_root / "_runtime" / "deployment.json"
     if args.populate:
+        ensure_mutable_assessment(run_data, assessment_id)
         summary_path = (args.audit_summary.resolve() if args.audit_summary
                         else evidence_root / "_runtime" / "audit-summary.json")
         populate_verification_results(
@@ -914,6 +927,7 @@ def main():
         if not result_md_path.exists():
             atomic_write(result_md_path, flow_markdown(flow_result), raw=True)
         atomic_write(run_path, candidate_run)
+        seal_committed_evidence(evidence_root)
 
     print("4. Flow assessment validated and integrated:",
           json.dumps(flow_summary, ensure_ascii=False))

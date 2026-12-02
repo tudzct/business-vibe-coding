@@ -62,6 +62,12 @@ def main():
                 else:
                     require(run.get("repair_rounds_completed", 0) > 0,
                             "completed or unresolved Repair requires at least one recorded attempt before END")
+                if repair_status != "blocked" or run.get("repairs"):
+                    repair_scripts = Path(__file__).resolve().parents[1] / "skills/repair-source-code/scripts"
+                    if str(repair_scripts) not in sys.path:
+                        sys.path.insert(0, str(repair_scripts))
+                    from validate_repair_rounds import validate_data as validate_repair_data
+                    validate_repair_data(run, folder / "repairs", final=True)
         require(state["workflow_status"] == "open", "workflow is finalized")
         require(state["session_id"] in (None, session["session_id"]), "session identity mismatch")
         state["session_id"] = session["session_id"]
