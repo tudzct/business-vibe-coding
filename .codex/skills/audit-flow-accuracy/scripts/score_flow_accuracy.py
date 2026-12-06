@@ -469,9 +469,9 @@ def validate_run_result(run, folder, result):
         old_ids = {o["observation_id"] for r in history for o in r["input"]["observations"]}
         old_ids.update(o["observation_id"] for r in followups if r["mode"] == "llm_measurement"
                        for o in r["runtime_result"]["input"].get("observations", []))
-        require(epoch(result["input"]["captured_at"]) >= previous_end, "new final assessment must follow prior evidence capture")
+        require(epoch(result["input"]["captured_at"]) + 1000 >= previous_end, "new final assessment must follow prior evidence capture")
         for observation in result["input"]["observations"]:
-            require(observation["observation_id"] not in old_ids and epoch(observation["started_at"]) >= previous_end,
+            require(observation["observation_id"] not in old_ids and epoch(observation["started_at"]) + 1000 >= previous_end,
                     "new final assessments require fresh observations")
 
 

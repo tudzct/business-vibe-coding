@@ -1,8 +1,8 @@
 # Explicit post-turn selection
 
-Use one measured workflow task/session per UC/run. An independent initial-audit context is outside this selection. All commands are run from the repository. Resolve a real canonical run path; the shared helper resolves the active rollout internally by environment identity and uses the newest rollout only as the one-active-chat fallback. The canonical JSON must exist with `uc_id` and `run_id` before opening prompt metrics; use the configured run identity. This Draft bookkeeping does not activate source generation.
+A measured workflow run may span one or multiple Codex chat sessions across days as long as phases execute in order. An independent initial-audit context is outside this selection. All commands are run from the repository. Resolve a real canonical run path; the shared helper merges any previously recorded run sessions from `phase-ledger.json` with the active rollout. The canonical JSON must exist with `uc_id` and `run_id` before opening prompt metrics; use the configured run identity. This Draft bookkeeping does not activate source generation.
 
-Inspect turns and extract turn IDs by running `scripts/measure_uc_tokens.py list`. Prepare a private temporary selection JSON; rollout paths are neither supplied nor stored:
+Inspect turns and extract turn IDs by running `scripts/measure_uc_tokens.py list --run-json <canonical.json>` (omitting `--run-json` inspects only the active session). Prepare a private temporary selection JSON; rollout paths are neither supplied nor stored:
 
 ```json
 {

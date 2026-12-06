@@ -54,9 +54,17 @@ def resolve_current_rollout():
     return max(rollouts, key=lambda item: item.stat().st_mtime_ns), None
 
 
-def analyze_session():
-    """Parse the rollout once with incremental hashing and bounded memory."""
-    path, expected_session_id = resolve_current_rollout()
+def resolve_rollout_by_session_id(session_id):
+    """Locate a persisted rollout JSONL file by its session ID."""
+    sessions_root = Path.home() / ".codex" / "sessions"
+    require(sessions_root.is_dir(), f"Codex sessions directory not found: {sessions_root}")
+    matches = list(sessions_root.rglob(f"*{session_id}*.jsonl"))
+    require(matches, f"rollout file for session '{session_id}' not found in {sessions_root}")
+    return max(matches, key=lambda item: item.stat().st_mtime_ns)
+
+
+def _parse_rollout_file(path, expected_session_id=None):
+    """Parse one rollout JSONL file with incremental hashing and bounded memory."""
     turns, current, previous, session_id = [], None, None, None
     offset = 0
     full_hasher = hashlib.sha256()
@@ -174,9 +182,52 @@ def analyze_session():
         require(session_id == expected_session_id, "resolved rollout session identity mismatch")
     require(all(turn["turn_id"] for turn in turns), "explicit turn IDs required")
     require(len({turn["turn_id"] for turn in turns}) == len(turns), "duplicate turn IDs")
+    for turn in turns:
+        turn["session_id"] = session_id
     return {"session_id": session_id, "file_name": path.name,
             "sha256": "sha256:" + full_hasher.hexdigest(),
             "turns": turns, "diagnostics": diagnostics}
+
+
+def analyze_session(extra_session_ids=None):
+    """Parse the active Codex rollout and optionally merge earlier UC/run sessions."""
+    path, expected_session_id = resolve_current_rollout()
+    active = _parse_rollout_file(path, expected_session_id)
+    if not extra_session_ids:
+        active["sessions"] = [{k: active[k] for k in ("session_id", "file_name", "sha256")}]
+        return active
+
+    ordered_ids = []
+    for sid in extra_session_ids:
+        if isinstance(sid, str) and sid and sid not in ordered_ids and sid != active["session_id"]:
+            ordered_ids.append(sid)
+
+    parsed_sessions = []
+    for sid in ordered_ids:
+        prior_path = resolve_rollout_by_session_id(sid)
+        parsed_sessions.append(_parse_rollout_file(prior_path, sid))
+    parsed_sessions.append(active)
+
+    merged_turns = []
+    merged_diagnostics = {"token_updates": 0, "duplicate_updates": 0, "counter_resets": 0}
+    seen_turn_ids = set()
+    for sess in parsed_sessions:
+        for key in merged_diagnostics:
+            merged_diagnostics[key] += sess["diagnostics"][key]
+        for turn in sess["turns"]:
+            require(turn["turn_id"] not in seen_turn_ids, f"duplicate turn ID across sessions: {turn['turn_id']}")
+            seen_turn_ids.add(turn["turn_id"])
+            turn["turn_number"] = len(merged_turns) + 1
+            merged_turns.append(turn)
+
+    return {
+        "session_id": active["session_id"],
+        "file_name": active["file_name"],
+        "sha256": active["sha256"],
+        "sessions": [{k: s[k] for k in ("session_id", "file_name", "sha256")} for s in parsed_sessions],
+        "turns": merged_turns,
+        "diagnostics": merged_diagnostics,
+    }
 
 
 def public_turn(turn):

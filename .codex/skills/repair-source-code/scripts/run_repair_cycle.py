@@ -881,23 +881,20 @@ def main():
 
     ensure_mutable_assessment(run_data, assessment_id)
 
-    # Source manifest
+    # Source manifest (computed before locking; written atomically inside run_lock with rollback on failure)
     source_dir = evidence_root / "_source"
-    source_dir.mkdir(parents=True, exist_ok=True)
     changed_files = get_changed_files(args.changed_files)
     manifest_files = []
-    for c in changed_files:
+    for c in sorted(changed_files):
         cp = ROOT / c if not Path(c).is_absolute() else Path(c)
         if cp.is_file():
             manifest_files.append({"path": cp.relative_to(ROOT).as_posix(), "sha256": digest(cp)})
     manifest_path = source_dir / "repair-source-manifest.json"
-    atomic_json(manifest_path, {"captured_at": now_iso, "files": manifest_files})
     print(f"=== Running Repair Verification for {run_id} ===")
     print(f"1. Verified evidence-backed results for {len(flow_ids)} configured flows.")
-    print("2. Saved the Repair source manifest.")
 
     # Build and validate the complete canonical candidate before any run-state write.
-    print("3. Assembling and validating the complete Repair candidate...")
+    print("2. Preparing Repair source manifest and validating the complete Repair candidate...")
     uc_lower = uc_id.lower().replace("-", "")
     final_assessment_path = run_dir / "flow-accuracy" / f"assessment-{uc_lower}-final.json"
     prompt_dir = run_dir / "repairs"
@@ -905,29 +902,53 @@ def main():
         current_run = read_json(run_path)
         require(current_run == run_data,
                 "Canonical Run changed during Repair verification; retry against the current state")
-        assessment, source_revision, assembled_changed_files = assemble_assessment(
-            current_run, run_dir, assessment_id, "final", changed_files=changed_files,
-            verification_results_path=results_path
-        )
-        candidate_run = build_canonical_repair_update(
-            current_run, source_revision, assembled_changed_files, assessment["assessment_id"],
-            verification_results_path=results_path, defect_id=args.defect_id
-        )
-        flow_result = calculate_flow_accuracy(assessment)
-        candidate_run, flow_summary = integrate_flow_result(candidate_run, run_dir, flow_result)
-        terminal = candidate_run.get("repair_status") in {"completed", "unresolved", "blocked"}
-        repair_validation = validate_repair_data(candidate_run, prompt_dir, terminal)
+        manifest_existed = manifest_path.is_file()
+        previous_manifest_bytes = manifest_path.read_bytes() if manifest_existed else None
+        manifest_unchanged = False
+        if manifest_existed:
+            try:
+                existing_manifest = json.loads(previous_manifest_bytes.decode("utf-8-sig"))
+                if isinstance(existing_manifest, dict) and existing_manifest.get("files") == manifest_files:
+                    manifest_unchanged = True
+            except (UnicodeDecodeError, json.JSONDecodeError):
+                manifest_unchanged = False
+        manifest_written = False
+        try:
+            if not manifest_unchanged:
+                source_dir.mkdir(parents=True, exist_ok=True)
+                atomic_json(manifest_path, {"captured_at": now_iso, "files": manifest_files})
+                manifest_written = True
+            assessment, source_revision, assembled_changed_files = assemble_assessment(
+                current_run, run_dir, assessment_id, "final", changed_files=changed_files,
+                verification_results_path=results_path
+            )
+            candidate_run = build_canonical_repair_update(
+                current_run, source_revision, assembled_changed_files, assessment["assessment_id"],
+                verification_results_path=results_path, defect_id=args.defect_id
+            )
+            flow_result = calculate_flow_accuracy(assessment)
+            candidate_run, flow_summary = integrate_flow_result(candidate_run, run_dir, flow_result)
+            terminal = candidate_run.get("repair_status") in {"completed", "unresolved", "blocked"}
+            repair_validation = validate_repair_data(candidate_run, prompt_dir, terminal)
 
-        # Persist derived artifacts first. Canonical Run is the final commit point.
-        result_path = run_dir / "flow-accuracy" / f"{flow_result['assessment_id']}.json"
-        result_md_path = run_dir / "flow-accuracy" / f"{flow_result['assessment_id']}.md"
-        atomic_write(final_assessment_path, assessment)
-        if not result_path.exists():
-            atomic_write(result_path, flow_result)
-        if not result_md_path.exists():
-            atomic_write(result_md_path, flow_markdown(flow_result), raw=True)
-        atomic_write(run_path, candidate_run)
-        seal_committed_evidence(evidence_root)
+            # Persist derived artifacts first. Canonical Run is the final commit point.
+            result_path = run_dir / "flow-accuracy" / f"{flow_result['assessment_id']}.json"
+            result_md_path = run_dir / "flow-accuracy" / f"{flow_result['assessment_id']}.md"
+            atomic_write(final_assessment_path, assessment)
+            if not result_path.exists():
+                atomic_write(result_path, flow_result)
+            if not result_md_path.exists():
+                atomic_write(result_md_path, flow_markdown(flow_result), raw=True)
+            atomic_write(run_path, candidate_run)
+            seal_committed_evidence(evidence_root)
+        except Exception:
+            if manifest_written:
+                if previous_manifest_bytes is None:
+                    if manifest_path.exists():
+                        manifest_path.unlink()
+                else:
+                    manifest_path.write_bytes(previous_manifest_bytes)
+            raise
 
     print("4. Flow assessment validated and integrated:",
           json.dumps(flow_summary, ensure_ascii=False))

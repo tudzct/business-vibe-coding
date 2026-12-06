@@ -7,7 +7,8 @@ import sys
 from datetime import datetime
 from pathlib import Path
 
-from metrics_contract import (CORE, AUX, TIMING_PROTOCOL, context, current_source_revision, journal, require, run_lock, save_journal)
+from metrics_contract import (CORE, AUX, TIMING_PROTOCOL, context, current_source_revision, epoch, journal,
+                              ledger_session_ids, register_session_id, require, run_lock, save_journal)
 from rollout_contract import analyze_session, classified_phase, find_turn
 
 
@@ -18,6 +19,32 @@ def resolve_source_revision(raw_value):
     return raw_value.lower()
 
 
+def _auto_close_prior_segment(segment, session, end_source="rollout_turn_boundary_pause"):
+    """Close an unfinished segment from an earlier completed turn at that turn's rollout ended_at."""
+    original = find_turn(session, segment["start"]["turn_id"])
+    require(original["completed"] and original.get("ended_at"),
+            "previous work segment belongs to an incomplete turn; end it before starting another")
+    end_at = original["ended_at"]
+    end_ms = epoch(end_at)
+    if end_ms < segment["start"]["epoch_ms"]:
+        end_at = segment["start"]["at"]
+        end_ms = segment["start"]["epoch_ms"]
+    segment["end"] = {
+        "at": end_at,
+        "epoch_ms": end_ms,
+        "timing_protocol": TIMING_PROTOCOL,
+        "uc_id": segment["start"]["uc_id"],
+        "run_id": segment["start"]["run_id"],
+        "session_id": segment["start"]["session_id"],
+        "turn_id": segment["start"]["turn_id"],
+        "phase": segment["start"]["phase"],
+        "event": "end",
+        "segment_id": segment["start"]["segment_id"],
+        "source_revision": segment["start"]["source_revision"],
+        "end_source": end_source,
+    }
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--run-json", required=True)
@@ -26,7 +53,9 @@ def main():
     parser.add_argument("--segment-id", required=True)
     parser.add_argument("--source-revision", default=None,
                         help="Full sha256:<64-hex> revision, or omit/'auto' to hash current finalsource/")
-    parser.add_argument("--reason", help="Required for abandoning a missing endpoint after interruption")
+    parser.add_argument("--reason", help="Optional pause reason, or required reason when abandoning a missing endpoint")
+    parser.add_argument("--pause", action="store_true",
+                        help="Explicitly mark an end event as an interim pause while the phase remains in progress")
     args = parser.parse_args()
     _, run, folder = context(args.run_json)
     if args.event == "start" and args.phase in ("prompt_generation", "source_generation"):
@@ -34,32 +63,28 @@ def main():
         preflight(run["uc_id"], run_id=run["run_id"], run_json=args.run_json,
                   stage="prompt" if args.phase == "prompt_generation" else "source")
     source_revision = resolve_source_revision(args.source_revision)
-    session = analyze_session()
-    require(session["turns"], "rollout contains no turns")
-    turn = session["turns"][-1]
-    require(not turn["completed"], "current rollout has no active turn")
-    turn_id = turn["turn_id"]
     with run_lock(folder):
         state = journal(run, folder)
         require(state.get("timing_protocol") == TIMING_PROTOCOL,
                 "unsupported timing protocol")
-        if args.phase in {"sub_prompt_generation", "repair"}:
+        session = analyze_session(extra_session_ids=ledger_session_ids(state, run.get("metrics")))
+        current_turns = [t for t in session["turns"] if t["session_id"] == session["session_id"]]
+        require(current_turns, "rollout contains no turns")
+        turn = current_turns[-1]
+        require(not turn["completed"], "current rollout has no active turn")
+        turn_id = turn["turn_id"]
+        if args.phase == "repair":
             if args.event == "start":
-                require(not any(segment["start"].get("phase") == args.phase
-                                for segment in state["segments"]),
-                        f"{args.phase} permits one execution segment per run")
-                if args.phase == "repair":
-                    require(run.get("repair_status") == "in_progress",
-                            "prepare the first Repair verification attempt before source-correction START")
-            elif args.event == "end" and args.phase == "repair":
+                require(run.get("repair_status") == "in_progress",
+                        "prepare the first Repair verification attempt before source-correction START")
+            elif args.event == "end":
                 repair_status = run.get("repair_status")
-                require(repair_status in {"completed", "unresolved", "blocked"},
-                        "source-correction END requires terminal Repair status; recoverable verification "
-                        "errors must be corrected within the open interval")
+                require(repair_status in {"in_progress", "completed", "unresolved", "blocked"},
+                        "source-correction END requires an active or terminal Repair status")
                 if repair_status == "blocked":
                     require(run.get("run_status") == "blocked",
                             "blocked Repair must persist terminal blocked run status before END")
-                else:
+                elif repair_status in {"completed", "unresolved"}:
                     require(run.get("repair_rounds_completed", 0) > 0,
                             "completed or unresolved Repair requires at least one recorded attempt before END")
                 if repair_status != "blocked" or run.get("repairs"):
@@ -69,8 +94,7 @@ def main():
                     from validate_repair_rounds import validate_data as validate_repair_data
                     validate_repair_data(run, folder / "repairs", final=True)
         require(state["workflow_status"] == "open", "workflow is finalized")
-        require(state["session_id"] in (None, session["session_id"]), "session identity mismatch")
-        state["session_id"] = session["session_id"]
+        register_session_id(state, session["session_id"])
         require(turn_id not in {o["measurement_turn_id"] for o in state["observations"]},
                 "measurement turn cannot capture workflow work")
         if args.event == "abandon":
@@ -137,16 +161,55 @@ def main():
                  "uc_id": run["uc_id"], "run_id": run["run_id"], "session_id": session["session_id"],
                  "turn_id": turn_id, "phase": args.phase, "event": args.event,
                  "segment_id": args.segment_id, "source_revision": source_revision}
+        if args.event == "end" and (args.pause or (args.phase == "repair" and run.get("repair_status") == "in_progress")):
+            value["end_kind"] = "paused"
+            if args.reason:
+                value["pause_reason"] = args.reason
         if args.event == "start":
             require(not matches, "segment ID already exists; timestamps are immutable")
-            require(all("end" in s or s.get("timing_unavailable_reason") for s in segments),
-                    "end previous work segment or record its unavailable endpoint before starting another")
+            for prior_seg in segments:
+                if "end" not in prior_seg and not prior_seg.get("timing_unavailable_reason"):
+                    require(prior_seg["start"]["turn_id"] != turn_id,
+                            "end previous work segment in the current turn before starting another")
+                    _auto_close_prior_segment(prior_seg, session, "rollout_turn_boundary_pause")
             segments.append({"start": value})
         else:
-            require(len(matches) == 1 and "end" not in matches[0], "missing/already ended segment")
-            require(all(matches[0]["start"][k] == value[k] for k in ("turn_id", "phase", "session_id")),
-                    "end must match start identity in the same turn")
-            matches[0]["end"] = value
+            require(len(matches) == 1 and "end" not in matches[0] and not matches[0].get("timing_unavailable_reason"),
+                    "missing/already ended segment")
+            require(matches[0]["start"]["phase"] == value["phase"], "end phase mismatch")
+            if matches[0]["start"]["turn_id"] == value["turn_id"] and matches[0]["start"]["session_id"] == value["session_id"]:
+                matches[0]["end"] = value
+            else:
+                _auto_close_prior_segment(matches[0], session, "rollout_turn_boundary_cross_turn_end")
+                base_cont_id = f"{args.segment_id}__cont_{turn_id[:8]}"
+                existing_ids = {s["start"]["segment_id"] for s in segments}
+                cont_id = base_cont_id
+                suffix = 2
+                while cont_id in existing_ids:
+                    cont_id = f"{base_cont_id}_{suffix}"
+                    suffix += 1
+                cur_start_at = turn["started_at"]
+                cur_start_ms = epoch(cur_start_at)
+                if cur_start_ms > value["epoch_ms"]:
+                    cur_start_at = value["at"]
+                    cur_start_ms = value["epoch_ms"]
+                cont_start = {
+                    "at": cur_start_at,
+                    "epoch_ms": cur_start_ms,
+                    "timing_protocol": TIMING_PROTOCOL,
+                    "uc_id": run["uc_id"],
+                    "run_id": run["run_id"],
+                    "session_id": session["session_id"],
+                    "turn_id": turn_id,
+                    "phase": args.phase,
+                    "event": "start",
+                    "segment_id": cont_id,
+                    "source_revision": matches[0]["start"]["source_revision"],
+                    "start_source": "rollout_turn_boundary_resume",
+                }
+                cont_end = dict(value, segment_id=cont_id)
+                segments.append({"start": cont_start, "end": cont_end})
+                value = cont_end
         save_journal(folder, state)
         import json
         print(json.dumps(value, ensure_ascii=False))

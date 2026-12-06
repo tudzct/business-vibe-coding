@@ -132,14 +132,52 @@ def journal(run, folder):
     path = folder / "phase-ledger.json"
     value = read_json(path) if path.exists() else {
         "schema_version": 1, "uc_id": run["uc_id"], "run_id": run["run_id"],
-        "session_id": None, "phases": {}, "segments": [], "observations": [],
+        "session_id": None, "session_ids": [], "phases": {}, "segments": [], "observations": [],
         "workflow_status": "open", "timing_protocol": TIMING_PROTOCOL}
     require(all(value[k] == run[k] for k in ("uc_id", "run_id")), "ledger identity mismatch")
     committed = (run.get("metrics") or {}).get("phase_ledger")
     if committed and len(committed["observations"]) > len(value["observations"]):
         # Recovery after canonical commit succeeded but a mirror write was interrupted.
         value = json.loads(json.dumps(committed))
+    value.setdefault("session_ids", [])
+    if value.get("session_id") and value["session_id"] not in value["session_ids"]:
+        value["session_ids"].append(value["session_id"])
     return value
+
+
+def ledger_session_ids(state, old_metrics=None):
+    """Collect ordered unique session IDs recorded in ledger and prior metrics."""
+    ids = []
+    def add(sid):
+        if isinstance(sid, str) and sid and sid not in ids:
+            ids.append(sid)
+    if isinstance(old_metrics, dict):
+        for item in old_metrics.get("sessions", []):
+            if isinstance(item, dict):
+                add(item.get("session_id"))
+        if isinstance(old_metrics.get("session"), dict):
+            add(old_metrics["session"].get("session_id"))
+        for row in old_metrics.get("turns", []):
+            if isinstance(row, dict):
+                add(row.get("session_id"))
+    if isinstance(state, dict):
+        for sid in state.get("session_ids", []):
+            add(sid)
+        add(state.get("session_id"))
+        for seg in state.get("segments", []):
+            if isinstance(seg, dict) and isinstance(seg.get("start"), dict):
+                add(seg["start"].get("session_id"))
+    return ids
+
+
+def register_session_id(state, session_id):
+    """Append a session ID to the ledger's ordered session list without rejecting new sessions."""
+    state.setdefault("session_ids", [])
+    if state.get("session_id") and state["session_id"] not in state["session_ids"]:
+        state["session_ids"].append(state["session_id"])
+    if session_id and session_id not in state["session_ids"]:
+        state["session_ids"].append(session_id)
+    state["session_id"] = session_id
 
 
 def save_journal(folder, value):

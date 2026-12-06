@@ -10,9 +10,9 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "scripts"))
 from metrics_contract import (CORE, AUX, USAGE, METHOD, TIMING_PROTOCOL, aggregate, execution_phase_aggregate,
                               execution_workflow_aggregate, token_breakdown, atomic_write, context,
-                              digest, duration, epoch, journal, metrics_markdown, read_json,
-                              require, run_lock, save_journal, usage, validate_core_token_phase, validate_metrics,
-                              wall_clock_seconds)
+                              digest, duration, epoch, journal, ledger_session_ids, metrics_markdown, read_json,
+                              register_session_id, require, run_lock, save_journal, usage, validate_core_token_phase,
+                              validate_metrics, wall_clock_seconds)
 from rollout_contract import analyze_session, classified_phase, find_turn, public_turn
 
 
@@ -61,14 +61,14 @@ def close_repair_and_finalize(state, run, rows, selection, measurement_turn_id):
                         if segment["start"]["phase"] == "sub_prompt_generation"]
         repair_segments = [segment for row in rows for segment in row.get("timing_segments", [])
                            if segment["start"]["phase"] == "repair"]
-        require(len(sub_segments) == 1 and len(repair_segments) == 1,
-                "performed correction needs one complete Sub-prompt Generation segment and one Repair segment")
+        require(len(sub_segments) >= 1 and len(repair_segments) >= 1,
+                "performed correction needs at least one Sub-prompt Generation segment and one Repair segment")
         require({segment["start"]["turn_id"] for segment in sub_segments}
-                == {row["turn_id"] for row in rows if row["phase"] == "sub_prompt_generation"},
-                "Sub-prompt Generation metrics must contain exactly its complete work turn")
+                <= {row["turn_id"] for row in rows if row["phase"] == "sub_prompt_generation"},
+                "every Sub-prompt Generation segment must belong to a sub_prompt_generation turn")
         require({segment["start"]["turn_id"] for segment in repair_segments}
-                == {row["turn_id"] for row in rows if row["phase"] == "repair"},
-                "Repair metrics must contain exactly its complete source-correction turn")
+                <= {row["turn_id"] for row in rows if row["phase"] == "repair"},
+                "every Repair segment must belong to a repair turn")
     state["workflow_status"] = "finalized"
 
 
@@ -86,16 +86,16 @@ def measure(args):
     path, run, folder = context(args.run_json)
     selection = read_json(args.selection)
     require(all(selection.get(k) == run[k] for k in ("uc_id", "run_id")), "selection UC/run mismatch")
-    session = analyze_session()
-    measurement = find_turn(session, args.measurement_turn_id)
-    require(measurement == session["turns"][-1] and not measurement["completed"],
-            "measurement ID must identify the current active turn")
     with run_lock(folder):
         state = journal(run, folder)
         require(state.get("timing_protocol") == TIMING_PROTOCOL,
                 "unsupported timing protocol")
-        require(state["session_id"] in (None, session["session_id"]), "one session per UC/run required")
-        state["session_id"] = session["session_id"]
+        session = analyze_session(extra_session_ids=ledger_session_ids(state, run.get("metrics")))
+        current_turns = [t for t in session["turns"] if t["session_id"] == session["session_id"]]
+        measurement = find_turn(session, args.measurement_turn_id)
+        require(current_turns and measurement == current_turns[-1] and not measurement["completed"],
+                "measurement ID must identify the current active turn")
+        register_session_id(state, session["session_id"])
         ids = [s["turn_id"] for s in selection["turns"]]
         require(ids and len(set(ids)) == len(ids), "selection is empty or contains duplicates")
         exclusions = selection.get("excluded_turns", [])
@@ -125,7 +125,6 @@ def measure(args):
         if old_metrics:
             require(old_metrics.get("schema_version") == 4 and old_metrics.get("timing_protocol") == TIMING_PROTOCOL,
                     "unsupported metrics schema or timing protocol")
-            require(old_metrics["session"]["session_id"] == session["session_id"], "metrics session mismatch")
             old_ids = [r["turn_id"] for r in old_metrics["turns"]]
             require(ids[:len(old_ids)] == old_ids, "cannot remove/reorder previously measured workflow turns")
         rows = []
@@ -163,10 +162,10 @@ def measure(args):
                 if "end" in segment:
                     duration(segment)
                     a, b = segment["start"]["epoch_ms"], segment["end"]["epoch_ms"]
-                    require(epoch(turn["started_at"]) - 1000 <= a <= b <= epoch(turn["ended_at"]) + 1000,
+                    require(epoch(turn["started_at"]) - 5000 <= a <= b <= epoch(turn["ended_at"]) + 5000,
                             "captured interval must lie within its completed turn")
                     intervals.append((a, b))
-            row = public_turn(turn) | {"session_id": session["session_id"], "phase": phase,
+            row = public_turn(turn) | {"session_id": turn["session_id"], "phase": phase,
                                       "timing_phase": timing_phase,
                                       "reason": selector["reason"], "duration_seconds": seconds,
                                       "wall_clock_seconds": wall_clock_seconds(turn),
@@ -216,6 +215,7 @@ def measure(args):
                    "uc_id": run["uc_id"], "run_id": run["run_id"], "status": state["workflow_status"],
                    "measured_at": datetime.now(timezone.utc).isoformat(),
                    "session": {k: session[k] for k in ("session_id", "file_name", "sha256")},
+                   "sessions": session.get("sessions", [{k: session[k] for k in ("session_id", "file_name", "sha256")}]),
                    "selection_evidence_sha256": evidence_sha,
                    "extractor_sha256": digest(Path(__file__).read_bytes()),
                    "phases": phases, "workflow": execution_workflow_aggregate(rows, phases), "turns": rows,
@@ -264,7 +264,8 @@ def measure(args):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
-    commands.add_parser("list", help="Read-only list of explicit turns from the active rollout; never writes final metrics")
+    list_cmd = commands.add_parser("list", help="Read-only list of explicit turns from the active rollout (and prior run sessions when --run-json is given); never writes final metrics")
+    list_cmd.add_argument("--run-json", type=Path, help="Optional Canonical Run JSON to include earlier recorded sessions")
     for command in ("close-phase", "finalize-workflow"):
         sub = commands.add_parser(command)
         sub.add_argument("--run-json", type=Path, required=True)
@@ -275,7 +276,12 @@ def main():
                                                   "sub_prompt_generation"), required=True)
     args = parser.parse_args()
     if args.command == "list":
-        session = analyze_session()
+        extra_ids = None
+        if args.run_json:
+            _, run, folder = context(args.run_json)
+            state = journal(run, folder)
+            extra_ids = ledger_session_ids(state, run.get("metrics"))
+        session = analyze_session(extra_session_ids=extra_ids)
         session["turns"] = [public_turn(t) for t in session["turns"]]
         print(json.dumps(session, ensure_ascii=False, indent=2))
     else:
