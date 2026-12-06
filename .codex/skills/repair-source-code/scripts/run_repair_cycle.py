@@ -688,99 +688,6 @@ def validate_verification_results(path, run_data, assessment_id, flow_ids, defec
     return data
 
 
-def _index_by_id(entries, id_key, label):
-    """Normalize a list-of-objects or id-keyed mapping into a uniform {id: dict} lookup."""
-    if entries is None:
-        return {}
-    if isinstance(entries, dict):
-        result = {}
-        for key, value in entries.items():
-            require(isinstance(value, dict), f"{label}.{key} must be an object")
-            result[key] = value
-        return result
-    require(isinstance(entries, list), f"{label} must be an object or array")
-    result = {}
-    for idx, item in enumerate(entries):
-        require(isinstance(item, dict), f"{label}[{idx}] must be an object")
-        identity = item.get(id_key)
-        require(isinstance(identity, str) and identity.strip(),
-                f"{label}[{idx}].{id_key} is required")
-        result[identity] = item
-    return result
-
-
-def _merge_target_verdict(target, observed):
-    """Merge observed target verdict fields onto a prepared skeleton entry without inventing defaults."""
-    for field in ("status", "rationale", "evidence"):
-        if field in observed:
-            target[field] = observed[field]
-    for opt_field in ("caused_by_defect_ids", "blocking_defect_ids", "unavailable_reason"):
-        if opt_field in observed and observed[opt_field] not in (None, [], ""):
-            target[opt_field] = observed[opt_field]
-        else:
-            target.pop(opt_field, None)
-
-
-def populate_verification_results(plan_path, results_path, summary_path, now_iso):
-    """Populate a prepared verification-results.json skeleton from _runtime/audit-summary.json."""
-    require(plan_path.is_file(), f"Repair verification plan not found: {plan_path}")
-    require(results_path.is_file(), f"Repair verification results skeleton not found: {results_path}")
-    require(summary_path.is_file(), f"Runtime audit summary not found: {summary_path}")
-
-    plan = read_json(plan_path)
-    results = read_json(results_path)
-    summary = read_json(summary_path)
-    require(isinstance(summary, dict), "audit-summary.json must be a JSON object")
-
-    results["captured_at"] = summary.get("captured_at") or now_iso
-    if "limitations" in summary:
-        results["limitations"] = summary["limitations"]
-    if "execution_blocker_defect_ids" in summary:
-        results["execution_blocker_defect_ids"] = summary["execution_blocker_defect_ids"]
-
-    flow_map = _index_by_id(summary.get("flows"), "flow_id", "flows")
-    for flow in results.get("flows", []):
-        fid = flow["flow_id"]
-        obs = flow_map.get(fid)
-        if not obs:
-            continue
-        for field in ("observation_id", "entry_point", "entry_kind",
-                      "actual_preconditions", "end_state", "state", "actions"):
-            if field in obs:
-                flow[field] = obs[field]
-        step_map = _index_by_id(obs.get("steps"), "step_id", f"flows.{fid}.steps")
-        for step in flow.get("steps", []):
-            obs_step = step_map.get(step["step_id"])
-            if obs_step:
-                _merge_target_verdict(step, obs_step)
-        if isinstance(obs.get("terminal_outcome"), dict):
-            _merge_target_verdict(flow["terminal_outcome"], obs["terminal_outcome"])
-
-    br_map = _index_by_id(summary.get("business_rules"), "br_id", "business_rules")
-    for br in results.get("business_rules", []):
-        obs_br = br_map.get(br["br_id"])
-        if not obs_br:
-            continue
-        _merge_target_verdict(br, obs_br)
-        if "runtime_observation_ids" in obs_br:
-            br["runtime_observation_ids"] = obs_br["runtime_observation_ids"]
-
-    defect_id = plan["defect_id"]
-    defect_obs = None
-    if isinstance(summary.get("defect"), dict):
-        defect_obs = summary["defect"]
-    else:
-        defect_map = _index_by_id(summary.get("defects"), "defect_id", "defects")
-        defect_obs = defect_map.get(defect_id)
-    if defect_obs and results.get("defects"):
-        for field in ("status", "evidence"):
-            if field in defect_obs:
-                results["defects"][0][field] = defect_obs[field]
-
-    atomic_json(results_path, results)
-    return results_path
-
-
 def seal_committed_evidence(evidence_root):
     """Mark all files inside a committed evidence directory read-only to prevent post-commit mutation."""
     if not evidence_root.is_dir():
@@ -807,10 +714,6 @@ def main():
                         help="Create the bounded verification plan and full results skeleton")
     parser.add_argument("--capture-deployment", action="store_true",
                         help="Inspect live Docker Compose services and write _runtime/deployment.json")
-    parser.add_argument("--populate", action="store_true",
-                        help="Populate verification-results.json from _runtime/audit-summary.json and validate")
-    parser.add_argument("--audit-summary", type=Path, default=None,
-                        help="Optional path to audit-summary.json when using --populate")
     parser.add_argument("--validate-only", action="store_true",
                         help="Validate verification-results.json and _runtime/deployment.json without committing")
     args = parser.parse_args()
@@ -830,8 +733,8 @@ def main():
                 "--verification-results cannot be combined with --prepare")
         require(args.changed_files is None,
                 "--changed-files cannot be combined with --prepare")
-        require(not args.capture_deployment and not args.populate and not args.validate_only,
-                "--prepare cannot be combined with --capture-deployment, --populate, or --validate-only")
+        require(not args.capture_deployment and not args.validate_only,
+                "--prepare cannot be combined with --capture-deployment or --validate-only")
         evidence_root.mkdir(parents=True, exist_ok=True)
         plan_path, results_path = prepare_verification(
             run_path, run_data, run_dir, evidence_root, assessment_id, flow_ids, args.defect_id
@@ -842,8 +745,8 @@ def main():
 
     require(evidence_root.is_dir(), f"Repair evidence directory not found: {evidence_root}")
     if args.capture_deployment:
-        require(args.verification_results is None and not args.populate and not args.validate_only,
-                "--capture-deployment cannot be combined with --verification-results, --populate, or --validate-only")
+        require(args.verification_results is None and not args.validate_only,
+                "--capture-deployment cannot be combined with --verification-results or --validate-only")
         ensure_mutable_assessment(run_data, assessment_id)
         deployment_path, payload = capture_deployment_evidence(evidence_root)
         print(f"Captured runtime deployment evidence: {deployment_path.relative_to(ROOT)}")
@@ -854,24 +757,13 @@ def main():
     results_path = (args.verification_results.resolve() if args.verification_results
                     else evidence_root / "verification-results.json")
     deployment_path = evidence_root / "_runtime" / "deployment.json"
-    if args.populate:
-        ensure_mutable_assessment(run_data, assessment_id)
-        summary_path = (args.audit_summary.resolve() if args.audit_summary
-                        else evidence_root / "_runtime" / "audit-summary.json")
-        populate_verification_results(
-            evidence_root / "verification-plan.json",
-            results_path,
-            summary_path,
-            now_iso,
-        )
     validate_verification_results(
         results_path, run_data, assessment_id, flow_ids, args.defect_id,
         evidence_root=evidence_root, deployment_path=deployment_path
     )
-    if args.populate or args.validate_only:
+    if args.validate_only:
         print(json.dumps({
             "valid": True,
-            "populated": bool(args.populate),
             "assessment_id": assessment_id,
             "defect_id": args.defect_id,
             "verification_results": results_path.relative_to(ROOT).as_posix(),
