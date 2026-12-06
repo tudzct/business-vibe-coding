@@ -46,7 +46,7 @@ Database handling follows `docs/00-context/engineering/DATABASE-SCHEMA.md`. The 
 
 Docker Compose v2 is the supported FE/BE/MySQL runtime. Do not fall back to native host services. Do not reset volumes, execute setup migrations or perform destructive cleanup unless the operator explicitly requests that action outside an active run.
 
-Every Python interpreter invocation must include the `-B` option immediately after the Python executable (for example, `python -B ...` or `py -B ...`). Never execute a repository Python script or module without `-B`; Python bytecode cache artifacts must not be created.
+Every Python interpreter invocation must include the `-B` option immediately after the Python executable (for example, `python -B ...` or `py -B ...`). Never execute a repository Python script or module without `-B`; Python bytecode cache artifacts must not be created. If any temporary or `.tmp` file is created by agent commands during a turn, delete those temporary `.tmp` files before finishing the turn so no leftover scratch files remain in the repository.
 
 Do not create or run tests or test cases unless the active skill explicitly authorizes them. Permitted non-test checks include deterministic validators, source inspection, typecheck, lint, build, Docker health/reachability and bounded runtime observation when required by the active skill.
 

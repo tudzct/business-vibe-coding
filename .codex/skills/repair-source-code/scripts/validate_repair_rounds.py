@@ -206,8 +206,8 @@ def validate_data(run, prompt_dir, final=False):
             "repair_rounds_completed mismatch")
     status = run.get("repair_status")
     if not repairs:
-        require(status == "not_started" and completed_attempts == 0,
-                "an unstarted Repair requires not_started status and zero completed attempts")
+        require(status in {"not_started", "in_progress"} and completed_attempts == 0,
+                "an unstarted or resuming Repair requires not_started/in_progress status and zero completed attempts")
     elif terminal_outcome == "in_progress":
         require(status == "in_progress", "an active attempt requires in_progress Repair status")
     if final:
