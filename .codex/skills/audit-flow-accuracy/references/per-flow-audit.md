@@ -25,7 +25,7 @@ Source/build/configuration evidence cannot replace actual runtime observation fo
 
 ## Execute one connected attempt
 
-Assign a unique `observation_id`. Record actual preconditions, entry kind/location, start/end timestamps and ordered actions with actual results and baseline target IDs. Start at the specified entry. UI-entry flows must be operated through the UI; direct API calls supplement the API segment only. Do not stitch a request, database row and screenshot from different attempts into one completion.
+Assign a unique `observation_id`. Record actual preconditions, entry kind/location, start/end timestamps and ordered actions with actual results and baseline target IDs. Start at the specified entry. UI-entry flows must be operated through the UI; direct API calls supplement the API segment only. Do not stitch a request, database row and screenshot from different attempts into one completion. For browser-based UI verification, use the default in-app browser (`iab`) for ordinary flows; only when a flow requires native browser/hardware permissions (such as camera, microphone, or other device permissions where `iab` cannot surface a permission prompt and leaves requests pending), use the connected `chrome` extension browser (without passing `{visible: true}` to `createBrowserTab`) so pre-configured or granted site permissions apply.
 
 For Alternative/Exception Flows, traverse the required main-flow prefix to the frozen branch. Record the branch condition actually occurring, the branch response and its terminal outcome. Shared prefix steps retain their original IDs and create no new flow. An Exception Flow succeeds when the specified failure handling finishes; the primary operation need not succeed.
 
