@@ -79,20 +79,24 @@ def main():
                         "prepare the first Repair verification attempt before source-correction START")
             elif args.event == "end":
                 repair_status = run.get("repair_status")
-                require(repair_status in {"in_progress", "completed", "unresolved", "blocked"},
-                        "source-correction END requires an active or terminal Repair status")
+                if args.pause:
+                    require(repair_status == "in_progress",
+                            "paused Repair END requires in_progress Repair status")
+                else:
+                    require(repair_status in {"completed", "unresolved", "blocked"},
+                            "final Repair END requires a terminal Repair status (completed, unresolved, or blocked); pass --pause for an interim pause")
                 if repair_status == "blocked":
                     require(run.get("run_status") == "blocked",
                             "blocked Repair must persist terminal blocked run status before END")
                 elif repair_status in {"completed", "unresolved"}:
                     require(run.get("repair_rounds_completed", 0) > 0,
                             "completed or unresolved Repair requires at least one recorded attempt before END")
-                if repair_status != "blocked" or run.get("repairs"):
+                if args.pause or repair_status != "blocked" or run.get("repairs"):
                     repair_scripts = Path(__file__).resolve().parents[1] / "skills/repair-source-code/scripts"
                     if str(repair_scripts) not in sys.path:
                         sys.path.insert(0, str(repair_scripts))
                     from validate_repair_rounds import validate_data as validate_repair_data
-                    validate_repair_data(run, folder / "repairs", final=True)
+                    validate_repair_data(run, folder / "repairs", final=not args.pause)
         require(state["workflow_status"] == "open", "workflow is finalized")
         register_session_id(state, session["session_id"])
         require(turn_id not in {o["measurement_turn_id"] for o in state["observations"]},
