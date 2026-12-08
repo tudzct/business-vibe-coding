@@ -1,0 +1,35 @@
+{
+  "compose_project": "application-baseline",
+  "compose_version": 5,
+  "source_revision": "sha256:1885c3ca74ec6a97b1740cb51303bf9b6b3b719046f01df3fd1cf8bfcf3ab982",
+  "services": [
+    {
+      "name": "frontend",
+      "container_id": "09fbc5afa3dacc485a0c83bb6991149b52bbe6fe3db5393135749f3e42271475",
+      "image_id": "sha256:dba46b6667f04bf49b7a285b3adff4bf05bf375f73fb97c831fdd58ffaa4f3bd",
+      "state": "running",
+      "created": "2026-12-08T08:43:22.530652928Z",
+      "served_assets_utc": "2026-12-08T08:42Z",
+      "url": "http://localhost:8081"
+    },
+    {
+      "name": "backend",
+      "container_id": "dd05cbad11beab662b26bd23e1ddebd1f0c7024774562f0c68dd6580b06a0e49",
+      "image_id": "sha256:62850a154b5eb53a0bd10ecfa4417954437d2372bb3246dd339a3db670cab212",
+      "state": "running",
+      "created": "2026-12-08T08:43:22.274495761Z"
+    },
+    {
+      "name": "database",
+      "container_id": "d7e3a30ba40ce9e09bd351bcf43471f0a879c94b0ed9a961df34934350b3bb3c",
+      "image_id": "sha256:b3b90af2a6552ae30c266fdb7d5dd55f3afb72404bb78d37fe8a23eb857fd3fb",
+      "state": "running",
+      "created": "2026-11-25T07:17:42.484377501Z"
+    }
+  ],
+  "db_config_checks": {
+    "synchronize": false,
+    "migrationsRun": false,
+    "database_baseline_validation": "PASS database_baseline"
+  }
+}

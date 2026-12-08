@@ -4,7 +4,7 @@
   "status": "Frozen",
   "uc_id": "UC-01",
   "business_rule_path": "docs/01-inception/business-rules/uc-01-review-join-preview-and-permissions-business-rules.md",
-  "business_rule_sha256": "sha256:86beb2bbb0c937a6a53d68efd0dd5bf2a8a7842253624f57dd92a6f2459415ff",
+  "business_rule_sha256": "sha256:a04c369f720d5c29d84140be60cb47c3862428a538035a64d25df66997daa023",
   "ordered_br_ids": [
     "BR-RJPP-01",
     "BR-RJPP-02",

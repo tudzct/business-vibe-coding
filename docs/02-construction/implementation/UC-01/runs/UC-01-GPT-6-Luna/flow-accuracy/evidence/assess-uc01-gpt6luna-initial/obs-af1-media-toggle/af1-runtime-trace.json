@@ -1,0 +1,24 @@
+{
+  "observation_id": "obs-af1-media-toggle",
+  "url": "http://localhost:8081",
+  "viewport": "1280x800",
+  "toggle_on": {
+    "camera_on_at": "2026-12-08T09:11:09.186Z",
+    "camera_aria_pressed": "true",
+    "mic_on_at": "2026-12-08T09:11:32.099Z",
+    "mic_aria_pressed": "true"
+  },
+  "toggle_off": {
+    "settled_at": "2026-12-08T09:14:41.300Z",
+    "camera_button": { "aria_label": "Turn camera on", "aria_pressed": "false", "disabled": false },
+    "microphone_button": { "aria_label": "Turn microphone on", "aria_pressed": "false", "disabled": false },
+    "tile_mic_indicator": "muted-mic",
+    "dom_video_tile": {
+      "video_present": true,
+      "video_visible": true,
+      "video_bounding_box": { "x": 168.5, "y": 308.75, "width": 480, "height": 337.5 },
+      "avatar_fallback_in_dom": "A",
+      "visual_observation": "Solid black <video> rectangle obscures .video-tile background and .avatar-fallback 'A'."
+    }
+  }
+}

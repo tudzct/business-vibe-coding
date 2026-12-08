@@ -1,0 +1,37 @@
+{
+  "observation_id": "obs-bf1-initial",
+  "url": "http://localhost:8081",
+  "viewport": "1280x800",
+  "initial_render_at": "2026-12-08T09:10:36.144Z",
+  "initial_elements": {
+    "heading": "Get Started",
+    "subtitle": "Setup your audio and video before joining",
+    "chip": "You are the first to join",
+    "camera_button": { "aria_label": "Turn camera on", "aria_pressed": "false", "disabled": false },
+    "microphone_button": { "aria_label": "Turn microphone on", "aria_pressed": "false", "disabled": false },
+    "display_name_input": { "placeholder": "Enter name", "value": "", "disabled": false },
+    "go_live_button": { "text": "Go Live", "disabled": true }
+  },
+  "name_readiness_checks": [
+    { "at": "2026-12-08T09:10:51.483Z", "input": "   ", "go_live_disabled": true },
+    { "at": "2026-12-08T09:10:51.644Z", "input": "Alice", "go_live_disabled": false, "avatar_text": "A" },
+    { "at": "2026-12-08T09:10:51.799Z", "input_length": 51, "go_live_disabled": true },
+    { "at": "2026-12-08T09:10:51.955Z", "input_length": 50, "go_live_disabled": false },
+    { "at": "2026-12-08T09:10:52.125Z", "input": "Alice", "go_live_disabled": false, "avatar_text": "A" }
+  ],
+  "media_activation": {
+    "camera_on_at": "2026-12-08T09:11:09.186Z",
+    "camera_button": { "aria_label": "Turn camera off", "aria_pressed": "true", "disabled": false },
+    "video_element_active": true,
+    "mic_on_at": "2026-12-08T09:11:32.099Z",
+    "microphone_button": { "aria_label": "Turn microphone off", "aria_pressed": "true", "disabled": false },
+    "tile_mic_indicator": "active-mic"
+  },
+  "network_requests": [
+    "GET http://localhost:8081/ 200",
+    "GET http://localhost:8081/assets/index-BLSocala.js 200",
+    "GET http://localhost:8081/assets/index-Dcae0rox.css 200"
+  ],
+  "api_requests_count": 0,
+  "console_errors_count": 0
+}

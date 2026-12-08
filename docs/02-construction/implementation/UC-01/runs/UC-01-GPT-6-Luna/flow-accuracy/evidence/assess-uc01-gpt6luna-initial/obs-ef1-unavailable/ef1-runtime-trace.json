@@ -1,0 +1,7 @@
+{
+  "observation_id": "obs-ef1-unavailable",
+  "url": "http://localhost:8081",
+  "attempted_at": "2026-12-08T09:15:22.000Z",
+  "outcome": "not_evaluable",
+  "limitation": "Native browser camera/microphone permissions were granted in the webview session and native permission revocation/denial is not controllable without installing JS mocks (prohibited by audit rubric)."
+}

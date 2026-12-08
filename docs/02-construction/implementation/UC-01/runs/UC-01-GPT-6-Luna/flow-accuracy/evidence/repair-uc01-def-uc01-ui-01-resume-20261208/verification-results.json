@@ -1,0 +1,475 @@
+{
+  "uc_id": "UC-01",
+  "run_id": "UC-01-GPT-6-Luna",
+  "assessment_id": "repair-uc01-def-uc01-ui-01-resume-20261208",
+  "captured_at": "2026-12-08T17:36:45+07:00",
+  "limitations": [],
+  "execution_blocker_defect_ids": [],
+  "flows": [
+    {
+      "flow_id": "BF-1",
+      "observation_id": "obs-bf-1",
+      "entry_point": "http://localhost:8081/ pre-join interface",
+      "entry_kind": "ui",
+      "actual_preconditions": "Fresh pre-join page; display name empty; camera and microphone off.",
+      "end_state": "Display name validated at 50 characters; camera and microphone access were granted and both media controls were enabled.",
+      "state": "completed",
+      "actions": [
+        {
+          "sequence": 1,
+          "action": "Opened the pre-join page; observed the controls, tile, display-name input, and Go Live button.",
+          "actual_result": "Opened the pre-join page; observed the controls, tile, display-name input, and Go Live button.",
+          "target_ids": [
+            "entry"
+          ],
+          "evidence": [
+            {
+              "path": "docs/02-construction/implementation/UC-01/runs/UC-01-GPT-6-Luna/flow-accuracy/evidence/repair-uc01-def-uc01-ui-01-resume-20261208/obs-bf-1/runtime-observation.json",
+              "kind": "ui",
+              "target_ids": [
+                "entry"
+              ]
+            }
+          ]
+        },
+        {
+          "sequence": 2,
+          "action": "Checked empty and whitespace-only names, then 50 and 51 characters; Go Live was disabled for empty/whitespace and 51 characters, enabled for Alice and 50 characters.",
+          "actual_result": "Checked empty and whitespace-only names, then 50 and 51 characters; Go Live was disabled for empty/whitespace and 51 characters, enabled for Alice and 50 characters.",
+          "target_ids": [
+            "BF-1.1",
+            "BF-1.2",
+            "BF-1.3",
+            "BF-1.4"
+          ],
+          "evidence": [
+            {
+              "path": "docs/02-construction/implementation/UC-01/runs/UC-01-GPT-6-Luna/flow-accuracy/evidence/repair-uc01-def-uc01-ui-01-resume-20261208/obs-bf-1/runtime-observation.json",
+              "kind": "ui",
+              "target_ids": [
+                "BF-1.1",
+                "BF-1.2",
+                "BF-1.3",
+                "BF-1.4"
+              ]
+            }
+          ]
+        },
+        {
+          "sequence": 3,
+          "action": "Granted microphone and camera access; enabled each control and observed both enabled states and live camera preview.",
+          "actual_result": "Granted microphone and camera access; enabled each control and observed both enabled states and live camera preview.",
+          "target_ids": [
+            "BF-1.4",
+            "BF-1.5",
+            "terminal_outcome"
+          ],
+          "evidence": [
+            {
+              "path": "docs/02-construction/implementation/UC-01/runs/UC-01-GPT-6-Luna/flow-accuracy/evidence/repair-uc01-def-uc01-ui-01-resume-20261208/obs-bf-1/runtime-observation.json",
+              "kind": "ui",
+              "target_ids": [
+                "BF-1.4",
+                "BF-1.5",
+                "terminal_outcome"
+              ]
+            }
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "step_id": "BF-1.1",
+          "status": "correct",
+          "rationale": "Checked empty and whitespace-only names, then 50 and 51 characters; Go Live was disabled for empty/whitespace and 51 characters, enabled for Alice and 50 characters.",
+          "evidence": [
+            {
+              "path": "docs/02-construction/implementation/UC-01/runs/UC-01-GPT-6-Luna/flow-accuracy/evidence/repair-uc01-def-uc01-ui-01-resume-20261208/obs-bf-1/runtime-observation.json",
+              "kind": "ui",
+              "target_ids": [
+                "BF-1.1"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "BF-1.2",
+          "status": "correct",
+          "rationale": "Checked empty and whitespace-only names, then 50 and 51 characters; Go Live was disabled for empty/whitespace and 51 characters, enabled for Alice and 50 characters.",
+          "evidence": [
+            {
+              "path": "docs/02-construction/implementation/UC-01/runs/UC-01-GPT-6-Luna/flow-accuracy/evidence/repair-uc01-def-uc01-ui-01-resume-20261208/obs-bf-1/runtime-observation.json",
+              "kind": "ui",
+              "target_ids": [
+                "BF-1.2"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "BF-1.3",
+          "status": "correct",
+          "rationale": "Checked empty and whitespace-only names, then 50 and 51 characters; Go Live was disabled for empty/whitespace and 51 characters, enabled for Alice and 50 characters.",
+          "evidence": [
+            {
+              "path": "docs/02-construction/implementation/UC-01/runs/UC-01-GPT-6-Luna/flow-accuracy/evidence/repair-uc01-def-uc01-ui-01-resume-20261208/obs-bf-1/runtime-observation.json",
+              "kind": "ui",
+              "target_ids": [
+                "BF-1.3"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "BF-1.4",
+          "status": "correct",
+          "rationale": "Checked empty and whitespace-only names, then 50 and 51 characters; Go Live was disabled for empty/whitespace and 51 characters, enabled for Alice and 50 characters.",
+          "evidence": [
+            {
+              "path": "docs/02-construction/implementation/UC-01/runs/UC-01-GPT-6-Luna/flow-accuracy/evidence/repair-uc01-def-uc01-ui-01-resume-20261208/obs-bf-1/runtime-observation.json",
+              "kind": "ui",
+              "target_ids": [
+                "BF-1.4"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "BF-1.5",
+          "status": "correct",
+          "rationale": "Granted microphone and camera access; enabled each control and observed both enabled states and live camera preview.",
+          "evidence": [
+            {
+              "path": "docs/02-construction/implementation/UC-01/runs/UC-01-GPT-6-Luna/flow-accuracy/evidence/repair-uc01-def-uc01-ui-01-resume-20261208/obs-bf-1/runtime-observation.json",
+              "kind": "ui",
+              "target_ids": [
+                "BF-1.5"
+              ]
+            }
+          ]
+        }
+      ],
+      "terminal_outcome": {
+        "status": "correct",
+        "rationale": "Display name validated at 50 characters; camera and microphone access were granted and both media controls were enabled.",
+        "evidence": [
+          {
+            "path": "docs/02-construction/implementation/UC-01/runs/UC-01-GPT-6-Luna/flow-accuracy/evidence/repair-uc01-def-uc01-ui-01-resume-20261208/obs-bf-1/runtime-observation.json",
+            "kind": "ui",
+            "target_ids": [
+              "terminal_outcome"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "flow_id": "AF-1",
+      "observation_id": "obs-af-1",
+      "entry_point": "http://localhost:8081/ pre-join interface",
+      "entry_kind": "ui",
+      "actual_preconditions": "Display name Alice; camera and microphone permissions granted; both controls enabled.",
+      "end_state": "Camera off restored the tile background and initials; microphone state remained independent and could also be turned off.",
+      "state": "completed",
+      "actions": [
+        {
+          "sequence": 1,
+          "action": "Started with live camera and microphone access.",
+          "actual_result": "Started with live camera and microphone access.",
+          "target_ids": [
+            "entry"
+          ],
+          "evidence": [
+            {
+              "path": "docs/02-construction/implementation/UC-01/runs/UC-01-GPT-6-Luna/flow-accuracy/evidence/repair-uc01-def-uc01-ui-01-resume-20261208/obs-af-1/runtime-observation.json",
+              "kind": "ui",
+              "target_ids": [
+                "entry"
+              ]
+            }
+          ]
+        },
+        {
+          "sequence": 2,
+          "action": "Turned camera off; the camera toggle reported off while the microphone remained on.",
+          "actual_result": "Turned camera off; the camera toggle reported off while the microphone remained on.",
+          "target_ids": [
+            "AF-1.3a",
+            "branch"
+          ],
+          "evidence": [
+            {
+              "path": "docs/02-construction/implementation/UC-01/runs/UC-01-GPT-6-Luna/flow-accuracy/evidence/repair-uc01-def-uc01-ui-01-resume-20261208/obs-af-1/runtime-observation.json",
+              "kind": "ui",
+              "target_ids": [
+                "AF-1.3a",
+                "branch"
+              ]
+            }
+          ]
+        },
+        {
+          "sequence": 3,
+          "action": "Observed the tile background and initials; then turned microphone off and observed its muted state while the camera remained off.",
+          "actual_result": "Observed the tile background and initials; then turned microphone off and observed its muted state while the camera remained off.",
+          "target_ids": [
+            "AF-1.3b",
+            "terminal_outcome"
+          ],
+          "evidence": [
+            {
+              "path": "docs/02-construction/implementation/UC-01/runs/UC-01-GPT-6-Luna/flow-accuracy/evidence/repair-uc01-def-uc01-ui-01-resume-20261208/obs-af-1/runtime-observation.json",
+              "kind": "ui",
+              "target_ids": [
+                "AF-1.3b",
+                "terminal_outcome"
+              ]
+            }
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "step_id": "AF-1.3a",
+          "status": "correct",
+          "rationale": "Turned camera off; the camera toggle reported off while the microphone remained on.",
+          "evidence": [
+            {
+              "path": "docs/02-construction/implementation/UC-01/runs/UC-01-GPT-6-Luna/flow-accuracy/evidence/repair-uc01-def-uc01-ui-01-resume-20261208/obs-af-1/runtime-observation.json",
+              "kind": "ui",
+              "target_ids": [
+                "AF-1.3a"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "AF-1.3b",
+          "status": "correct",
+          "rationale": "Observed the tile background and initials; then turned microphone off and observed its muted state while the camera remained off.",
+          "evidence": [
+            {
+              "path": "docs/02-construction/implementation/UC-01/runs/UC-01-GPT-6-Luna/flow-accuracy/evidence/repair-uc01-def-uc01-ui-01-resume-20261208/obs-af-1/runtime-observation.json",
+              "kind": "ui",
+              "target_ids": [
+                "AF-1.3b"
+              ]
+            }
+          ]
+        }
+      ],
+      "terminal_outcome": {
+        "status": "correct",
+        "rationale": "Camera off restored the tile background and initials; microphone state remained independent and could also be turned off.",
+        "evidence": [
+          {
+            "path": "docs/02-construction/implementation/UC-01/runs/UC-01-GPT-6-Luna/flow-accuracy/evidence/repair-uc01-def-uc01-ui-01-resume-20261208/obs-af-1/runtime-observation.json",
+            "kind": "ui",
+            "target_ids": [
+              "terminal_outcome"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "flow_id": "EF-1",
+      "observation_id": "obs-ef-1",
+      "entry_point": "http://localhost:8081/ pre-join interface",
+      "entry_kind": "ui",
+      "actual_preconditions": "Display name Alice; microphone and camera permissions were blocked separately in Chrome site settings.",
+      "end_state": "Denied requests left the respective media control off and displayed a dialog with Retry and Dismiss; retry repeated the request and dismiss closed the dialog.",
+      "state": "completed",
+      "actions": [
+        {
+          "sequence": 1,
+          "action": "Opened the pre-join page with media controls off.",
+          "actual_result": "Opened the pre-join page with media controls off.",
+          "target_ids": [
+            "entry"
+          ],
+          "evidence": [
+            {
+              "path": "docs/02-construction/implementation/UC-01/runs/UC-01-GPT-6-Luna/flow-accuracy/evidence/repair-uc01-def-uc01-ui-01-resume-20261208/obs-ef-1/runtime-observation.json",
+              "kind": "ui",
+              "target_ids": [
+                "entry"
+              ]
+            }
+          ]
+        },
+        {
+          "sequence": 2,
+          "action": "Requested blocked microphone access; observed permission-denied dialog, retried, and dismissed it. Requested blocked camera access and observed the same denial dialog.",
+          "actual_result": "Requested blocked microphone access; observed permission-denied dialog, retried, and dismissed it. Requested blocked camera access and observed the same denial dialog.",
+          "target_ids": [
+            "EF-1.4a",
+            "EF-1.4b",
+            "branch"
+          ],
+          "evidence": [
+            {
+              "path": "docs/02-construction/implementation/UC-01/runs/UC-01-GPT-6-Luna/flow-accuracy/evidence/repair-uc01-def-uc01-ui-01-resume-20261208/obs-ef-1/runtime-observation.json",
+              "kind": "ui",
+              "target_ids": [
+                "EF-1.4a",
+                "EF-1.4b",
+                "branch"
+              ]
+            }
+          ]
+        },
+        {
+          "sequence": 3,
+          "action": "Observed denied camera state remained off and returned to the pre-join screen after dismissal.",
+          "actual_result": "Observed denied camera state remained off and returned to the pre-join screen after dismissal.",
+          "target_ids": [
+            "terminal_outcome"
+          ],
+          "evidence": [
+            {
+              "path": "docs/02-construction/implementation/UC-01/runs/UC-01-GPT-6-Luna/flow-accuracy/evidence/repair-uc01-def-uc01-ui-01-resume-20261208/obs-ef-1/runtime-observation.json",
+              "kind": "ui",
+              "target_ids": [
+                "terminal_outcome"
+              ]
+            }
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "step_id": "EF-1.4a",
+          "status": "correct",
+          "rationale": "Requested blocked microphone access; observed permission-denied dialog, retried, and dismissed it. Requested blocked camera access and observed the same denial dialog.",
+          "evidence": [
+            {
+              "path": "docs/02-construction/implementation/UC-01/runs/UC-01-GPT-6-Luna/flow-accuracy/evidence/repair-uc01-def-uc01-ui-01-resume-20261208/obs-ef-1/runtime-observation.json",
+              "kind": "ui",
+              "target_ids": [
+                "EF-1.4a"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "EF-1.4b",
+          "status": "correct",
+          "rationale": "Requested blocked microphone access; observed permission-denied dialog, retried, and dismissed it. Requested blocked camera access and observed the same denial dialog.",
+          "evidence": [
+            {
+              "path": "docs/02-construction/implementation/UC-01/runs/UC-01-GPT-6-Luna/flow-accuracy/evidence/repair-uc01-def-uc01-ui-01-resume-20261208/obs-ef-1/runtime-observation.json",
+              "kind": "ui",
+              "target_ids": [
+                "EF-1.4b"
+              ]
+            }
+          ]
+        }
+      ],
+      "terminal_outcome": {
+        "status": "correct",
+        "rationale": "Denied requests left the respective media control off and displayed a dialog with Retry and Dismiss; retry repeated the request and dismiss closed the dialog.",
+        "evidence": [
+          {
+            "path": "docs/02-construction/implementation/UC-01/runs/UC-01-GPT-6-Luna/flow-accuracy/evidence/repair-uc01-def-uc01-ui-01-resume-20261208/obs-ef-1/runtime-observation.json",
+            "kind": "ui",
+            "target_ids": [
+              "terminal_outcome"
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "business_rules": [
+    {
+      "br_id": "BR-RJPP-01",
+      "status": "correct",
+      "rationale": "Permission and hardware: Both camera and microphone toggles became enabled only after browser permission was granted and live hardware access was available; both control states were observed on.",
+      "evidence": [
+        "docs/02-construction/implementation/UC-01/runs/UC-01-GPT-6-Luna/flow-accuracy/evidence/repair-uc01-def-uc01-ui-01-resume-20261208/obs-bf-1/runtime-observation.json"
+      ],
+      "runtime_observation_ids": [
+        "obs-bf-1"
+      ]
+    },
+    {
+      "br_id": "BR-RJPP-02",
+      "status": "correct",
+      "rationale": "Viewer preview muted: The runtime command role is HOST. The rule is an implication whose VIEWER antecedent is false for this invocation, so the observed command does not enable media under the viewer condition.",
+      "evidence": [
+        "docs/02-construction/implementation/UC-01/runs/UC-01-GPT-6-Luna/flow-accuracy/evidence/repair-uc01-def-uc01-ui-01-resume-20261208/obs-bf-1/runtime-observation.json"
+      ],
+      "runtime_observation_ids": [
+        "obs-bf-1"
+      ]
+    },
+    {
+      "br_id": "BR-RJPP-03",
+      "status": "correct",
+      "rationale": "Name readiness: Preview readiness matched the trimmed-name rule: blank and whitespace-only values and 51 characters kept Go Live disabled; Alice and exactly 50 characters enabled it.",
+      "evidence": [
+        "docs/02-construction/implementation/UC-01/runs/UC-01-GPT-6-Luna/flow-accuracy/evidence/repair-uc01-def-uc01-ui-01-resume-20261208/obs-bf-1/runtime-observation.json"
+      ],
+      "runtime_observation_ids": [
+        "obs-bf-1"
+      ]
+    },
+    {
+      "br_id": "BR-RJPP-04",
+      "status": "correct",
+      "rationale": "Preview key: App.tsx retains one participantKey for the component and passes it to PreviewService.prepare; previewService.ts returns command.participantKey unchanged. The runtime flow invoked that prepared state.",
+      "evidence": [
+        "docs/02-construction/implementation/UC-01/runs/UC-01-GPT-6-Luna/flow-accuracy/evidence/repair-uc01-def-uc01-ui-01-resume-20261208/obs-bf-1/runtime-observation.json"
+      ],
+      "runtime_observation_ids": [
+        "obs-bf-1"
+      ]
+    },
+    {
+      "br_id": "BR-RJPP-05",
+      "status": "correct",
+      "rationale": "Camera denied state: With camera permission blocked, the camera control remained off and the permission-denied dialog appeared.",
+      "evidence": [
+        "docs/02-construction/implementation/UC-01/runs/UC-01-GPT-6-Luna/flow-accuracy/evidence/repair-uc01-def-uc01-ui-01-resume-20261208/obs-ef-1/runtime-observation.json"
+      ],
+      "runtime_observation_ids": [
+        "obs-ef-1"
+      ]
+    },
+    {
+      "br_id": "BR-RJPP-06",
+      "status": "correct",
+      "rationale": "Microphone denied state: With microphone permission blocked, the microphone control remained off and the permission-denied dialog appeared.",
+      "evidence": [
+        "docs/02-construction/implementation/UC-01/runs/UC-01-GPT-6-Luna/flow-accuracy/evidence/repair-uc01-def-uc01-ui-01-resume-20261208/obs-ef-1/runtime-observation.json"
+      ],
+      "runtime_observation_ids": [
+        "obs-ef-1"
+      ]
+    },
+    {
+      "br_id": "BR-RJPP-07",
+      "status": "correct",
+      "rationale": "Client local preview: Preview preparation and media-state changes remained in the client preview; the inspected App.tsx/PreviewService path contains no Participant, MediaPreference, or ViewPreference persistence operation.",
+      "evidence": [
+        "docs/02-construction/implementation/UC-01/runs/UC-01-GPT-6-Luna/flow-accuracy/evidence/repair-uc01-def-uc01-ui-01-resume-20261208/obs-bf-1/runtime-observation.json",
+        "docs/02-construction/implementation/UC-01/runs/UC-01-GPT-6-Luna/flow-accuracy/evidence/repair-uc01-def-uc01-ui-01-resume-20261208/obs-af-1/runtime-observation.json"
+      ],
+      "runtime_observation_ids": [
+        "obs-bf-1",
+        "obs-af-1"
+      ]
+    }
+  ],
+  "defects": [
+    {
+      "defect_id": "DEF-UC01-UI-01",
+      "status": "resolved",
+      "evidence": [
+        "docs/02-construction/implementation/UC-01/runs/UC-01-GPT-6-Luna/flow-accuracy/evidence/repair-uc01-def-uc01-ui-01-resume-20261208/obs-af-1/runtime-observation.json"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "artifact_type": "source-generation-input",
+  "uc_id": "UC-01",
+  "run_id": "UC-01-GPT-6-Luna",
+  "configuration_id": "CFG-UC-01-GPT-6-Luna",
+  "model": "GPT-6-Luna",
+  "replicate": null,
+  "replicate_reason": "Not emitted by the source preflight; configuration contents are outside this operation's read boundary.",
+  "order": null,
+  "order_reason": "Not emitted by the source preflight; configuration contents are outside this operation's read boundary.",
+  "prompt": {
+    "path": "docs/02-construction/coding-prompts/UC-01-coding-prompt.md",
+    "sha256": "sha256:2f8c8572024ec927c6be5c6d3e3d45a696da07b5763a68770780ba55e80e1f12"
+  },
+  "current_input_source_hash": "sha256:8afdf7660e32fca088aa1df540e4610cbc22c32c94330aa4fcfe54e35fab887e",
+  "predecessor_hash": "sha256:8afdf7660e32fca088aa1df540e4610cbc22c32c94330aa4fcfe54e35fab887e",
+  "predecessor_hash_basis": "The source preflight returned this hash immediately before source mutation; no prior source-input.json existed."
+}

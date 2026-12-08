@@ -1,0 +1,27 @@
+{
+  "artifact_type": "source-generation-output",
+  "uc_id": "UC-01",
+  "run_id": "UC-01-GPT-6-Luna",
+  "configuration_id": "CFG-UC-01-GPT-6-Luna",
+  "model": "GPT-6-Luna",
+  "source_revision": "sha256:1885c3ca74ec6a97b1740cb51303bf9b6b3b719046f01df3fd1cf8bfcf3ab982",
+  "changed_files": [
+    "finalsource/fe/src/App.tsx",
+    "finalsource/fe/src/index.css",
+    "finalsource/fe/src/previewService.ts"
+  ],
+  "diff_path": "docs/02-construction/implementation/UC-01/runs/UC-01-GPT-6-Luna/source-diff.patch",
+  "diff_sha256": "sha256:831c05b8f2c1158d3d2b9b1893fbf90725aea0e58013b4d07c2607e0b5b6b83e",
+  "source_generation_segments": [{
+    "segment_id": "source-generation-uc01-gpt6luna-20261208-b1",
+    "start": "2026-12-08T15:33:18.683+07:00",
+    "end": "2026-12-08T15:37:47.886+07:00",
+    "timing_protocol": "generation_execution_with_separate_sub_prompt_and_repair_v3"
+  }, {
+    "segment_id": "source-generation-uc01-gpt6luna-20261208-b2",
+    "start": "2026-12-08T15:39:35.561+07:00",
+    "end": "2026-12-08T15:39:53.668+07:00",
+    "timing_protocol": "generation_execution_with_separate_sub_prompt_and_repair_v3"
+  }],
+  "checks": "Not run; this operation ended immediately after source generation."
+}

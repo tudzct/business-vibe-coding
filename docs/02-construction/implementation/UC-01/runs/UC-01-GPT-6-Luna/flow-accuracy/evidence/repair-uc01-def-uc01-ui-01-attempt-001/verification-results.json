@@ -1,0 +1,463 @@
+{
+  "uc_id": "UC-01",
+  "run_id": "UC-01-GPT-6-Luna",
+  "assessment_id": "repair-uc01-def-uc01-ui-01-attempt-001",
+  "captured_at": "2026-12-08T16:54:18+07:00",
+  "limitations": [
+    {
+      "category": "missing_evidence",
+      "affected_targets": "BR-RJPP-01, BR-RJPP-02, BR-RJPP-03, BR-RJPP-04, BR-RJPP-05, BR-RJPP-06, BR-RJPP-07",
+      "reason": "The prepared verification plan lists this business-rule ID but provides no rule text; the active run contract prohibits reading the use-case source, so its semantics cannot be evaluated from the authorized inputs.",
+      "impact": "Business-rule correctness cannot be concluded; all seven BR targets are recorded as not_evaluable."
+    },
+    {
+      "category": "environment",
+      "affected_targets": "microphone permission denial",
+      "reason": "After microphone permission was blocked in Chrome settings and the page reloaded, the UI remained in Requesting microphone access during observation; no denial response was surfaced.",
+      "impact": "Microphone-specific denial handling was not concluded. Camera denial, Retry, and Dismiss were observed separately."
+    }
+  ],
+  "execution_blocker_defect_ids": [],
+  "flows": [
+    {
+      "flow_id": "BF-1",
+      "observation_id": "obs-bf-1",
+      "entry_point": "http://localhost:8081/ pre-join interface",
+      "entry_kind": "ui",
+      "actual_preconditions": "Fresh Chrome page; no display name; camera and microphone off.",
+      "end_state": "Display name Alice entered; Go Live enabled; camera preview successfully enabled.",
+      "state": "completed",
+      "actions": [
+        {
+          "sequence": 1,
+          "action": "Opened the pre-join interface.",
+          "actual_result": "Opened the pre-join interface.",
+          "target_ids": [
+            "entry"
+          ],
+          "evidence": [
+            {
+              "path": "docs/02-construction/implementation/UC-01/runs/UC-01-GPT-6-Luna/flow-accuracy/evidence/repair-uc01-def-uc01-ui-01-attempt-001/obs-bf-1/runtime-observation.json",
+              "kind": "ui",
+              "target_ids": [
+                "entry"
+              ]
+            }
+          ]
+        },
+        {
+          "sequence": 2,
+          "action": "Entered Alice; Go Live became enabled. Turned the camera on and observed a live camera preview.",
+          "actual_result": "Entered Alice; Go Live became enabled. Turned the camera on and observed a live camera preview.",
+          "target_ids": [
+            "BF-1.1",
+            "BF-1.2",
+            "BF-1.3",
+            "BF-1.4",
+            "BF-1.5"
+          ],
+          "evidence": [
+            {
+              "path": "docs/02-construction/implementation/UC-01/runs/UC-01-GPT-6-Luna/flow-accuracy/evidence/repair-uc01-def-uc01-ui-01-attempt-001/obs-bf-1/runtime-observation.json",
+              "kind": "ui",
+              "target_ids": [
+                "BF-1.1",
+                "BF-1.2",
+                "BF-1.3",
+                "BF-1.4",
+                "BF-1.5"
+              ]
+            }
+          ]
+        },
+        {
+          "sequence": 3,
+          "action": "Observed the enabled Go Live readiness state.",
+          "actual_result": "Observed the enabled Go Live readiness state.",
+          "target_ids": [
+            "terminal_outcome"
+          ],
+          "evidence": [
+            {
+              "path": "docs/02-construction/implementation/UC-01/runs/UC-01-GPT-6-Luna/flow-accuracy/evidence/repair-uc01-def-uc01-ui-01-attempt-001/obs-bf-1/runtime-observation.json",
+              "kind": "ui",
+              "target_ids": [
+                "terminal_outcome"
+              ]
+            }
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "step_id": "BF-1.1",
+          "status": "correct",
+          "rationale": "Entered Alice; Go Live became enabled. Turned the camera on and observed a live camera preview.",
+          "evidence": [
+            {
+              "path": "docs/02-construction/implementation/UC-01/runs/UC-01-GPT-6-Luna/flow-accuracy/evidence/repair-uc01-def-uc01-ui-01-attempt-001/obs-bf-1/runtime-observation.json",
+              "kind": "ui",
+              "target_ids": [
+                "BF-1.1"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "BF-1.2",
+          "status": "correct",
+          "rationale": "Entered Alice; Go Live became enabled. Turned the camera on and observed a live camera preview.",
+          "evidence": [
+            {
+              "path": "docs/02-construction/implementation/UC-01/runs/UC-01-GPT-6-Luna/flow-accuracy/evidence/repair-uc01-def-uc01-ui-01-attempt-001/obs-bf-1/runtime-observation.json",
+              "kind": "ui",
+              "target_ids": [
+                "BF-1.2"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "BF-1.3",
+          "status": "correct",
+          "rationale": "Entered Alice; Go Live became enabled. Turned the camera on and observed a live camera preview.",
+          "evidence": [
+            {
+              "path": "docs/02-construction/implementation/UC-01/runs/UC-01-GPT-6-Luna/flow-accuracy/evidence/repair-uc01-def-uc01-ui-01-attempt-001/obs-bf-1/runtime-observation.json",
+              "kind": "ui",
+              "target_ids": [
+                "BF-1.3"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "BF-1.4",
+          "status": "correct",
+          "rationale": "Entered Alice; Go Live became enabled. Turned the camera on and observed a live camera preview.",
+          "evidence": [
+            {
+              "path": "docs/02-construction/implementation/UC-01/runs/UC-01-GPT-6-Luna/flow-accuracy/evidence/repair-uc01-def-uc01-ui-01-attempt-001/obs-bf-1/runtime-observation.json",
+              "kind": "ui",
+              "target_ids": [
+                "BF-1.4"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "BF-1.5",
+          "status": "correct",
+          "rationale": "Entered Alice; Go Live became enabled. Turned the camera on and observed a live camera preview.",
+          "evidence": [
+            {
+              "path": "docs/02-construction/implementation/UC-01/runs/UC-01-GPT-6-Luna/flow-accuracy/evidence/repair-uc01-def-uc01-ui-01-attempt-001/obs-bf-1/runtime-observation.json",
+              "kind": "ui",
+              "target_ids": [
+                "BF-1.5"
+              ]
+            }
+          ]
+        }
+      ],
+      "terminal_outcome": {
+        "status": "correct",
+        "rationale": "Display name Alice entered; Go Live enabled; camera preview successfully enabled.",
+        "evidence": [
+          {
+            "path": "docs/02-construction/implementation/UC-01/runs/UC-01-GPT-6-Luna/flow-accuracy/evidence/repair-uc01-def-uc01-ui-01-attempt-001/obs-bf-1/runtime-observation.json",
+            "kind": "ui",
+            "target_ids": [
+              "terminal_outcome"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "flow_id": "AF-1",
+      "observation_id": "obs-af-1",
+      "entry_point": "Pre-join interface after the camera preview was enabled.",
+      "entry_kind": "ui",
+      "actual_preconditions": "Display name Alice; camera preview active; microphone off.",
+      "end_state": "Camera off; fallback initials and tile background visible; microphone remains off.",
+      "state": "completed",
+      "actions": [
+        {
+          "sequence": 1,
+          "action": "Started from the active camera preview.",
+          "actual_result": "Started from the active camera preview.",
+          "target_ids": [
+            "entry"
+          ],
+          "evidence": [
+            {
+              "path": "docs/02-construction/implementation/UC-01/runs/UC-01-GPT-6-Luna/flow-accuracy/evidence/repair-uc01-def-uc01-ui-01-attempt-001/obs-af-1/runtime-observation.json",
+              "kind": "ui",
+              "target_ids": [
+                "entry"
+              ]
+            }
+          ]
+        },
+        {
+          "sequence": 2,
+          "action": "Turned the camera off; the camera control changed to Turn camera on.",
+          "actual_result": "Turned the camera off; the camera control changed to Turn camera on.",
+          "target_ids": [
+            "AF-1.3a",
+            "branch"
+          ],
+          "evidence": [
+            {
+              "path": "docs/02-construction/implementation/UC-01/runs/UC-01-GPT-6-Luna/flow-accuracy/evidence/repair-uc01-def-uc01-ui-01-attempt-001/obs-af-1/runtime-observation.json",
+              "kind": "ui",
+              "target_ids": [
+                "AF-1.3a",
+                "branch"
+              ]
+            }
+          ]
+        },
+        {
+          "sequence": 3,
+          "action": "Observed the stopped video no longer covering the fallback; initials A and tile background were visible while the microphone remained off.",
+          "actual_result": "Observed the stopped video no longer covering the fallback; initials A and tile background were visible while the microphone remained off.",
+          "target_ids": [
+            "AF-1.3b",
+            "terminal_outcome"
+          ],
+          "evidence": [
+            {
+              "path": "docs/02-construction/implementation/UC-01/runs/UC-01-GPT-6-Luna/flow-accuracy/evidence/repair-uc01-def-uc01-ui-01-attempt-001/obs-af-1/runtime-observation.json",
+              "kind": "ui",
+              "target_ids": [
+                "AF-1.3b",
+                "terminal_outcome"
+              ]
+            }
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "step_id": "AF-1.3a",
+          "status": "correct",
+          "rationale": "Turned the camera off; the camera control changed to Turn camera on.",
+          "evidence": [
+            {
+              "path": "docs/02-construction/implementation/UC-01/runs/UC-01-GPT-6-Luna/flow-accuracy/evidence/repair-uc01-def-uc01-ui-01-attempt-001/obs-af-1/runtime-observation.json",
+              "kind": "ui",
+              "target_ids": [
+                "AF-1.3a"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "AF-1.3b",
+          "status": "correct",
+          "rationale": "Observed the stopped video no longer covering the fallback; initials A and tile background were visible while the microphone remained off.",
+          "evidence": [
+            {
+              "path": "docs/02-construction/implementation/UC-01/runs/UC-01-GPT-6-Luna/flow-accuracy/evidence/repair-uc01-def-uc01-ui-01-attempt-001/obs-af-1/runtime-observation.json",
+              "kind": "ui",
+              "target_ids": [
+                "AF-1.3b"
+              ]
+            }
+          ]
+        }
+      ],
+      "terminal_outcome": {
+        "status": "correct",
+        "rationale": "Camera off; fallback initials and tile background visible; microphone remains off.",
+        "evidence": [
+          {
+            "path": "docs/02-construction/implementation/UC-01/runs/UC-01-GPT-6-Luna/flow-accuracy/evidence/repair-uc01-def-uc01-ui-01-attempt-001/obs-af-1/runtime-observation.json",
+            "kind": "ui",
+            "target_ids": [
+              "terminal_outcome"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "flow_id": "EF-1",
+      "observation_id": "obs-ef-1",
+      "entry_point": "Pre-join interface with camera permission blocked in Chrome site settings.",
+      "entry_kind": "ui",
+      "actual_preconditions": "Display name Alice; browser camera permission blocked.",
+      "end_state": "Dismissed permission-denied dialog; pre-join interface restored.",
+      "state": "completed",
+      "actions": [
+        {
+          "sequence": 1,
+          "action": "Opened the pre-join interface with camera permission blocked.",
+          "actual_result": "Opened the pre-join interface with camera permission blocked.",
+          "target_ids": [
+            "entry"
+          ],
+          "evidence": [
+            {
+              "path": "docs/02-construction/implementation/UC-01/runs/UC-01-GPT-6-Luna/flow-accuracy/evidence/repair-uc01-def-uc01-ui-01-attempt-001/obs-ef-1/runtime-observation.json",
+              "kind": "ui",
+              "target_ids": [
+                "entry"
+              ]
+            }
+          ]
+        },
+        {
+          "sequence": 2,
+          "action": "Requested camera access and observed the permission-denied dialog with Retry and Dismiss.",
+          "actual_result": "Requested camera access and observed the permission-denied dialog with Retry and Dismiss.",
+          "target_ids": [
+            "EF-1.4a",
+            "EF-1.4b",
+            "branch"
+          ],
+          "evidence": [
+            {
+              "path": "docs/02-construction/implementation/UC-01/runs/UC-01-GPT-6-Luna/flow-accuracy/evidence/repair-uc01-def-uc01-ui-01-attempt-001/obs-ef-1/runtime-observation.json",
+              "kind": "ui",
+              "target_ids": [
+                "EF-1.4a",
+                "EF-1.4b",
+                "branch"
+              ]
+            }
+          ]
+        },
+        {
+          "sequence": 3,
+          "action": "Selected Retry and observed the dialog remain after denial; selected Dismiss and observed the dialog close.",
+          "actual_result": "Selected Retry and observed the dialog remain after denial; selected Dismiss and observed the dialog close.",
+          "target_ids": [
+            "terminal_outcome"
+          ],
+          "evidence": [
+            {
+              "path": "docs/02-construction/implementation/UC-01/runs/UC-01-GPT-6-Luna/flow-accuracy/evidence/repair-uc01-def-uc01-ui-01-attempt-001/obs-ef-1/runtime-observation.json",
+              "kind": "ui",
+              "target_ids": [
+                "terminal_outcome"
+              ]
+            }
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "step_id": "EF-1.4a",
+          "status": "correct",
+          "rationale": "Requested camera access and observed the permission-denied dialog with Retry and Dismiss.",
+          "evidence": [
+            {
+              "path": "docs/02-construction/implementation/UC-01/runs/UC-01-GPT-6-Luna/flow-accuracy/evidence/repair-uc01-def-uc01-ui-01-attempt-001/obs-ef-1/runtime-observation.json",
+              "kind": "ui",
+              "target_ids": [
+                "EF-1.4a"
+              ]
+            }
+          ]
+        },
+        {
+          "step_id": "EF-1.4b",
+          "status": "correct",
+          "rationale": "Requested camera access and observed the permission-denied dialog with Retry and Dismiss.",
+          "evidence": [
+            {
+              "path": "docs/02-construction/implementation/UC-01/runs/UC-01-GPT-6-Luna/flow-accuracy/evidence/repair-uc01-def-uc01-ui-01-attempt-001/obs-ef-1/runtime-observation.json",
+              "kind": "ui",
+              "target_ids": [
+                "EF-1.4b"
+              ]
+            }
+          ]
+        }
+      ],
+      "terminal_outcome": {
+        "status": "correct",
+        "rationale": "Dismissed permission-denied dialog; pre-join interface restored.",
+        "evidence": [
+          {
+            "path": "docs/02-construction/implementation/UC-01/runs/UC-01-GPT-6-Luna/flow-accuracy/evidence/repair-uc01-def-uc01-ui-01-attempt-001/obs-ef-1/runtime-observation.json",
+            "kind": "ui",
+            "target_ids": [
+              "terminal_outcome"
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "business_rules": [
+    {
+      "br_id": "BR-RJPP-01",
+      "status": "not_evaluable",
+      "rationale": "The prepared verification plan lists this business-rule ID but provides no rule text; the active run contract prohibits reading the use-case source, so its semantics cannot be evaluated from the authorized inputs.",
+      "evidence": [],
+      "runtime_observation_ids": [],
+      "unavailable_reason": "The prepared verification plan lists this business-rule ID but provides no rule text; the active run contract prohibits reading the use-case source, so its semantics cannot be evaluated from the authorized inputs."
+    },
+    {
+      "br_id": "BR-RJPP-02",
+      "status": "not_evaluable",
+      "rationale": "The prepared verification plan lists this business-rule ID but provides no rule text; the active run contract prohibits reading the use-case source, so its semantics cannot be evaluated from the authorized inputs.",
+      "evidence": [],
+      "runtime_observation_ids": [],
+      "unavailable_reason": "The prepared verification plan lists this business-rule ID but provides no rule text; the active run contract prohibits reading the use-case source, so its semantics cannot be evaluated from the authorized inputs."
+    },
+    {
+      "br_id": "BR-RJPP-03",
+      "status": "not_evaluable",
+      "rationale": "The prepared verification plan lists this business-rule ID but provides no rule text; the active run contract prohibits reading the use-case source, so its semantics cannot be evaluated from the authorized inputs.",
+      "evidence": [],
+      "runtime_observation_ids": [],
+      "unavailable_reason": "The prepared verification plan lists this business-rule ID but provides no rule text; the active run contract prohibits reading the use-case source, so its semantics cannot be evaluated from the authorized inputs."
+    },
+    {
+      "br_id": "BR-RJPP-04",
+      "status": "not_evaluable",
+      "rationale": "The prepared verification plan lists this business-rule ID but provides no rule text; the active run contract prohibits reading the use-case source, so its semantics cannot be evaluated from the authorized inputs.",
+      "evidence": [],
+      "runtime_observation_ids": [],
+      "unavailable_reason": "The prepared verification plan lists this business-rule ID but provides no rule text; the active run contract prohibits reading the use-case source, so its semantics cannot be evaluated from the authorized inputs."
+    },
+    {
+      "br_id": "BR-RJPP-05",
+      "status": "not_evaluable",
+      "rationale": "The prepared verification plan lists this business-rule ID but provides no rule text; the active run contract prohibits reading the use-case source, so its semantics cannot be evaluated from the authorized inputs.",
+      "evidence": [],
+      "runtime_observation_ids": [],
+      "unavailable_reason": "The prepared verification plan lists this business-rule ID but provides no rule text; the active run contract prohibits reading the use-case source, so its semantics cannot be evaluated from the authorized inputs."
+    },
+    {
+      "br_id": "BR-RJPP-06",
+      "status": "not_evaluable",
+      "rationale": "The prepared verification plan lists this business-rule ID but provides no rule text; the active run contract prohibits reading the use-case source, so its semantics cannot be evaluated from the authorized inputs.",
+      "evidence": [],
+      "runtime_observation_ids": [],
+      "unavailable_reason": "The prepared verification plan lists this business-rule ID but provides no rule text; the active run contract prohibits reading the use-case source, so its semantics cannot be evaluated from the authorized inputs."
+    },
+    {
+      "br_id": "BR-RJPP-07",
+      "status": "not_evaluable",
+      "rationale": "The prepared verification plan lists this business-rule ID but provides no rule text; the active run contract prohibits reading the use-case source, so its semantics cannot be evaluated from the authorized inputs.",
+      "evidence": [],
+      "runtime_observation_ids": [],
+      "unavailable_reason": "The prepared verification plan lists this business-rule ID but provides no rule text; the active run contract prohibits reading the use-case source, so its semantics cannot be evaluated from the authorized inputs."
+    }
+  ],
+  "defects": [
+    {
+      "defect_id": "DEF-UC01-UI-01",
+      "status": "resolved",
+      "evidence": [
+        "docs/02-construction/implementation/UC-01/runs/UC-01-GPT-6-Luna/flow-accuracy/evidence/repair-uc01-def-uc01-ui-01-attempt-001/obs-af-1/runtime-observation.json"
+      ]
+    }
+  ]
+}

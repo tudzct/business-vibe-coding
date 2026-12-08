@@ -1,0 +1,13 @@
+{
+  "captured_at": "2026-12-08T17:38:18.085774+07:00",
+  "files": [
+    {
+      "path": "finalsource/fe/src/App.tsx",
+      "sha256": "sha256:251ab1b3eae4cb497c816e8be401de9594cb6f6745a7d1a69e26e8f16bdcca27"
+    },
+    {
+      "path": "finalsource/fe/src/index.css",
+      "sha256": "sha256:09c40bcc0b665c6c3318888556925a8fe0996b4a539ae89775fc109bda7cf2af"
+    }
+  ]
+}

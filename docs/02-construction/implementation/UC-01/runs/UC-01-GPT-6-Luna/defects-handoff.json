@@ -1,0 +1,70 @@
+{
+  "schema_version": 2,
+  "artifact_type": "defects-handoff",
+  "uc_id": "UC-01",
+  "run_id": "UC-01-GPT-6-Luna",
+  "source_revision": "sha256:1885c3ca74ec6a97b1740cb51303bf9b6b3b719046f01df3fd1cf8bfcf3ab982",
+  "canonical_defects_sha256": "sha256:607dc0f084ff3228802e5880a9604b862d94f8bca22bf9af16c41269d08b9504",
+  "accepted_results_sha256": "sha256:6b3cea3f6b38519f797c3a075fa57e6ad736d980c43d5dae41ff84319b6ba737",
+  "status": "ready",
+  "defects": [
+    {
+      "defect_id": "DEF-UC01-UI-01",
+      "fingerprint": "sha256:1316ea85b81dd6b2677fceb46ded862be7ecfe641de3db8ef1998486dd603edb",
+      "category": "ui",
+      "title": "Camera-off toggle leaves black video element obscuring avatar fallback",
+      "description": "When toggling the camera off after it was previously enabled, toggleDevice('camera') in finalsource/fe/src/App.tsx stops the video tracks without clearing videoRef.current.srcObject or hiding the <video> element. Because .video-tile video is positioned absolutely over the entire tile (position: absolute; inset: 0; width: 100%; height: 100%) in finalsource/fe/src/index.css, the stopped <video> element renders a solid black rectangle that covers .video-tile and .avatar-fallback instead of restoring the camera-off avatar fallback.",
+      "reproduction_steps": [
+        "Open the pre-join screen at http://localhost:8081/ and enter display name 'Alice'.",
+        "Click 'Turn camera on' and allow camera access so the live video preview renders.",
+        "Click 'Turn camera off' to disable the camera."
+      ],
+      "scope": {
+        "affected_br_ids": [],
+        "affected_flow_ids": [
+          "AF-1"
+        ],
+        "affected_flow_step_ids": [
+          "AF-1.3b"
+        ],
+        "affected_api_ids": [],
+        "affected_ui_targets": [
+          ".video-tile",
+          "video[aria-label='Camera preview']",
+          ".avatar-fallback"
+        ],
+        "affected_files": [
+          "finalsource/fe/src/App.tsx",
+          "finalsource/fe/src/index.css"
+        ]
+      },
+      "evidence": [
+        {
+          "source_file": "docs/02-construction/implementation/UC-01/runs/UC-01-GPT-6-Luna/flow-accuracy/evidence/assess-uc01-gpt6luna-initial/obs-af1-media-toggle/camera-off-black-tile.png",
+          "line_start": null,
+          "line_end": null,
+          "locator": "runtime screenshot (1280x800)",
+          "defect_finding": "After toggling camera off, the preview tile renders as a solid black rectangle with only the top-right muted-mic indicator visible, completely hiding .video-tile background and .avatar-fallback 'A'.",
+          "content": "Screenshot at 1280x800 after clicking 'Turn camera off' and 'Turn microphone off' with displayName 'Alice': the camera and microphone buttons show off state (slashed icons) and 'Go Live' is enabled, but the entire 480x337.5 preview tile is solid black except for the top-right muted microphone badge; the #11131a tile background and purple 'A' avatar fallback are completely obscured."
+        },
+        {
+          "source_file": "docs/02-construction/implementation/UC-01/runs/UC-01-GPT-6-Luna/flow-accuracy/evidence/assess-uc01-gpt6luna-initial/obs-af1-media-toggle/af1-runtime-trace.json",
+          "line_start": null,
+          "line_end": null,
+          "locator": "toggle_off.dom_video_tile",
+          "defect_finding": "DOM inspection shows <video> remains visible (480x337.5) over .avatar-fallback 'A' after toggling camera off.",
+          "content": "{\n  \"observation_id\": \"obs-af1-media-toggle\",\n  \"url\": \"http://localhost:8081\",\n  \"viewport\": \"1280x800\",\n  \"toggle_on\": {\n    \"camera_on_at\": \"2026-12-08T09:11:09.186Z\",\n    \"camera_aria_pressed\": \"true\",\n    \"mic_on_at\": \"2026-12-08T09:11:32.099Z\",\n    \"mic_aria_pressed\": \"true\"\n  },\n  \"toggle_off\": {\n    \"settled_at\": \"2026-12-08T09:14:41.300Z\",\n    \"camera_button\": {\n      \"aria_label\": \"Turn camera on\",\n      \"aria_pressed\": \"false\",\n      \"disabled\": false\n    },\n    \"microphone_button\": {\n      \"aria_label\": \"Turn microphone on\",\n      \"aria_pressed\": \"false\",\n      \"disabled\": false\n    },\n    \"tile_mic_indicator\": \"muted-mic\",\n    \"dom_video_tile\": {\n      \"video_present\": true,\n      \"video_visible\": true,\n      \"video_bounding_box\": {\n        \"x\": 168.5,\n        \"y\": 308.75,\n        \"width\": 480,\n        \"height\": 337.5\n      },\n      \"avatar_fallback_in_dom\": \"A\",\n      \"visual_observation\": \"Solid black <video> rectangle obscures .video-tile background and .avatar-fallback 'A'.\"\n    }\n  }\n}"
+        },
+        {
+          "source_file": "finalsource/fe/src/App.tsx",
+          "line_start": null,
+          "line_end": null,
+          "locator": "finalsource/fe/src/App.tsx:70-89, finalsource/fe/src/index.css:20-22",
+          "defect_finding": "toggleDevice stops video tracks without clearing srcObject or hiding <video> when cameraEnabled is false; .video-tile video in index.css:21 covers .avatar-fallback.",
+          "content": "{\n  \"source_revision\": \"sha256:1885c3ca74ec6a97b1740cb51303bf9b6b3b719046f01df3fd1cf8bfcf3ab982\",\n  \"findings\": [\n    {\n      \"id\": \"SF-UC01-BR02\",\n      \"file\": \"finalsource/fe/src/previewService.ts\",\n      \"lines\": \"25-39\",\n      \"claim\": \"PreviewService.prepare enforces viewer := command.role === 'VIEWER' and sets cameraEnabled and microphoneEnabled to false when viewer is true.\",\n      \"runtime_limitation\": \"finalsource/fe/src/App.tsx line 20 hardcodes useState<ParticipantRole>('HOST') with no UI role switcher in UC-01, so VIEWER role cannot be exercised through the UI.\"\n    },\n    {\n      \"id\": \"SF-UC01-BR04\",\n      \"file\": \"finalsource/fe/src/previewService.ts\",\n      \"lines\": \"30\",\n      \"claim\": \"PreviewService.prepare returns participantKey: command.participantKey unchanged; App.tsx line 28 initializes participantKey via crypto.randomUUID() and passes it at line 30.\",\n      \"runtime_limitation\": \"participantKey is internal client state not rendered in the DOM.\"\n    },\n    {\n      \"id\": \"SF-UC01-BR05-BR06\",\n      \"file\": \"finalsource/fe/src/previewService.ts\",\n      \"lines\": \"35-36\",\n      \"claim\": \"PreviewService.prepare requires media.cameraPermission === 'GRANTED' for cameraEnabled and media.microphonePermission === 'GRANTED' for microphoneEnabled; App.tsx lines 64-66 map NotAllowedError/PermissionDeniedError to DENIED with enabled=false.\",\n      \"runtime_limitation\": \"Initial UNKNOWN (non-GRANTED) state was observed at runtime; DENIED state could not be triggered because native browser permissions were granted and not revocable in the webview session.\"\n    },\n    {\n      \"id\": \"SF-UC01-UI-01\",\n      \"file\": \"finalsource/fe/src/App.tsx\",\n      \"lines\": \"34-37, 70-75, 86-89\",\n      \"related_css\": \"finalsource/fe/src/index.css:20-22\",\n      \"claim\": \"toggleDevice(camera) stops video tracks when turning camera off without clearing videoRef.current.srcObject or hiding <video>, and .video-tile video uses position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover above .avatar-fallback in stacking order, causing a solid black rectangle to obscure .video-tile and .avatar-fallback after turning camera off.\"\n    }\n  ]\n}"
+        }
+      ],
+      "required_correction": "Affected Flow IDs: AF-1.\n\nAffected Flow step IDs: AF-1.3b.\n\nAuthoritative affected Flow steps:\n\n```text\n3b : The client updates the preview interface to reflect the resulting control state.\n```\n\nComplete affected Flow definitions and outcome semantics:\n\n```text\nAF-1: Adjust preview media state\n\n3a : The prospective participant changes a media control on the pre-join interface.\n3b : The client updates the preview interface to reflect the resulting control state.\n```\n\nAffected functional UI targets: .video-tile, video[aria-label='Camera preview'], .avatar-fallback.\n\nRequired observable behavior after repair:\n\nWhen camera is toggled off on the pre-join screen, the preview tile must clear or hide the inactive video element so that the .video-tile background and .avatar-fallback (displaying the participant initials or person icon) are visibly restored, matching the initial camera-off state."
+    }
+  ]
+}

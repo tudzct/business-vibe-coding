@@ -1,0 +1,47 @@
+{
+  "observation_id": "obs-repair-runtime",
+  "captured_at": "2026-12-08T16:51:58+07:00",
+  "runtime": "Docker Compose rebuilt frontend and backend; Chrome at http://localhost:8081/",
+  "retained_media": false,
+  "observations": [
+    {
+      "flow_id": "BF-1",
+      "entry": "Opened the pre-join screen in Chrome.",
+      "actions": [
+        "Entered display name Alice.",
+        "Observed Go Live become enabled while the camera and microphone controls were off.",
+        "Enabled the camera; the live camera preview appeared and the control changed to Turn camera off. No camera image was retained in this evidence file."
+      ],
+      "result": "Pre-join interface rendered, display name was accepted, readiness became enabled, and a live camera preview was available."
+    },
+    {
+      "flow_id": "AF-1",
+      "entry": "Pre-join screen with display name Alice and camera preview active.",
+      "actions": [
+        "Turned the camera off while the microphone remained off.",
+        "Observed the camera control change to Turn camera on.",
+        "Observed the participant initials fallback centered over the visible tile background; the stopped video no longer covered the fallback."
+      ],
+      "result": "Camera-off state restored the visible fallback. Microphone remained off."
+    },
+    {
+      "flow_id": "EF-1",
+      "entry": "Pre-join screen with camera permission blocked in Chrome site settings.",
+      "actions": [
+        "Requested camera access.",
+        "Observed the permission-denied dialog with Dismiss and Retry.",
+        "Selected Retry; the dialog remained visible after access was rejected again.",
+        "Selected Dismiss; the dialog closed and the pre-join screen returned."
+      ],
+      "result": "Permission denial displayed the recovery dialog; Retry retried the request and Dismiss closed the dialog."
+    },
+    {
+      "flow_id": "MEDIA-PERMISSION-LIMITATION",
+      "actions": [
+        "Blocked microphone permission in Chrome site settings and reloaded.",
+        "Requested microphone access; the application remained in its requesting state without a browser permission decision or a resolved request during observation."
+      ],
+      "result": "Microphone denial handling could not be independently observed in this browser session; camera denial handling was observed as recorded above."
+    }
+  ]
+}
