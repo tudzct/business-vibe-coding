@@ -65,6 +65,14 @@ function initialsFor(name: string): string {
     .join('');
 }
 
+function displayNameIsReady(displayName: string | null | undefined): boolean {
+  return (
+    displayName != null &&
+    displayName.trim().length > 0 &&
+    displayName.trim().length <= 50
+  );
+}
+
 export default function App() {
   const [command, setCommand] = useState<PreviewCommand>(() => {
     const query = new URLSearchParams(window.location.search);
@@ -78,6 +86,10 @@ export default function App() {
   });
   const [previewState, setPreviewState] = useState<PreviewState | null>(null);
   const [permissionDialogOpen, setPermissionDialogOpen] = useState(false);
+  const [retryRequest, setRetryRequest] = useState<{
+    camera: boolean;
+    microphone: boolean;
+  } | null>(null);
   const [pending, setPending] = useState(false);
   const [microphoneMenuOpen, setMicrophoneMenuOpen] = useState(false);
   const [selectedMicrophone, setSelectedMicrophone] = useState(sampleMicrophones[0]);
@@ -121,29 +133,46 @@ export default function App() {
 
   const cameraEnabled = previewState?.cameraEnabled ?? false;
   const microphoneEnabled = previewState?.microphoneEnabled ?? false;
+  const isReadyToJoin =
+    previewState?.isReadyToJoin ?? displayNameIsReady(command.displayName);
   const roleAction =
     command.role === 'HOST' || command.role === 'BROADCASTER' ? 'Go Live' : 'Join Now';
 
   async function preparePreview(nextCommand: PreviewCommand): Promise<void> {
     if (!nextCommand.participantKey || pending) return;
+    const preparedCommand =
+      nextCommand.role === 'VIEWER'
+        ? { ...nextCommand, requestCamera: false, requestMicrophone: false }
+        : nextCommand;
     setPending(true);
-    setCommand(nextCommand);
+    setCommand(preparedCommand);
     try {
-      const nextState = await PreviewService.prepare(nextCommand);
+      const nextState = await PreviewService.prepare(preparedCommand);
       setPreviewState(nextState);
       const cameraFailed =
-        nextCommand.requestCamera &&
+        preparedCommand.requestCamera &&
         (nextState.cameraPermission !== 'GRANTED' || !nextState.cameraAvailable);
       const microphoneFailed =
-        nextCommand.requestMicrophone &&
+        preparedCommand.requestMicrophone &&
         (nextState.microphonePermission !== 'GRANTED' || !nextState.microphoneAvailable);
       setPermissionDialogOpen(cameraFailed || microphoneFailed);
+      if (cameraFailed || microphoneFailed) {
+        setRetryRequest({ camera: cameraFailed, microphone: microphoneFailed });
+        setCommand((current) => ({
+          ...current,
+          requestCamera: cameraFailed ? false : current.requestCamera,
+          requestMicrophone: microphoneFailed ? false : current.requestMicrophone,
+        }));
+      } else {
+        setRetryRequest(null);
+      }
     } finally {
       setPending(false);
     }
   }
 
   function toggleDevice(device: 'camera' | 'microphone'): void {
+    if (command.role === 'VIEWER') return;
     const nextCommand = {
       ...command,
       requestCamera:
@@ -207,7 +236,7 @@ export default function App() {
                 className={`device-toggle${microphoneEnabled ? ' is-enabled' : ''}`}
                 type="button"
                 onClick={() => toggleDevice('microphone')}
-                disabled={pending || !command.participantKey}
+                disabled={pending || !command.participantKey || command.role === 'VIEWER'}
                 aria-label={microphoneEnabled ? 'Mute microphone' : 'Enable microphone'}
                 aria-pressed={microphoneEnabled}
                 aria-busy={pending}
@@ -262,7 +291,7 @@ export default function App() {
                 className={`device-toggle${cameraEnabled ? ' is-enabled' : ''}`}
                 type="button"
                 onClick={() => toggleDevice('camera')}
-                disabled={pending || !command.participantKey}
+                disabled={pending || !command.participantKey || command.role === 'VIEWER'}
                 aria-label={cameraEnabled ? 'Turn camera off' : 'Turn camera on'}
                 aria-pressed={cameraEnabled}
                 aria-busy={pending}
@@ -295,9 +324,15 @@ export default function App() {
               <span className="visually-hidden">Display name</span>
               <input
                 value={command.displayName}
-                onChange={(event) =>
-                  setCommand((current) => ({ ...current, displayName: event.target.value }))
-                }
+                onChange={(event) => {
+                  const displayName = event.target.value;
+                  setCommand((current) => ({ ...current, displayName }));
+                  setPreviewState((current) =>
+                    current
+                      ? { ...current, isReadyToJoin: displayNameIsReady(displayName) }
+                      : current,
+                  );
+                }}
                 placeholder="Enter name"
                 autoComplete="name"
               />
@@ -306,7 +341,7 @@ export default function App() {
               className="primary-action"
               type="button"
               onClick={() => void preparePreview(command)}
-              disabled={pending || !command.participantKey}
+              disabled={pending || !command.participantKey || !isReadyToJoin}
               aria-busy={pending}
             >
               {pending ? <span className="busy-spinner" aria-hidden="true" /> : null}
@@ -339,15 +374,30 @@ export default function App() {
               <button
                 className="dismiss-action"
                 type="button"
-                onClick={() => setPermissionDialogOpen(false)}
+                onClick={() => {
+                  setPermissionDialogOpen(false);
+                  setRetryRequest(null);
+                  setCommand((current) => ({
+                    ...current,
+                    requestCamera: cameraEnabled,
+                    requestMicrophone: microphoneEnabled,
+                  }));
+                }}
               >
                 Dismiss
               </button>
               <button
                 className="retry-action"
                 type="button"
-                onClick={() => void preparePreview(command)}
-                disabled={pending}
+                onClick={() => {
+                  if (!retryRequest) return;
+                  void preparePreview({
+                    ...command,
+                    requestCamera: retryRequest.camera || command.requestCamera,
+                    requestMicrophone: retryRequest.microphone || command.requestMicrophone,
+                  });
+                }}
+                disabled={pending || !retryRequest}
                 aria-busy={pending}
               >
                 {pending ? <span className="busy-spinner" aria-hidden="true" /> : null}

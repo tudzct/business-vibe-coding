@@ -1,0 +1,179 @@
+{
+  "artifact_type": "repair-verification-plan",
+  "uc_id": "UC-01",
+  "run_id": "UC-01-GPT-5.6-TERRA",
+  "assessment_id": "repair-003-attempt-001-resume2",
+  "defect_id": "DEF-UC01-03",
+  "flows": [
+    {
+      "flow_id": "BF-1",
+      "source_anchor": "docs/01-inception/use-cases/uc-01-review-join-preview-and-permissions.md#BF-1",
+      "steps": [
+        {
+          "step_id": "BF-1.1",
+          "text": "The prospective participant opens the pre-join interface; the client resolves PreviewCommand.role and PreviewCommand.participantKey client-locally from URL query parameters, defaulting omitted/unrecognized role to BROADCASTER and generating/reusing a session-local key when omitted or blank.",
+          "completion_critical": true,
+          "criticality_reason": "Entry resolution establishes the participant key and role variant for the entire pre-join flow."
+        },
+        {
+          "step_id": "BF-1.2",
+          "text": "The client selects the desktop preview design variant for the resolved role and renders the pre-join controls shown by the design.",
+          "completion_critical": true,
+          "criticality_reason": "Role-specific CTA and desktop pre-join controls must render for the resolved role."
+        },
+        {
+          "step_id": "BF-1.3",
+          "text": "The prospective participant interacts with the displayed preview controls.",
+          "completion_critical": true,
+          "criticality_reason": "User input into displayName and preview controls drives PreviewService.prepare."
+        },
+        {
+          "step_id": "BF-1.4",
+          "text": "The client invokes PreviewService::prepare and processes the returned state.",
+          "completion_critical": true,
+          "criticality_reason": "PreviewService::prepare computes and returns authoritative PreviewState including isReadyToJoin and VIEWER mutedness."
+        },
+        {
+          "step_id": "BF-1.5",
+          "text": "The client updates the pre-join interface to reflect the resulting state.",
+          "completion_critical": true,
+          "criticality_reason": "The UI must reflect readiness, muted VIEWER constraints, and clean dismissed media state."
+        }
+      ],
+      "terminal_outcome": {
+        "text": "POST-1: The client updates the pre-join interface according to the preview result."
+      }
+    },
+    {
+      "flow_id": "AF-1",
+      "source_anchor": "docs/01-inception/use-cases/uc-01-review-join-preview-and-permissions.md#AF-1",
+      "steps": [
+        {
+          "step_id": "AF-1.3a",
+          "text": "The prospective participant changes a media control on the pre-join interface.",
+          "completion_critical": true,
+          "criticality_reason": "Participant must be able to trigger media/device controls."
+        },
+        {
+          "step_id": "AF-1.3b",
+          "text": "The client updates the preview interface to reflect the resulting control state.",
+          "completion_critical": true,
+          "criticality_reason": "Resulting preview control state must honor role mutedness and recovery state."
+        }
+      ],
+      "terminal_outcome": {
+        "text": "The client updates the preview interface to reflect the resulting control state."
+      }
+    },
+    {
+      "flow_id": "EF-1",
+      "source_anchor": "docs/01-inception/use-cases/uc-01-review-join-preview-and-permissions.md#EF-1",
+      "steps": [
+        {
+          "step_id": "EF-1.4a",
+          "text": "Requested device access cannot be completed.",
+          "completion_critical": true,
+          "criticality_reason": "Failed/denied media request triggers EF-1 exception branch."
+        },
+        {
+          "step_id": "EF-1.4b",
+          "text": "The client displays the permission-denied dialog and its visible recovery action.",
+          "completion_critical": true,
+          "criticality_reason": "Permission-denied dialog with Dismiss and Retry must render when access fails."
+        }
+      ],
+      "terminal_outcome": {
+        "text": "The client displays the permission-denied dialog and its visible recovery action."
+      }
+    }
+  ],
+  "ordered_br_ids": [
+    "BR-RJPP-01",
+    "BR-RJPP-02",
+    "BR-RJPP-03",
+    "BR-RJPP-04",
+    "BR-RJPP-05",
+    "BR-RJPP-06",
+    "BR-RJPP-07"
+  ],
+  "schemas": {
+    "verification_results": {
+      "required_top_level": [
+        "uc_id",
+        "run_id",
+        "assessment_id",
+        "captured_at",
+        "limitations",
+        "execution_blocker_defect_ids",
+        "flows",
+        "business_rules",
+        "defects"
+      ],
+      "limitation_example": {
+        "category": "missing_evidence",
+        "affected_targets": "<FLOW-AND-OR-BR-IDS>",
+        "reason": "<SPECIFIC-RUNTIME-LIMITATION>",
+        "impact": "<IMPACT-ON-VERIFICATION-CONCLUSION>"
+      },
+      "limitation_categories": [
+        "application",
+        "environment",
+        "missing_evidence",
+        "ambiguous_cause"
+      ],
+      "flow_action_example": {
+        "sequence": 1,
+        "action": "<ACTION-PERFORMED>",
+        "actual_result": "<OBSERVED-RESULT>",
+        "target_ids": [
+          "entry"
+        ],
+        "evidence": [
+          {
+            "path": "docs/02-construction/implementation/<UC-ID>/runs/<RUN-ID>/flow-accuracy/evidence/repair-003-attempt-001-resume2/<observation-id>/<file>",
+            "kind": "ui",
+            "target_ids": [
+              "entry"
+            ]
+          }
+        ]
+      },
+      "flow_rules": [
+        "Each flow requires a unique non-empty observation_id, entry_point, entry_kind ('ui'|'api'|'other'), actual_preconditions, end_state, state ('completed'|'incomplete'|'blocked'), and non-empty actions.",
+        "First action must include non-empty evidence; when entry_kind is 'ui', first action evidence must include kind 'ui' and target_ids covering 'entry'.",
+        "Last action of a completed flow should cover 'terminal_outcome'; Alternative/Exception flows must include an action targeting 'branch'."
+      ],
+      "target_status_rules": {
+        "correct": "Do NOT include caused_by_defect_ids or unavailable_reason.",
+        "incorrect": "MUST include non-empty unique caused_by_defect_ids and NO unavailable_reason.",
+        "not_evaluable": "MUST include non-empty unavailable_reason and NO caused_by_defect_ids."
+      },
+      "defect_example": {
+        "defect_id": "DEF-UC01-03",
+        "status": "resolved",
+        "evidence": [
+          "docs/02-construction/implementation/<UC-ID>/runs/<RUN-ID>/flow-accuracy/evidence/repair-003-attempt-001-resume2/<observation-id>/<file>"
+        ]
+      }
+    },
+    "deployment": {
+      "path": "docs/02-construction/implementation/<UC-ID>/runs/<RUN-ID>/flow-accuracy/evidence/repair-003-attempt-001-resume2/_runtime/deployment.json",
+      "capture_command": "python -B .codex/skills/repair-source-code/scripts/run_repair_cycle.py --run-json <canonical.json> --assessment-id repair-003-attempt-001-resume2 --defect-id DEF-UC01-03 --capture-deployment",
+      "ready_example": {
+        "status": "ready",
+        "compose_version": 2,
+        "verified": true,
+        "compose_project": "<OBSERVED-COMPOSE-PROJECT>",
+        "reason": "Frontend and backend containers rebuilt and healthy.",
+        "services": [
+          {
+            "name": "backend",
+            "container_id": "<CONTAINER-ID>",
+            "image_id": "<IMAGE-ID>",
+            "state": "running"
+          }
+        ]
+      }
+    }
+  }
+}

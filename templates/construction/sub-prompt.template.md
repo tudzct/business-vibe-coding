@@ -22,7 +22,7 @@ Use the information obtained from these sources to follow every instruction belo
 1. Understand the selected defect as a whole and complete every placeholder below.
 2. Generate a clear, self-contained repair prompt. Do not invent, omit, or change defect information. Synthesize the prompt from the complete defect rather than transcribing the Handoff field by field.
 3. Represent every Handoff evidence entry as a sequential `### Evidence <index>` subsection inside `## Evidence`. Use the evidence to communicate the defect clearly; do not mechanically copy each Handoff field.
-4. Do not include input-source references or provenance in the completed sub-prompt; references to final source and its technical conventions remain permitted.
+4. In the markdown body outside the required YAML frontmatter (`uc_id`, `run_id`, `repair_index`, `defect_id`, `defect_fingerprint`, `source_revision`), do not cite upstream experiment or control-plane input files (such as `docs/01-inception/`, `docs/04-experiments/`, `defects-handoff.json`, or `coding-prompts/`); references to `finalsource/`, technical conventions, and the defect evidence fields below remain permitted.
 5. After completing the sub-prompt, remove this entire `## Instruction for Sub-prompt` section so the generated artifact contains only the completed repair prompt.
 
 ## Evidence

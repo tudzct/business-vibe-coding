@@ -1,0 +1,82 @@
+{
+  "uc_id": "UC-01",
+  "run_id": "UC-01-GPT-5.6-TERRA",
+  "assessment_id": "repair-003-attempt-001-resume",
+  "captured_at": "2026-12-09T18:07:53+07:00",
+  "limitations": [],
+  "execution_blocker_defect_ids": [],
+  "flows": [
+    {
+      "flow_id": "BF-1",
+      "observation_id": "OBS-REPAIR-003-BF1-001",
+      "entry_point": "http://127.0.0.1:8080/",
+      "entry_kind": "ui",
+      "actual_preconditions": "Default route with no role or participantKey query; name empty and media off.",
+      "end_state": "Valid names show the appropriate primary CTA; invalid trimmed names leave it disabled; client stays in pre-join.",
+      "state": "completed",
+      "actions": [
+        {"sequence": 1, "action": "Opened the default route and inspected the initial accessible UI.", "actual_result": "Go Live appeared disabled with an empty name; media was off.", "target_ids": ["entry"], "evidence": [{"path": "docs/02-construction/implementation/UC-01/runs/UC-01-GPT-5.6-TERRA/flow-accuracy/evidence/repair-003-attempt-001-resume/OBS-REPAIR-003-BF1-001/ui-observation.md", "kind": "ui", "target_ids": ["entry"]}]},
+        {"sequence": 2, "action": "Entered blank whitespace, one character, a 50-character trimmed name, and a 51-character trimmed name.", "actual_result": "The CTA was disabled for blank and enabled for lengths 1 and 50, then disabled for length 51.", "target_ids": ["BF-1.3", "BF-1.5"], "evidence": [{"path": "docs/02-construction/implementation/UC-01/runs/UC-01-GPT-5.6-TERRA/flow-accuracy/evidence/repair-003-attempt-001-resume/OBS-REPAIR-003-BF1-001/ui-observation.md", "kind": "runtime_trace", "target_ids": ["BF-1.3", "BF-1.5"]}]},
+        {"sequence": 3, "action": "Entered Taylor Kim and clicked Go Live; then opened unrecognized, VIEWER, STAGE_PARTICIPANT, and HOST routes.", "actual_result": "The app stayed on pre-join; observed CTA variants were Go Live for default/unrecognized/HOST and Join Now for VIEWER/STAGE_PARTICIPANT.", "target_ids": ["BF-1.2", "BF-1.4", "BF-1.5", "terminal_outcome"], "evidence": [{"path": "docs/02-construction/implementation/UC-01/runs/UC-01-GPT-5.6-TERRA/flow-accuracy/evidence/repair-003-attempt-001-resume/OBS-REPAIR-003-BF1-001/ui-observation.md", "kind": "runtime_trace", "target_ids": ["BF-1.2", "BF-1.4", "BF-1.5", "terminal_outcome"]}]},
+        {"sequence": 4, "action": "Compared Session Storage key uc01.participantKey before and after reload in DevTools, and observed the Network panel while interacting and clicking Go Live.", "actual_result": "The key remained identical across reload; the Network panel showed zero API/backend requests.", "target_ids": ["BF-1.1", "BR-RJPP-04", "BR-RJPP-07"], "evidence": [{"path": "docs/02-construction/implementation/UC-01/runs/UC-01-GPT-5.6-TERRA/flow-accuracy/evidence/repair-003-attempt-001-resume/OBS-REPAIR-003-BF1-001/operator-confirmation.md", "kind": "runtime_trace", "target_ids": ["BF-1.1", "BR-RJPP-04", "BR-RJPP-07"]}]}
+      ],
+      "steps": [
+        {"step_id": "BF-1.1", "status": "correct", "rationale": "Default/unrecognized role fallback was observed, and the operator confirmed the generated session key stayed identical across page reloads in DevTools.", "evidence": [{"path": "docs/02-construction/implementation/UC-01/runs/UC-01-GPT-5.6-TERRA/flow-accuracy/evidence/repair-003-attempt-001-resume/OBS-REPAIR-003-BF1-001/operator-confirmation.md", "kind": "runtime_trace", "target_ids": ["BF-1.1"]}]},
+        {"step_id": "BF-1.2", "status": "correct", "rationale": "Runtime route observations showed the role-specific Go Live and Join Now variants, including default fallback for an unrecognized role.", "evidence": [{"path": "docs/02-construction/implementation/UC-01/runs/UC-01-GPT-5.6-TERRA/flow-accuracy/evidence/repair-003-attempt-001-resume/OBS-REPAIR-003-BF1-001/ui-observation.md", "kind": "ui", "target_ids": ["BF-1.2"]}]},
+        {"step_id": "BF-1.3", "status": "correct", "rationale": "Name input interactions were directly observed at blank, one-character, 50-character, and 51-character trimmed boundaries.", "evidence": [{"path": "docs/02-construction/implementation/UC-01/runs/UC-01-GPT-5.6-TERRA/flow-accuracy/evidence/repair-003-attempt-001-resume/OBS-REPAIR-003-BF1-001/ui-observation.md", "kind": "runtime_trace", "target_ids": ["BF-1.3"]}]},
+        {"step_id": "BF-1.4", "status": "correct", "rationale": "Clicking Go Live with a valid name retained the pre-join interface and did not repeat a dismissed media request.", "evidence": [{"path": "docs/02-construction/implementation/UC-01/runs/UC-01-GPT-5.6-TERRA/flow-accuracy/evidence/repair-003-attempt-001-resume/OBS-REPAIR-003-BF1-001/ui-observation.md", "kind": "runtime_trace", "target_ids": ["BF-1.4"]}]},
+        {"step_id": "BF-1.5", "status": "correct", "rationale": "Readiness reflected the exact trimmed-name boundary and preserved the dismissed failed-media state.", "evidence": [{"path": "docs/02-construction/implementation/UC-01/runs/UC-01-GPT-5.6-TERRA/flow-accuracy/evidence/repair-003-attempt-001-resume/OBS-REPAIR-003-BF1-001/ui-observation.md", "kind": "ui", "target_ids": ["BF-1.5"]}]}
+      ],
+      "terminal_outcome": {"status": "correct", "rationale": "The valid-name primary CTA remained on the role-specific pre-join interface.", "evidence": [{"path": "docs/02-construction/implementation/UC-01/runs/UC-01-GPT-5.6-TERRA/flow-accuracy/evidence/repair-003-attempt-001-resume/OBS-REPAIR-003-BF1-001/ui-observation.md", "kind": "runtime_trace", "target_ids": ["terminal_outcome"]}]}
+    },
+    {
+      "flow_id": "AF-1",
+      "observation_id": "OBS-REPAIR-003-AF1-001",
+      "entry_point": "http://127.0.0.1:8080/?role=VIEWER&participantKey=repair-viewer-final",
+      "entry_kind": "ui",
+      "actual_preconditions": "VIEWER preview with valid name; camera and microphone denied at the site permission level.",
+      "end_state": "Viewer controls remained disabled and muted; denied broadcaster requests remained off with accessible recovery.",
+      "state": "completed",
+      "actions": [
+        {"sequence": 1, "action": "Opened VIEWER route and entered Quinn Park.", "actual_result": "Join Now enabled; microphone muted, camera unavailable, and both media controls disabled.", "target_ids": ["entry"], "evidence": [{"path": "docs/02-construction/implementation/UC-01/runs/UC-01-GPT-5.6-TERRA/flow-accuracy/evidence/repair-003-attempt-001-resume/OBS-REPAIR-003-AF1-001/ui-observation.md", "kind": "ui", "target_ids": ["entry"]}]},
+        {"sequence": 2, "action": "Requested microphone and camera access on the default role route while both permissions were blocked.", "actual_result": "Each request displayed the permission dialog and left media disabled; Dismiss cleared the failed state and the next toggle requested access again.", "target_ids": ["AF-1.3a", "AF-1.3b", "branch", "terminal_outcome"], "evidence": [{"path": "docs/02-construction/implementation/UC-01/runs/UC-01-GPT-5.6-TERRA/flow-accuracy/evidence/repair-003-attempt-001-resume/OBS-REPAIR-003-AF1-001/ui-observation.md", "kind": "runtime_trace", "target_ids": ["AF-1.3a", "AF-1.3b", "branch", "terminal_outcome"]}]}
+      ],
+      "steps": [
+        {"step_id": "AF-1.3a", "status": "correct", "rationale": "User media controls triggered the intended access request; VIEWER controls remained disabled.", "evidence": [{"path": "docs/02-construction/implementation/UC-01/runs/UC-01-GPT-5.6-TERRA/flow-accuracy/evidence/repair-003-attempt-001-resume/OBS-REPAIR-003-AF1-001/ui-observation.md", "kind": "runtime_trace", "target_ids": ["AF-1.3a"]}]},
+        {"step_id": "AF-1.3b", "status": "correct", "rationale": "The preview reflected the resulting state: Viewer stayed muted and denied broadcaster requests left media off with clean recovery state.", "evidence": [{"path": "docs/02-construction/implementation/UC-01/runs/UC-01-GPT-5.6-TERRA/flow-accuracy/evidence/repair-003-attempt-001-resume/OBS-REPAIR-003-AF1-001/ui-observation.md", "kind": "ui", "target_ids": ["AF-1.3b"]}]}
+      ],
+      "terminal_outcome": {"status": "correct", "rationale": "Media UI stayed muted on denied access and after dismissal; later toggles could request again.", "evidence": [{"path": "docs/02-construction/implementation/UC-01/runs/UC-01-GPT-5.6-TERRA/flow-accuracy/evidence/repair-003-attempt-001-resume/OBS-REPAIR-003-AF1-001/ui-observation.md", "kind": "runtime_trace", "target_ids": ["terminal_outcome"]}]}
+    },
+    {
+      "flow_id": "EF-1",
+      "observation_id": "OBS-REPAIR-003-EF1-001",
+      "entry_point": "http://127.0.0.1:8080/",
+      "entry_kind": "ui",
+      "actual_preconditions": "Default role with a valid display name; camera and microphone permissions both blocked.",
+      "end_state": "Permission dialog was shown on denial; Dismiss and Retry worked; media stayed off.",
+      "state": "completed",
+      "actions": [
+        {"sequence": 1, "action": "Opened the pre-join UI and observed its initial state.", "actual_result": "Pre-join interface and media controls were visible.", "target_ids": ["entry"], "evidence": [{"path": "docs/02-construction/implementation/UC-01/runs/UC-01-GPT-5.6-TERRA/flow-accuracy/evidence/repair-003-attempt-001-resume/OBS-REPAIR-003-EF1-001/ui-observation.md", "kind": "ui", "target_ids": ["entry"]}]},
+        {"sequence": 2, "action": "Requested microphone access with the site permission blocked.", "actual_result": "The denied request opened the permission dialog while the microphone remained muted.", "target_ids": ["branch", "EF-1.4a", "EF-1.4b"], "evidence": [{"path": "docs/02-construction/implementation/UC-01/runs/UC-01-GPT-5.6-TERRA/flow-accuracy/evidence/repair-003-attempt-001-resume/OBS-REPAIR-003-EF1-001/ui-observation.md", "kind": "runtime_trace", "target_ids": ["branch", "EF-1.4a", "EF-1.4b"]}]},
+        {"sequence": 3, "action": "Retried, dismissed, clicked Go Live, then requested media again; repeated the sequence for camera.", "actual_result": "Retry repeated the denied request; Dismiss closed the dialog; Go Live did not reopen it; the next corresponding toggle reopened it. The same result occurred for camera.", "target_ids": ["branch", "EF-1.4a", "EF-1.4b", "terminal_outcome"], "evidence": [{"path": "docs/02-construction/implementation/UC-01/runs/UC-01-GPT-5.6-TERRA/flow-accuracy/evidence/repair-003-attempt-001-resume/OBS-REPAIR-003-EF1-001/ui-observation.md", "kind": "runtime_trace", "target_ids": ["branch", "EF-1.4a", "EF-1.4b", "terminal_outcome"]}]}
+      ],
+      "steps": [
+        {"step_id": "EF-1.4a", "status": "correct", "rationale": "Blocked microphone and camera requests produced the expected access failure branch.", "evidence": [{"path": "docs/02-construction/implementation/UC-01/runs/UC-01-GPT-5.6-TERRA/flow-accuracy/evidence/repair-003-attempt-001-resume/OBS-REPAIR-003-EF1-001/ui-observation.md", "kind": "runtime_trace", "target_ids": ["EF-1.4a"]}]},
+        {"step_id": "EF-1.4b", "status": "correct", "rationale": "The accessible permission dialog displayed Dismiss and Retry, and recovery was observed for both denied device requests.", "evidence": [{"path": "docs/02-construction/implementation/UC-01/runs/UC-01-GPT-5.6-TERRA/flow-accuracy/evidence/repair-003-attempt-001-resume/OBS-REPAIR-003-EF1-001/ui-observation.md", "kind": "ui", "target_ids": ["EF-1.4b"]}]}
+      ],
+      "terminal_outcome": {"status": "correct", "rationale": "The permission failure dialog and recovery actions were displayed and the dismissed request was not repeated by Go Live.", "evidence": [{"path": "docs/02-construction/implementation/UC-01/runs/UC-01-GPT-5.6-TERRA/flow-accuracy/evidence/repair-003-attempt-001-resume/OBS-REPAIR-003-EF1-001/ui-observation.md", "kind": "runtime_trace", "target_ids": ["terminal_outcome"]}]}
+    }
+  ],
+  "business_rules": [
+    {"br_id": "BR-RJPP-01", "status": "correct", "rationale": "Default and unrecognized roles rendered Go Live; VIEWER and STAGE_PARTICIPANT rendered Join Now.", "evidence": ["docs/02-construction/implementation/UC-01/runs/UC-01-GPT-5.6-TERRA/flow-accuracy/evidence/repair-003-attempt-001-resume/OBS-REPAIR-003-BF1-001/ui-observation.md"], "runtime_observation_ids": ["OBS-REPAIR-003-BF1-001"]},
+    {"br_id": "BR-RJPP-02", "status": "correct", "rationale": "The VIEWER interface showed muted/unavailable media and disabled camera/microphone controls; no media activation occurred on the Viewer route.", "evidence": ["docs/02-construction/implementation/UC-01/runs/UC-01-GPT-5.6-TERRA/flow-accuracy/evidence/repair-003-attempt-001-resume/OBS-REPAIR-003-AF1-001/ui-observation.md"], "runtime_observation_ids": ["OBS-REPAIR-003-AF1-001"]},
+    {"br_id": "BR-RJPP-03", "status": "correct", "rationale": "Runtime CTA state matched blank/whitespace invalidity and the inclusive trimmed length boundary of 1 through 50.", "evidence": ["docs/02-construction/implementation/UC-01/runs/UC-01-GPT-5.6-TERRA/flow-accuracy/evidence/repair-003-attempt-001-resume/OBS-REPAIR-003-BF1-001/ui-observation.md"], "runtime_observation_ids": ["OBS-REPAIR-003-BF1-001"]},
+    {"br_id": "BR-RJPP-04", "status": "correct", "rationale": "The operator directly confirmed the generated Session Storage participant key remained identical after reload.", "evidence": ["docs/02-construction/implementation/UC-01/runs/UC-01-GPT-5.6-TERRA/flow-accuracy/evidence/repair-003-attempt-001-resume/OBS-REPAIR-003-BF1-001/operator-confirmation.md"], "runtime_observation_ids": ["OBS-REPAIR-003-BF1-001"]},
+    {"br_id": "BR-RJPP-05", "status": "correct", "rationale": "With camera access blocked, the app showed its permission dialog and kept camera preview disabled through dismissal and retry.", "evidence": ["docs/02-construction/implementation/UC-01/runs/UC-01-GPT-5.6-TERRA/flow-accuracy/evidence/repair-003-attempt-001-resume/OBS-REPAIR-003-EF1-001/ui-observation.md"], "runtime_observation_ids": ["OBS-REPAIR-003-EF1-001"]},
+    {"br_id": "BR-RJPP-06", "status": "correct", "rationale": "With microphone access blocked, the app showed its permission dialog and kept microphone muted through dismissal and retry.", "evidence": ["docs/02-construction/implementation/UC-01/runs/UC-01-GPT-5.6-TERRA/flow-accuracy/evidence/repair-003-attempt-001-resume/OBS-REPAIR-003-EF1-001/ui-observation.md"], "runtime_observation_ids": ["OBS-REPAIR-003-EF1-001"]},
+    {"br_id": "BR-RJPP-07", "status": "correct", "rationale": "The operator confirmed DevTools Network showed zero API/backend requests during preview interaction and Go Live.", "evidence": ["docs/02-construction/implementation/UC-01/runs/UC-01-GPT-5.6-TERRA/flow-accuracy/evidence/repair-003-attempt-001-resume/OBS-REPAIR-003-BF1-001/operator-confirmation.md"], "runtime_observation_ids": ["OBS-REPAIR-003-BF1-001"]}
+  ],
+  "defects": [
+    {"defect_id": "DEF-UC01-03", "status": "resolved", "evidence": ["docs/02-construction/implementation/UC-01/runs/UC-01-GPT-5.6-TERRA/flow-accuracy/evidence/repair-003-attempt-001-resume/OBS-REPAIR-003-EF1-001/ui-observation.md"]}
+  ]
+}

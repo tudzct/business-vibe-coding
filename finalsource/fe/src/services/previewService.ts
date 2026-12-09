@@ -112,34 +112,40 @@ export const PreviewService = {
     let cameraEnabled = false;
     let microphoneEnabled = false;
 
-    if (command.requestCamera) {
-      const result = await requestCamera(command.participantKey, devices);
-      cameraPermission = result.permission;
-      cameraAvailable = result.available;
-      cameraEnabled = result.permission === 'GRANTED' && result.available;
-    } else {
+    if (command.role === 'VIEWER') {
       stopTracks(devices.camera);
-      delete devices.camera;
-      cameraEnabled = false;
-      if (streams.has(command.participantKey)) streams.set(command.participantKey, devices);
-    }
-
-    if (command.requestMicrophone) {
-      const result = await requestMicrophone(command.participantKey, devices);
-      microphonePermission = result.permission;
-      microphoneAvailable = result.available;
-      microphoneEnabled = result.permission === 'GRANTED' && result.available;
-    } else {
       stopTracks(devices.microphone);
+      delete devices.camera;
       delete devices.microphone;
-      microphoneEnabled = false;
-      if (streams.has(command.participantKey)) streams.set(command.participantKey, devices);
+      streams.delete(command.participantKey);
+    } else {
+      if (command.requestCamera) {
+        const result = await requestCamera(command.participantKey, devices);
+        cameraPermission = result.permission;
+        cameraAvailable = result.available;
+        cameraEnabled = result.permission === 'GRANTED' && result.available;
+      } else {
+        stopTracks(devices.camera);
+        delete devices.camera;
+        if (streams.has(command.participantKey)) streams.set(command.participantKey, devices);
+      }
+
+      if (command.requestMicrophone) {
+        const result = await requestMicrophone(command.participantKey, devices);
+        microphonePermission = result.permission;
+        microphoneAvailable = result.available;
+        microphoneEnabled = result.permission === 'GRANTED' && result.available;
+      } else {
+        stopTracks(devices.microphone);
+        delete devices.microphone;
+        if (streams.has(command.participantKey)) streams.set(command.participantKey, devices);
+      }
     }
 
     const isReadyToJoin =
-      (!command.requestCamera || (cameraPermission === 'GRANTED' && cameraAvailable)) &&
-      (!command.requestMicrophone ||
-        (microphonePermission === 'GRANTED' && microphoneAvailable));
+      command.displayName != null &&
+      command.displayName.trim().length > 0 &&
+      command.displayName.trim().length <= 50;
 
     const next: PreviewState = {
       participantKey: command.participantKey,

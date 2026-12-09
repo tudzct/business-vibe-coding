@@ -1,0 +1,1071 @@
+{
+  "schema_version": 2,
+  "rubric_id": "completion-critical-flow-runtime-v2",
+  "assessment_id": "repair-002-attempt-001",
+  "stage": "final",
+  "input_sha256": "sha256:3fbca2ccc4e94bf386f842ea17b4ac3b79e3dbc8114443bd4d8a1b930cbf9557",
+  "status": "not_evaluable",
+  "execution_blocked": false,
+  "execution_blocker_defect_ids": [],
+  "counts": {
+    "main": 1,
+    "alternative": 1,
+    "exception": 1,
+    "total": 3,
+    "correct": 0,
+    "incorrect": 0,
+    "not_evaluable": 3
+  },
+  "flow_error_percent": null,
+  "flow_accuracy_percent": null,
+  "evaluated_coverage_percent": 0.0,
+  "accuracy_lower_bound_percent": 0.0,
+  "accuracy_upper_bound_percent": 100.0,
+  "flows": [
+    {
+      "flow_id": "BF-1",
+      "type": "main",
+      "status": "not_evaluable",
+      "noncritical_deviations": 0,
+      "terminal_outcome": {
+        "text": "POST-1: The client updates the pre-join interface according to the preview result.",
+        "status": "correct",
+        "rationale": "Valid name retained the correct pre-join CTA and the client remained on the pre-join screen.",
+        "evidence": [
+          {
+            "path": "docs/02-construction/implementation/UC-01/runs/UC-01-GPT-5.6-TERRA/flow-accuracy/evidence/repair-002-attempt-001/OBS-REPAIR-002-BF1-001/ui-observation.md",
+            "sha256": "sha256:ce69984e352d68e069f8e0f93aeaf7d82b70513dff31a20cb1b49031d1b7a780",
+            "kind": "runtime_trace",
+            "source_revision": "sha256:706874028ab0c3424a4dc75fecfaae6b0e183fc2c011662b489bccbf5e0fcd1d",
+            "sanitized": true,
+            "locator": "recorded runtime evidence",
+            "observation_id": "OBS-REPAIR-002-BF1-001",
+            "flow_id": "BF-1",
+            "captured_at": "2026-12-09T17:46:27.208532+07:00",
+            "target_ids": [
+              "terminal_outcome"
+            ]
+          }
+        ],
+        "source_findings": [],
+        "observation_id": "OBS-REPAIR-002-BF1-001",
+        "required_runtime_kinds": [
+          "runtime_trace"
+        ],
+        "evidence_requirement_rationale": "Recorded runtime evidence supports this verdict."
+      },
+      "steps": [
+        {
+          "step_id": "BF-1.1",
+          "text": "The prospective participant opens the pre-join interface; the client resolves PreviewCommand.role and PreviewCommand.participantKey client-locally from URL query parameters, defaulting omitted/unrecognized role to BROADCASTER and generating/reusing a session-local key when omitted or blank.",
+          "completion_critical": true,
+          "criticality_reason": "Entry resolution establishes the participant key and role variant for the entire pre-join flow.",
+          "status": "not_evaluable",
+          "rationale": "Default role rendered Go Live, but the internal participant key and its reuse were not observable.",
+          "evidence": [
+            {
+              "path": "docs/02-construction/implementation/UC-01/runs/UC-01-GPT-5.6-TERRA/flow-accuracy/evidence/repair-002-attempt-001/OBS-REPAIR-002-BF1-001/ui-observation.md",
+              "sha256": "sha256:ce69984e352d68e069f8e0f93aeaf7d82b70513dff31a20cb1b49031d1b7a780",
+              "kind": "ui",
+              "source_revision": "sha256:706874028ab0c3424a4dc75fecfaae6b0e183fc2c011662b489bccbf5e0fcd1d",
+              "sanitized": true,
+              "locator": "recorded runtime evidence",
+              "observation_id": "OBS-REPAIR-002-BF1-001",
+              "flow_id": "BF-1",
+              "captured_at": "2026-12-09T17:46:27.208532+07:00",
+              "target_ids": [
+                "BF-1.1"
+              ]
+            }
+          ],
+          "observation_id": "OBS-REPAIR-002-BF1-001",
+          "source_findings": [],
+          "required_runtime_kinds": [
+            "ui"
+          ],
+          "evidence_requirement_rationale": "Recorded runtime evidence supports this verdict.",
+          "unavailable_reason": "The rendered UI does not expose participant-key storage or reuse."
+        },
+        {
+          "step_id": "BF-1.2",
+          "text": "The client selects the desktop preview design variant for the resolved role and renders the pre-join controls shown by the design.",
+          "completion_critical": true,
+          "criticality_reason": "Role-specific CTA and desktop pre-join controls must render for the resolved role.",
+          "status": "correct",
+          "rationale": "Observed role-specific Go Live and Join Now variants.",
+          "evidence": [
+            {
+              "path": "docs/02-construction/implementation/UC-01/runs/UC-01-GPT-5.6-TERRA/flow-accuracy/evidence/repair-002-attempt-001/OBS-REPAIR-002-BF1-001/ui-observation.md",
+              "sha256": "sha256:ce69984e352d68e069f8e0f93aeaf7d82b70513dff31a20cb1b49031d1b7a780",
+              "kind": "ui",
+              "source_revision": "sha256:706874028ab0c3424a4dc75fecfaae6b0e183fc2c011662b489bccbf5e0fcd1d",
+              "sanitized": true,
+              "locator": "recorded runtime evidence",
+              "observation_id": "OBS-REPAIR-002-BF1-001",
+              "flow_id": "BF-1",
+              "captured_at": "2026-12-09T17:46:27.208532+07:00",
+              "target_ids": [
+                "BF-1.2"
+              ]
+            }
+          ],
+          "observation_id": "OBS-REPAIR-002-BF1-001",
+          "source_findings": [],
+          "required_runtime_kinds": [
+            "ui"
+          ],
+          "evidence_requirement_rationale": "Recorded runtime evidence supports this verdict."
+        },
+        {
+          "step_id": "BF-1.3",
+          "text": "The prospective participant interacts with the displayed preview controls.",
+          "completion_critical": true,
+          "criticality_reason": "User input into displayName and preview controls drives PreviewService.prepare.",
+          "status": "correct",
+          "rationale": "Observed name entry and CTA behavior at blank, valid, and overlength trimmed boundaries.",
+          "evidence": [
+            {
+              "path": "docs/02-construction/implementation/UC-01/runs/UC-01-GPT-5.6-TERRA/flow-accuracy/evidence/repair-002-attempt-001/OBS-REPAIR-002-BF1-001/ui-observation.md",
+              "sha256": "sha256:ce69984e352d68e069f8e0f93aeaf7d82b70513dff31a20cb1b49031d1b7a780",
+              "kind": "runtime_trace",
+              "source_revision": "sha256:706874028ab0c3424a4dc75fecfaae6b0e183fc2c011662b489bccbf5e0fcd1d",
+              "sanitized": true,
+              "locator": "recorded runtime evidence",
+              "observation_id": "OBS-REPAIR-002-BF1-001",
+              "flow_id": "BF-1",
+              "captured_at": "2026-12-09T17:46:27.208532+07:00",
+              "target_ids": [
+                "BF-1.3"
+              ]
+            }
+          ],
+          "observation_id": "OBS-REPAIR-002-BF1-001",
+          "source_findings": [],
+          "required_runtime_kinds": [
+            "runtime_trace"
+          ],
+          "evidence_requirement_rationale": "Recorded runtime evidence supports this verdict."
+        },
+        {
+          "step_id": "BF-1.4",
+          "text": "The client invokes PreviewService::prepare and processes the returned state.",
+          "completion_critical": true,
+          "criticality_reason": "PreviewService::prepare computes and returns authoritative PreviewState including isReadyToJoin and VIEWER mutedness.",
+          "status": "correct",
+          "rationale": "Clicking Go Live with a valid name retained the pre-join UI and enabled readiness state.",
+          "evidence": [
+            {
+              "path": "docs/02-construction/implementation/UC-01/runs/UC-01-GPT-5.6-TERRA/flow-accuracy/evidence/repair-002-attempt-001/OBS-REPAIR-002-BF1-001/ui-observation.md",
+              "sha256": "sha256:ce69984e352d68e069f8e0f93aeaf7d82b70513dff31a20cb1b49031d1b7a780",
+              "kind": "runtime_trace",
+              "source_revision": "sha256:706874028ab0c3424a4dc75fecfaae6b0e183fc2c011662b489bccbf5e0fcd1d",
+              "sanitized": true,
+              "locator": "recorded runtime evidence",
+              "observation_id": "OBS-REPAIR-002-BF1-001",
+              "flow_id": "BF-1",
+              "captured_at": "2026-12-09T17:46:27.208532+07:00",
+              "target_ids": [
+                "BF-1.4"
+              ]
+            }
+          ],
+          "source_findings": [],
+          "observation_id": "OBS-REPAIR-002-BF1-001",
+          "required_runtime_kinds": [
+            "runtime_trace"
+          ],
+          "evidence_requirement_rationale": "Recorded runtime evidence supports this verdict."
+        },
+        {
+          "step_id": "BF-1.5",
+          "text": "The client updates the pre-join interface to reflect the resulting state.",
+          "completion_critical": true,
+          "criticality_reason": "The UI must reflect readiness, muted VIEWER constraints, and clean dismissed media state.",
+          "status": "correct",
+          "rationale": "CTA state followed the trimmed name boundary and remained correct after valid input.",
+          "evidence": [
+            {
+              "path": "docs/02-construction/implementation/UC-01/runs/UC-01-GPT-5.6-TERRA/flow-accuracy/evidence/repair-002-attempt-001/OBS-REPAIR-002-BF1-001/ui-observation.md",
+              "sha256": "sha256:ce69984e352d68e069f8e0f93aeaf7d82b70513dff31a20cb1b49031d1b7a780",
+              "kind": "ui",
+              "source_revision": "sha256:706874028ab0c3424a4dc75fecfaae6b0e183fc2c011662b489bccbf5e0fcd1d",
+              "sanitized": true,
+              "locator": "recorded runtime evidence",
+              "observation_id": "OBS-REPAIR-002-BF1-001",
+              "flow_id": "BF-1",
+              "captured_at": "2026-12-09T17:46:27.208532+07:00",
+              "target_ids": [
+                "BF-1.5"
+              ]
+            }
+          ],
+          "source_findings": [],
+          "observation_id": "OBS-REPAIR-002-BF1-001",
+          "required_runtime_kinds": [
+            "ui"
+          ],
+          "evidence_requirement_rationale": "Recorded runtime evidence supports this verdict."
+        }
+      ],
+      "unavailable_reason": "The rendered UI does not expose participant-key storage or reuse. A connected completion observation is not available."
+    },
+    {
+      "flow_id": "AF-1",
+      "type": "alternative",
+      "status": "not_evaluable",
+      "noncritical_deviations": 0,
+      "terminal_outcome": {
+        "text": "The client updates the preview interface to reflect the resulting control state.",
+        "status": "correct",
+        "rationale": "The VIEWER preview remained muted and the camera/microphone controls were non-activating.",
+        "evidence": [
+          {
+            "path": "docs/02-construction/implementation/UC-01/runs/UC-01-GPT-5.6-TERRA/flow-accuracy/evidence/repair-002-attempt-001/OBS-REPAIR-002-AF1-001/ui-observation.md",
+            "sha256": "sha256:9bbdd9373878fcb62cce6358aff1e35b036cfde0a0a8c40b432c23638a3f147b",
+            "kind": "runtime_trace",
+            "source_revision": "sha256:706874028ab0c3424a4dc75fecfaae6b0e183fc2c011662b489bccbf5e0fcd1d",
+            "sanitized": true,
+            "locator": "recorded runtime evidence",
+            "observation_id": "OBS-REPAIR-002-AF1-001",
+            "flow_id": "AF-1",
+            "captured_at": "2026-12-09T17:46:27.208532+07:00",
+            "target_ids": [
+              "terminal_outcome"
+            ]
+          }
+        ],
+        "source_findings": [],
+        "observation_id": "OBS-REPAIR-002-AF1-001",
+        "required_runtime_kinds": [
+          "runtime_trace"
+        ],
+        "evidence_requirement_rationale": "Recorded runtime evidence supports this verdict."
+      },
+      "steps": [
+        {
+          "step_id": "AF-1.3a",
+          "text": "The prospective participant changes a media control on the pre-join interface.",
+          "completion_critical": true,
+          "criticality_reason": "Participant must be able to trigger media/device controls.",
+          "status": "not_evaluable",
+          "rationale": "No enabled-role media control was activated in this attempt.",
+          "evidence": [
+            {
+              "path": "docs/02-construction/implementation/UC-01/runs/UC-01-GPT-5.6-TERRA/flow-accuracy/evidence/repair-002-attempt-001/OBS-REPAIR-002-AF1-001/ui-observation.md",
+              "sha256": "sha256:9bbdd9373878fcb62cce6358aff1e35b036cfde0a0a8c40b432c23638a3f147b",
+              "kind": "ui",
+              "source_revision": "sha256:706874028ab0c3424a4dc75fecfaae6b0e183fc2c011662b489bccbf5e0fcd1d",
+              "sanitized": true,
+              "locator": "recorded runtime evidence",
+              "observation_id": "OBS-REPAIR-002-AF1-001",
+              "flow_id": "AF-1",
+              "captured_at": "2026-12-09T17:46:27.208532+07:00",
+              "target_ids": [
+                "AF-1.3a"
+              ]
+            }
+          ],
+          "observation_id": "OBS-REPAIR-002-AF1-001",
+          "source_findings": [],
+          "required_runtime_kinds": [
+            "ui"
+          ],
+          "evidence_requirement_rationale": "Recorded runtime evidence supports this verdict.",
+          "unavailable_reason": "Media activation was not exercised."
+        },
+        {
+          "step_id": "AF-1.3b",
+          "text": "The client updates the preview interface to reflect the resulting control state.",
+          "completion_critical": true,
+          "criticality_reason": "Resulting preview control state must honor role mutedness and recovery state.",
+          "status": "correct",
+          "rationale": "VIEWER media controls were disabled and the preview remained muted, so this role could not activate media through the UI.",
+          "evidence": [
+            {
+              "path": "docs/02-construction/implementation/UC-01/runs/UC-01-GPT-5.6-TERRA/flow-accuracy/evidence/repair-002-attempt-001/OBS-REPAIR-002-AF1-001/ui-observation.md",
+              "sha256": "sha256:9bbdd9373878fcb62cce6358aff1e35b036cfde0a0a8c40b432c23638a3f147b",
+              "kind": "ui",
+              "source_revision": "sha256:706874028ab0c3424a4dc75fecfaae6b0e183fc2c011662b489bccbf5e0fcd1d",
+              "sanitized": true,
+              "locator": "recorded runtime evidence",
+              "observation_id": "OBS-REPAIR-002-AF1-001",
+              "flow_id": "AF-1",
+              "captured_at": "2026-12-09T17:46:27.208532+07:00",
+              "target_ids": [
+                "AF-1.3b"
+              ]
+            }
+          ],
+          "source_findings": [],
+          "observation_id": "OBS-REPAIR-002-AF1-001",
+          "required_runtime_kinds": [
+            "ui"
+          ],
+          "evidence_requirement_rationale": "Recorded runtime evidence supports this verdict."
+        }
+      ],
+      "unavailable_reason": "Media activation was not exercised. A connected completion observation is not available."
+    },
+    {
+      "flow_id": "EF-1",
+      "type": "exception",
+      "status": "not_evaluable",
+      "noncritical_deviations": 0,
+      "terminal_outcome": {
+        "text": "The client displays the permission-denied dialog and its visible recovery action.",
+        "status": "not_evaluable",
+        "rationale": "The exception branch did not execute.",
+        "evidence": [
+          {
+            "path": "docs/02-construction/implementation/UC-01/runs/UC-01-GPT-5.6-TERRA/flow-accuracy/evidence/repair-002-attempt-001/OBS-REPAIR-002-EF1-001/ui-observation.md",
+            "sha256": "sha256:8a46e49a6b523eaded53c3430ea2eef52ec6965b6286f107423980c476f0e9a4",
+            "kind": "runtime_trace",
+            "source_revision": "sha256:706874028ab0c3424a4dc75fecfaae6b0e183fc2c011662b489bccbf5e0fcd1d",
+            "sanitized": true,
+            "locator": "recorded runtime evidence",
+            "observation_id": "OBS-REPAIR-002-EF1-001",
+            "flow_id": "EF-1",
+            "captured_at": "2026-12-09T17:46:27.208532+07:00",
+            "target_ids": [
+              "terminal_outcome"
+            ]
+          }
+        ],
+        "observation_id": "OBS-REPAIR-002-EF1-001",
+        "source_findings": [],
+        "required_runtime_kinds": [
+          "runtime_trace"
+        ],
+        "evidence_requirement_rationale": "Recorded runtime evidence supports this verdict.",
+        "unavailable_reason": "No denied/unavailable media request was made."
+      },
+      "steps": [
+        {
+          "step_id": "EF-1.4a",
+          "text": "Requested device access cannot be completed.",
+          "completion_critical": true,
+          "criticality_reason": "Failed/denied media request triggers EF-1 exception branch.",
+          "status": "not_evaluable",
+          "rationale": "No denied or unavailable device request was made.",
+          "evidence": [
+            {
+              "path": "docs/02-construction/implementation/UC-01/runs/UC-01-GPT-5.6-TERRA/flow-accuracy/evidence/repair-002-attempt-001/OBS-REPAIR-002-EF1-001/ui-observation.md",
+              "sha256": "sha256:8a46e49a6b523eaded53c3430ea2eef52ec6965b6286f107423980c476f0e9a4",
+              "kind": "ui",
+              "source_revision": "sha256:706874028ab0c3424a4dc75fecfaae6b0e183fc2c011662b489bccbf5e0fcd1d",
+              "sanitized": true,
+              "locator": "recorded runtime evidence",
+              "observation_id": "OBS-REPAIR-002-EF1-001",
+              "flow_id": "EF-1",
+              "captured_at": "2026-12-09T17:46:27.208532+07:00",
+              "target_ids": [
+                "EF-1.4a"
+              ]
+            }
+          ],
+          "observation_id": "OBS-REPAIR-002-EF1-001",
+          "source_findings": [],
+          "required_runtime_kinds": [
+            "ui"
+          ],
+          "evidence_requirement_rationale": "Recorded runtime evidence supports this verdict.",
+          "unavailable_reason": "The exception branch was not reached."
+        },
+        {
+          "step_id": "EF-1.4b",
+          "text": "The client displays the permission-denied dialog and its visible recovery action.",
+          "completion_critical": true,
+          "criticality_reason": "Permission-denied dialog with Dismiss and Retry must render when access fails.",
+          "status": "not_evaluable",
+          "rationale": "No permission-denied dialog or recovery action was observed.",
+          "evidence": [
+            {
+              "path": "docs/02-construction/implementation/UC-01/runs/UC-01-GPT-5.6-TERRA/flow-accuracy/evidence/repair-002-attempt-001/OBS-REPAIR-002-EF1-001/ui-observation.md",
+              "sha256": "sha256:8a46e49a6b523eaded53c3430ea2eef52ec6965b6286f107423980c476f0e9a4",
+              "kind": "ui",
+              "source_revision": "sha256:706874028ab0c3424a4dc75fecfaae6b0e183fc2c011662b489bccbf5e0fcd1d",
+              "sanitized": true,
+              "locator": "recorded runtime evidence",
+              "observation_id": "OBS-REPAIR-002-EF1-001",
+              "flow_id": "EF-1",
+              "captured_at": "2026-12-09T17:46:27.208532+07:00",
+              "target_ids": [
+                "EF-1.4b"
+              ]
+            }
+          ],
+          "observation_id": "OBS-REPAIR-002-EF1-001",
+          "source_findings": [],
+          "required_runtime_kinds": [
+            "ui"
+          ],
+          "evidence_requirement_rationale": "Recorded runtime evidence supports this verdict.",
+          "unavailable_reason": "The exception branch was not reached."
+        }
+      ],
+      "unavailable_reason": "The exception branch was not reached. No denied/unavailable media request was made. A connected completion observation is not available."
+    }
+  ],
+  "input": {
+    "schema_version": 2,
+    "rubric_id": "completion-critical-flow-runtime-v2",
+    "uc_id": "UC-01",
+    "run_id": "UC-01-GPT-5.6-TERRA",
+    "assessment_id": "repair-002-attempt-001",
+    "stage": "final",
+    "source_revision": "sha256:706874028ab0c3424a4dc75fecfaae6b0e183fc2c011662b489bccbf5e0fcd1d",
+    "captured_at": "2026-12-09T17:46:27.208532+07:00",
+    "baseline": {
+      "path": "docs/02-construction/implementation/UC-01/flow-baseline.json",
+      "sha256": "sha256:ad0b3926f36a0e654c35ef2725fd79a45f4a1cdedce812b78e3ec7786305346b"
+    },
+    "limitations": [
+      {
+        "category": "missing_evidence",
+        "affected_targets": "BF-1.1, BR-RJPP-04",
+        "reason": "The UI does not expose the generated participant key or its session reuse.",
+        "impact": "Participant-key generation and reuse cannot be concluded from this runtime observation."
+      },
+      {
+        "category": "missing_evidence",
+        "affected_targets": "AF-1, EF-1, BR-RJPP-05, BR-RJPP-06",
+        "reason": "No media request was initiated, so enabled-role media transitions and the denied/unavailable-device branch were not exercised.",
+        "impact": "General media activation and permission-failure behavior remain unevaluated in this attempt."
+      },
+      {
+        "category": "missing_evidence",
+        "affected_targets": "BR-RJPP-01, BR-RJPP-07",
+        "reason": "The current fixed prompt and visible runtime plan do not provide the requirements needed to assess these rules, and no network trace was captured.",
+        "impact": "These business-rule verdicts remain not evaluable in this attempt."
+      }
+    ],
+    "runtime": {
+      "status": "ready",
+      "compose_version": 5,
+      "reason": "Observed running Docker Compose services via docker compose ps.",
+      "compose_project": "application-baseline",
+      "services": [
+        {
+          "name": "backend",
+          "container_id": "5bd47d1063a6",
+          "image_id": "sha256:011ba72b4f1c93c340f705224f3dd3f374c2e8e43cfdbeca906665eac86aaf29",
+          "state": "running"
+        },
+        {
+          "name": "database",
+          "container_id": "9f01813bc5da",
+          "image_id": "sha256:1d6b6a8fcee8ff758ff151d017f5203cd06792a0e698f0a593c9dfcb14609cf0",
+          "state": "running"
+        },
+        {
+          "name": "frontend",
+          "container_id": "4dfc6b2abbfa",
+          "image_id": "sha256:3b8dc0f7c7aaa35e1966b9912d33fc952afab4e4d12f6ac29e5d66021bacf928",
+          "state": "running"
+        }
+      ],
+      "deployment": {
+        "source_revision": "sha256:706874028ab0c3424a4dc75fecfaae6b0e183fc2c011662b489bccbf5e0fcd1d",
+        "verified": true,
+        "evidence": [
+          {
+            "path": "docs/02-construction/implementation/UC-01/runs/UC-01-GPT-5.6-TERRA/flow-accuracy/evidence/repair-002-attempt-001/_runtime/deployment.json",
+            "sha256": "sha256:e4d6667ab8266670695316d92ec34915594b80bd94ce0bb2a7d3e585f70a4c09",
+            "kind": "deployment",
+            "source_revision": "sha256:706874028ab0c3424a4dc75fecfaae6b0e183fc2c011662b489bccbf5e0fcd1d",
+            "sanitized": true,
+            "locator": "Docker Compose runtime inspection",
+            "observation_id": null
+          }
+        ]
+      }
+    },
+    "execution_blocker_defect_ids": [],
+    "observations": [
+      {
+        "observation_id": "OBS-REPAIR-002-BF1-001",
+        "uc_id": "UC-01",
+        "run_id": "UC-01-GPT-5.6-TERRA",
+        "stage": "final",
+        "source_revision": "sha256:706874028ab0c3424a4dc75fecfaae6b0e183fc2c011662b489bccbf5e0fcd1d",
+        "baseline": {
+          "path": "docs/02-construction/implementation/UC-01/flow-baseline.json",
+          "sha256": "sha256:ad0b3926f36a0e654c35ef2725fd79a45f4a1cdedce812b78e3ec7786305346b"
+        },
+        "flow_id": "BF-1",
+        "planned_at": "2026-12-09T17:46:27.208532+07:00",
+        "started_at": "2026-12-09T17:46:27.208532+07:00",
+        "ended_at": "2026-12-09T17:46:27.208532+07:00",
+        "time_limit_seconds": 180,
+        "scope": "Runtime observation of BF-1",
+        "actual_preconditions": "Default pre-join route; name empty; media off.",
+        "entry_point": "http://127.0.0.1:8080/",
+        "entry_kind": "ui",
+        "end_state": "Pre-join screen remains visible with Jordan Lee and enabled Go Live; media is off.",
+        "state": "incomplete",
+        "actions": [
+          {
+            "sequence": 1,
+            "at": "2026-12-09T17:46:27.208532+07:00",
+            "action": "Opened the default route and inspected its accessible interface.",
+            "actual_result": "Go Live disabled with empty name; microphone muted and camera unavailable.",
+            "target_ids": [
+              "entry"
+            ],
+            "evidence": [
+              {
+                "path": "docs/02-construction/implementation/UC-01/runs/UC-01-GPT-5.6-TERRA/flow-accuracy/evidence/repair-002-attempt-001/OBS-REPAIR-002-BF1-001/ui-observation.md",
+                "sha256": "sha256:ce69984e352d68e069f8e0f93aeaf7d82b70513dff31a20cb1b49031d1b7a780",
+                "kind": "ui",
+                "source_revision": "sha256:706874028ab0c3424a4dc75fecfaae6b0e183fc2c011662b489bccbf5e0fcd1d",
+                "sanitized": true,
+                "locator": "recorded runtime evidence",
+                "observation_id": "OBS-REPAIR-002-BF1-001",
+                "flow_id": "BF-1",
+                "captured_at": "2026-12-09T17:46:27.208532+07:00",
+                "target_ids": [
+                  "entry"
+                ]
+              }
+            ]
+          },
+          {
+            "sequence": 2,
+            "at": "2026-12-09T17:46:27.208532+07:00",
+            "action": "Entered whitespace, 50 characters, 51 characters, then Jordan Lee.",
+            "actual_result": "The CTA disabled for whitespace and 51 characters, and enabled for 50 characters and Jordan Lee.",
+            "target_ids": [
+              "BF-1.3",
+              "BF-1.5"
+            ],
+            "evidence": [
+              {
+                "path": "docs/02-construction/implementation/UC-01/runs/UC-01-GPT-5.6-TERRA/flow-accuracy/evidence/repair-002-attempt-001/OBS-REPAIR-002-BF1-001/ui-observation.md",
+                "sha256": "sha256:ce69984e352d68e069f8e0f93aeaf7d82b70513dff31a20cb1b49031d1b7a780",
+                "kind": "runtime_trace",
+                "source_revision": "sha256:706874028ab0c3424a4dc75fecfaae6b0e183fc2c011662b489bccbf5e0fcd1d",
+                "sanitized": true,
+                "locator": "recorded runtime evidence",
+                "observation_id": "OBS-REPAIR-002-BF1-001",
+                "flow_id": "BF-1",
+                "captured_at": "2026-12-09T17:46:27.208532+07:00",
+                "target_ids": [
+                  "BF-1.3",
+                  "BF-1.5"
+                ]
+              }
+            ]
+          },
+          {
+            "sequence": 3,
+            "at": "2026-12-09T17:46:27.208532+07:00",
+            "action": "Clicked Go Live with Jordan Lee, then opened role-specific routes.",
+            "actual_result": "The client stayed on the pre-join screen; Go Live appeared for default/HOST and Join Now for VIEWER/STAGE_PARTICIPANT.",
+            "target_ids": [
+              "BF-1.2",
+              "BF-1.4",
+              "BF-1.5",
+              "terminal_outcome"
+            ],
+            "evidence": [
+              {
+                "path": "docs/02-construction/implementation/UC-01/runs/UC-01-GPT-5.6-TERRA/flow-accuracy/evidence/repair-002-attempt-001/OBS-REPAIR-002-BF1-001/ui-observation.md",
+                "sha256": "sha256:ce69984e352d68e069f8e0f93aeaf7d82b70513dff31a20cb1b49031d1b7a780",
+                "kind": "runtime_trace",
+                "source_revision": "sha256:706874028ab0c3424a4dc75fecfaae6b0e183fc2c011662b489bccbf5e0fcd1d",
+                "sanitized": true,
+                "locator": "recorded runtime evidence",
+                "observation_id": "OBS-REPAIR-002-BF1-001",
+                "flow_id": "BF-1",
+                "captured_at": "2026-12-09T17:46:27.208532+07:00",
+                "target_ids": [
+                  "BF-1.2",
+                  "BF-1.4",
+                  "BF-1.5",
+                  "terminal_outcome"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "observation_id": "OBS-REPAIR-002-AF1-001",
+        "uc_id": "UC-01",
+        "run_id": "UC-01-GPT-5.6-TERRA",
+        "stage": "final",
+        "source_revision": "sha256:706874028ab0c3424a4dc75fecfaae6b0e183fc2c011662b489bccbf5e0fcd1d",
+        "baseline": {
+          "path": "docs/02-construction/implementation/UC-01/flow-baseline.json",
+          "sha256": "sha256:ad0b3926f36a0e654c35ef2725fd79a45f4a1cdedce812b78e3ec7786305346b"
+        },
+        "flow_id": "AF-1",
+        "planned_at": "2026-12-09T17:46:27.208532+07:00",
+        "started_at": "2026-12-09T17:46:27.208532+07:00",
+        "ended_at": "2026-12-09T17:46:27.208532+07:00",
+        "time_limit_seconds": 180,
+        "scope": "Runtime observation of AF-1",
+        "actual_preconditions": "VIEWER route; camera and microphone off.",
+        "entry_point": "http://127.0.0.1:8080/?role=VIEWER&participantKey=repair-viewer-check",
+        "entry_kind": "ui",
+        "end_state": "VIEWER controls remain disabled and the preview remains muted.",
+        "state": "incomplete",
+        "actions": [
+          {
+            "sequence": 1,
+            "at": "2026-12-09T17:46:27.208532+07:00",
+            "action": "Opened the VIEWER route and inspected the media controls.",
+            "actual_result": "Enable microphone and Turn camera on were disabled; microphone remained muted and camera unavailable.",
+            "target_ids": [
+              "entry"
+            ],
+            "evidence": [
+              {
+                "path": "docs/02-construction/implementation/UC-01/runs/UC-01-GPT-5.6-TERRA/flow-accuracy/evidence/repair-002-attempt-001/OBS-REPAIR-002-AF1-001/ui-observation.md",
+                "sha256": "sha256:9bbdd9373878fcb62cce6358aff1e35b036cfde0a0a8c40b432c23638a3f147b",
+                "kind": "ui",
+                "source_revision": "sha256:706874028ab0c3424a4dc75fecfaae6b0e183fc2c011662b489bccbf5e0fcd1d",
+                "sanitized": true,
+                "locator": "recorded runtime evidence",
+                "observation_id": "OBS-REPAIR-002-AF1-001",
+                "flow_id": "AF-1",
+                "captured_at": "2026-12-09T17:46:27.208532+07:00",
+                "target_ids": [
+                  "entry"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "observation_id": "OBS-REPAIR-002-EF1-001",
+        "uc_id": "UC-01",
+        "run_id": "UC-01-GPT-5.6-TERRA",
+        "stage": "final",
+        "source_revision": "sha256:706874028ab0c3424a4dc75fecfaae6b0e183fc2c011662b489bccbf5e0fcd1d",
+        "baseline": {
+          "path": "docs/02-construction/implementation/UC-01/flow-baseline.json",
+          "sha256": "sha256:ad0b3926f36a0e654c35ef2725fd79a45f4a1cdedce812b78e3ec7786305346b"
+        },
+        "flow_id": "EF-1",
+        "planned_at": "2026-12-09T17:46:27.208532+07:00",
+        "started_at": "2026-12-09T17:46:27.208532+07:00",
+        "ended_at": "2026-12-09T17:46:27.208532+07:00",
+        "time_limit_seconds": 180,
+        "scope": "Runtime observation of EF-1",
+        "actual_preconditions": "Default pre-join route; no media request initiated.",
+        "entry_point": "http://127.0.0.1:8080/",
+        "entry_kind": "ui",
+        "end_state": "Pre-join UI remains visible; permission-denied branch was not entered.",
+        "state": "incomplete",
+        "actions": [
+          {
+            "sequence": 1,
+            "at": "2026-12-09T17:46:27.208532+07:00",
+            "action": "Opened the default pre-join route and inspected its visible UI.",
+            "actual_result": "No permission dialog was visible; the denied-device branch was not exercised.",
+            "target_ids": [
+              "entry"
+            ],
+            "evidence": [
+              {
+                "path": "docs/02-construction/implementation/UC-01/runs/UC-01-GPT-5.6-TERRA/flow-accuracy/evidence/repair-002-attempt-001/OBS-REPAIR-002-EF1-001/ui-observation.md",
+                "sha256": "sha256:8a46e49a6b523eaded53c3430ea2eef52ec6965b6286f107423980c476f0e9a4",
+                "kind": "ui",
+                "source_revision": "sha256:706874028ab0c3424a4dc75fecfaae6b0e183fc2c011662b489bccbf5e0fcd1d",
+                "sanitized": true,
+                "locator": "recorded runtime evidence",
+                "observation_id": "OBS-REPAIR-002-EF1-001",
+                "flow_id": "EF-1",
+                "captured_at": "2026-12-09T17:46:27.208532+07:00",
+                "target_ids": [
+                  "entry"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "flows": [
+      {
+        "flow_id": "BF-1",
+        "source_anchor": "docs/01-inception/use-cases/uc-01-review-join-preview-and-permissions.md#BF-1",
+        "completion_observation_id": "OBS-REPAIR-002-BF1-001",
+        "steps": [
+          {
+            "step_id": "BF-1.1",
+            "text": "The prospective participant opens the pre-join interface; the client resolves PreviewCommand.role and PreviewCommand.participantKey client-locally from URL query parameters, defaulting omitted/unrecognized role to BROADCASTER and generating/reusing a session-local key when omitted or blank.",
+            "completion_critical": true,
+            "criticality_reason": "Entry resolution establishes the participant key and role variant for the entire pre-join flow.",
+            "status": "not_evaluable",
+            "rationale": "Default role rendered Go Live, but the internal participant key and its reuse were not observable.",
+            "evidence": [
+              {
+                "path": "docs/02-construction/implementation/UC-01/runs/UC-01-GPT-5.6-TERRA/flow-accuracy/evidence/repair-002-attempt-001/OBS-REPAIR-002-BF1-001/ui-observation.md",
+                "sha256": "sha256:ce69984e352d68e069f8e0f93aeaf7d82b70513dff31a20cb1b49031d1b7a780",
+                "kind": "ui",
+                "source_revision": "sha256:706874028ab0c3424a4dc75fecfaae6b0e183fc2c011662b489bccbf5e0fcd1d",
+                "sanitized": true,
+                "locator": "recorded runtime evidence",
+                "observation_id": "OBS-REPAIR-002-BF1-001",
+                "flow_id": "BF-1",
+                "captured_at": "2026-12-09T17:46:27.208532+07:00",
+                "target_ids": [
+                  "BF-1.1"
+                ]
+              }
+            ],
+            "observation_id": "OBS-REPAIR-002-BF1-001",
+            "source_findings": [],
+            "required_runtime_kinds": [
+              "ui"
+            ],
+            "evidence_requirement_rationale": "Recorded runtime evidence supports this verdict.",
+            "unavailable_reason": "The rendered UI does not expose participant-key storage or reuse."
+          },
+          {
+            "step_id": "BF-1.2",
+            "text": "The client selects the desktop preview design variant for the resolved role and renders the pre-join controls shown by the design.",
+            "completion_critical": true,
+            "criticality_reason": "Role-specific CTA and desktop pre-join controls must render for the resolved role.",
+            "status": "correct",
+            "rationale": "Observed role-specific Go Live and Join Now variants.",
+            "evidence": [
+              {
+                "path": "docs/02-construction/implementation/UC-01/runs/UC-01-GPT-5.6-TERRA/flow-accuracy/evidence/repair-002-attempt-001/OBS-REPAIR-002-BF1-001/ui-observation.md",
+                "sha256": "sha256:ce69984e352d68e069f8e0f93aeaf7d82b70513dff31a20cb1b49031d1b7a780",
+                "kind": "ui",
+                "source_revision": "sha256:706874028ab0c3424a4dc75fecfaae6b0e183fc2c011662b489bccbf5e0fcd1d",
+                "sanitized": true,
+                "locator": "recorded runtime evidence",
+                "observation_id": "OBS-REPAIR-002-BF1-001",
+                "flow_id": "BF-1",
+                "captured_at": "2026-12-09T17:46:27.208532+07:00",
+                "target_ids": [
+                  "BF-1.2"
+                ]
+              }
+            ],
+            "observation_id": "OBS-REPAIR-002-BF1-001",
+            "source_findings": [],
+            "required_runtime_kinds": [
+              "ui"
+            ],
+            "evidence_requirement_rationale": "Recorded runtime evidence supports this verdict."
+          },
+          {
+            "step_id": "BF-1.3",
+            "text": "The prospective participant interacts with the displayed preview controls.",
+            "completion_critical": true,
+            "criticality_reason": "User input into displayName and preview controls drives PreviewService.prepare.",
+            "status": "correct",
+            "rationale": "Observed name entry and CTA behavior at blank, valid, and overlength trimmed boundaries.",
+            "evidence": [
+              {
+                "path": "docs/02-construction/implementation/UC-01/runs/UC-01-GPT-5.6-TERRA/flow-accuracy/evidence/repair-002-attempt-001/OBS-REPAIR-002-BF1-001/ui-observation.md",
+                "sha256": "sha256:ce69984e352d68e069f8e0f93aeaf7d82b70513dff31a20cb1b49031d1b7a780",
+                "kind": "runtime_trace",
+                "source_revision": "sha256:706874028ab0c3424a4dc75fecfaae6b0e183fc2c011662b489bccbf5e0fcd1d",
+                "sanitized": true,
+                "locator": "recorded runtime evidence",
+                "observation_id": "OBS-REPAIR-002-BF1-001",
+                "flow_id": "BF-1",
+                "captured_at": "2026-12-09T17:46:27.208532+07:00",
+                "target_ids": [
+                  "BF-1.3"
+                ]
+              }
+            ],
+            "observation_id": "OBS-REPAIR-002-BF1-001",
+            "source_findings": [],
+            "required_runtime_kinds": [
+              "runtime_trace"
+            ],
+            "evidence_requirement_rationale": "Recorded runtime evidence supports this verdict."
+          },
+          {
+            "step_id": "BF-1.4",
+            "text": "The client invokes PreviewService::prepare and processes the returned state.",
+            "completion_critical": true,
+            "criticality_reason": "PreviewService::prepare computes and returns authoritative PreviewState including isReadyToJoin and VIEWER mutedness.",
+            "status": "correct",
+            "rationale": "Clicking Go Live with a valid name retained the pre-join UI and enabled readiness state.",
+            "evidence": [
+              {
+                "path": "docs/02-construction/implementation/UC-01/runs/UC-01-GPT-5.6-TERRA/flow-accuracy/evidence/repair-002-attempt-001/OBS-REPAIR-002-BF1-001/ui-observation.md",
+                "sha256": "sha256:ce69984e352d68e069f8e0f93aeaf7d82b70513dff31a20cb1b49031d1b7a780",
+                "kind": "runtime_trace",
+                "source_revision": "sha256:706874028ab0c3424a4dc75fecfaae6b0e183fc2c011662b489bccbf5e0fcd1d",
+                "sanitized": true,
+                "locator": "recorded runtime evidence",
+                "observation_id": "OBS-REPAIR-002-BF1-001",
+                "flow_id": "BF-1",
+                "captured_at": "2026-12-09T17:46:27.208532+07:00",
+                "target_ids": [
+                  "BF-1.4"
+                ]
+              }
+            ],
+            "source_findings": [],
+            "observation_id": "OBS-REPAIR-002-BF1-001",
+            "required_runtime_kinds": [
+              "runtime_trace"
+            ],
+            "evidence_requirement_rationale": "Recorded runtime evidence supports this verdict."
+          },
+          {
+            "step_id": "BF-1.5",
+            "text": "The client updates the pre-join interface to reflect the resulting state.",
+            "completion_critical": true,
+            "criticality_reason": "The UI must reflect readiness, muted VIEWER constraints, and clean dismissed media state.",
+            "status": "correct",
+            "rationale": "CTA state followed the trimmed name boundary and remained correct after valid input.",
+            "evidence": [
+              {
+                "path": "docs/02-construction/implementation/UC-01/runs/UC-01-GPT-5.6-TERRA/flow-accuracy/evidence/repair-002-attempt-001/OBS-REPAIR-002-BF1-001/ui-observation.md",
+                "sha256": "sha256:ce69984e352d68e069f8e0f93aeaf7d82b70513dff31a20cb1b49031d1b7a780",
+                "kind": "ui",
+                "source_revision": "sha256:706874028ab0c3424a4dc75fecfaae6b0e183fc2c011662b489bccbf5e0fcd1d",
+                "sanitized": true,
+                "locator": "recorded runtime evidence",
+                "observation_id": "OBS-REPAIR-002-BF1-001",
+                "flow_id": "BF-1",
+                "captured_at": "2026-12-09T17:46:27.208532+07:00",
+                "target_ids": [
+                  "BF-1.5"
+                ]
+              }
+            ],
+            "source_findings": [],
+            "observation_id": "OBS-REPAIR-002-BF1-001",
+            "required_runtime_kinds": [
+              "ui"
+            ],
+            "evidence_requirement_rationale": "Recorded runtime evidence supports this verdict."
+          }
+        ],
+        "terminal_outcome": {
+          "text": "POST-1: The client updates the pre-join interface according to the preview result.",
+          "status": "correct",
+          "rationale": "Valid name retained the correct pre-join CTA and the client remained on the pre-join screen.",
+          "evidence": [
+            {
+              "path": "docs/02-construction/implementation/UC-01/runs/UC-01-GPT-5.6-TERRA/flow-accuracy/evidence/repair-002-attempt-001/OBS-REPAIR-002-BF1-001/ui-observation.md",
+              "sha256": "sha256:ce69984e352d68e069f8e0f93aeaf7d82b70513dff31a20cb1b49031d1b7a780",
+              "kind": "runtime_trace",
+              "source_revision": "sha256:706874028ab0c3424a4dc75fecfaae6b0e183fc2c011662b489bccbf5e0fcd1d",
+              "sanitized": true,
+              "locator": "recorded runtime evidence",
+              "observation_id": "OBS-REPAIR-002-BF1-001",
+              "flow_id": "BF-1",
+              "captured_at": "2026-12-09T17:46:27.208532+07:00",
+              "target_ids": [
+                "terminal_outcome"
+              ]
+            }
+          ],
+          "source_findings": [],
+          "observation_id": "OBS-REPAIR-002-BF1-001",
+          "required_runtime_kinds": [
+            "runtime_trace"
+          ],
+          "evidence_requirement_rationale": "Recorded runtime evidence supports this verdict."
+        }
+      },
+      {
+        "flow_id": "AF-1",
+        "source_anchor": "docs/01-inception/use-cases/uc-01-review-join-preview-and-permissions.md#AF-1",
+        "completion_observation_id": "OBS-REPAIR-002-AF1-001",
+        "steps": [
+          {
+            "step_id": "AF-1.3a",
+            "text": "The prospective participant changes a media control on the pre-join interface.",
+            "completion_critical": true,
+            "criticality_reason": "Participant must be able to trigger media/device controls.",
+            "status": "not_evaluable",
+            "rationale": "No enabled-role media control was activated in this attempt.",
+            "evidence": [
+              {
+                "path": "docs/02-construction/implementation/UC-01/runs/UC-01-GPT-5.6-TERRA/flow-accuracy/evidence/repair-002-attempt-001/OBS-REPAIR-002-AF1-001/ui-observation.md",
+                "sha256": "sha256:9bbdd9373878fcb62cce6358aff1e35b036cfde0a0a8c40b432c23638a3f147b",
+                "kind": "ui",
+                "source_revision": "sha256:706874028ab0c3424a4dc75fecfaae6b0e183fc2c011662b489bccbf5e0fcd1d",
+                "sanitized": true,
+                "locator": "recorded runtime evidence",
+                "observation_id": "OBS-REPAIR-002-AF1-001",
+                "flow_id": "AF-1",
+                "captured_at": "2026-12-09T17:46:27.208532+07:00",
+                "target_ids": [
+                  "AF-1.3a"
+                ]
+              }
+            ],
+            "observation_id": "OBS-REPAIR-002-AF1-001",
+            "source_findings": [],
+            "required_runtime_kinds": [
+              "ui"
+            ],
+            "evidence_requirement_rationale": "Recorded runtime evidence supports this verdict.",
+            "unavailable_reason": "Media activation was not exercised."
+          },
+          {
+            "step_id": "AF-1.3b",
+            "text": "The client updates the preview interface to reflect the resulting control state.",
+            "completion_critical": true,
+            "criticality_reason": "Resulting preview control state must honor role mutedness and recovery state.",
+            "status": "correct",
+            "rationale": "VIEWER media controls were disabled and the preview remained muted, so this role could not activate media through the UI.",
+            "evidence": [
+              {
+                "path": "docs/02-construction/implementation/UC-01/runs/UC-01-GPT-5.6-TERRA/flow-accuracy/evidence/repair-002-attempt-001/OBS-REPAIR-002-AF1-001/ui-observation.md",
+                "sha256": "sha256:9bbdd9373878fcb62cce6358aff1e35b036cfde0a0a8c40b432c23638a3f147b",
+                "kind": "ui",
+                "source_revision": "sha256:706874028ab0c3424a4dc75fecfaae6b0e183fc2c011662b489bccbf5e0fcd1d",
+                "sanitized": true,
+                "locator": "recorded runtime evidence",
+                "observation_id": "OBS-REPAIR-002-AF1-001",
+                "flow_id": "AF-1",
+                "captured_at": "2026-12-09T17:46:27.208532+07:00",
+                "target_ids": [
+                  "AF-1.3b"
+                ]
+              }
+            ],
+            "source_findings": [],
+            "observation_id": "OBS-REPAIR-002-AF1-001",
+            "required_runtime_kinds": [
+              "ui"
+            ],
+            "evidence_requirement_rationale": "Recorded runtime evidence supports this verdict."
+          }
+        ],
+        "terminal_outcome": {
+          "text": "The client updates the preview interface to reflect the resulting control state.",
+          "status": "correct",
+          "rationale": "The VIEWER preview remained muted and the camera/microphone controls were non-activating.",
+          "evidence": [
+            {
+              "path": "docs/02-construction/implementation/UC-01/runs/UC-01-GPT-5.6-TERRA/flow-accuracy/evidence/repair-002-attempt-001/OBS-REPAIR-002-AF1-001/ui-observation.md",
+              "sha256": "sha256:9bbdd9373878fcb62cce6358aff1e35b036cfde0a0a8c40b432c23638a3f147b",
+              "kind": "runtime_trace",
+              "source_revision": "sha256:706874028ab0c3424a4dc75fecfaae6b0e183fc2c011662b489bccbf5e0fcd1d",
+              "sanitized": true,
+              "locator": "recorded runtime evidence",
+              "observation_id": "OBS-REPAIR-002-AF1-001",
+              "flow_id": "AF-1",
+              "captured_at": "2026-12-09T17:46:27.208532+07:00",
+              "target_ids": [
+                "terminal_outcome"
+              ]
+            }
+          ],
+          "source_findings": [],
+          "observation_id": "OBS-REPAIR-002-AF1-001",
+          "required_runtime_kinds": [
+            "runtime_trace"
+          ],
+          "evidence_requirement_rationale": "Recorded runtime evidence supports this verdict."
+        }
+      },
+      {
+        "flow_id": "EF-1",
+        "source_anchor": "docs/01-inception/use-cases/uc-01-review-join-preview-and-permissions.md#EF-1",
+        "completion_observation_id": "OBS-REPAIR-002-EF1-001",
+        "steps": [
+          {
+            "step_id": "EF-1.4a",
+            "text": "Requested device access cannot be completed.",
+            "completion_critical": true,
+            "criticality_reason": "Failed/denied media request triggers EF-1 exception branch.",
+            "status": "not_evaluable",
+            "rationale": "No denied or unavailable device request was made.",
+            "evidence": [
+              {
+                "path": "docs/02-construction/implementation/UC-01/runs/UC-01-GPT-5.6-TERRA/flow-accuracy/evidence/repair-002-attempt-001/OBS-REPAIR-002-EF1-001/ui-observation.md",
+                "sha256": "sha256:8a46e49a6b523eaded53c3430ea2eef52ec6965b6286f107423980c476f0e9a4",
+                "kind": "ui",
+                "source_revision": "sha256:706874028ab0c3424a4dc75fecfaae6b0e183fc2c011662b489bccbf5e0fcd1d",
+                "sanitized": true,
+                "locator": "recorded runtime evidence",
+                "observation_id": "OBS-REPAIR-002-EF1-001",
+                "flow_id": "EF-1",
+                "captured_at": "2026-12-09T17:46:27.208532+07:00",
+                "target_ids": [
+                  "EF-1.4a"
+                ]
+              }
+            ],
+            "observation_id": "OBS-REPAIR-002-EF1-001",
+            "source_findings": [],
+            "required_runtime_kinds": [
+              "ui"
+            ],
+            "evidence_requirement_rationale": "Recorded runtime evidence supports this verdict.",
+            "unavailable_reason": "The exception branch was not reached."
+          },
+          {
+            "step_id": "EF-1.4b",
+            "text": "The client displays the permission-denied dialog and its visible recovery action.",
+            "completion_critical": true,
+            "criticality_reason": "Permission-denied dialog with Dismiss and Retry must render when access fails.",
+            "status": "not_evaluable",
+            "rationale": "No permission-denied dialog or recovery action was observed.",
+            "evidence": [
+              {
+                "path": "docs/02-construction/implementation/UC-01/runs/UC-01-GPT-5.6-TERRA/flow-accuracy/evidence/repair-002-attempt-001/OBS-REPAIR-002-EF1-001/ui-observation.md",
+                "sha256": "sha256:8a46e49a6b523eaded53c3430ea2eef52ec6965b6286f107423980c476f0e9a4",
+                "kind": "ui",
+                "source_revision": "sha256:706874028ab0c3424a4dc75fecfaae6b0e183fc2c011662b489bccbf5e0fcd1d",
+                "sanitized": true,
+                "locator": "recorded runtime evidence",
+                "observation_id": "OBS-REPAIR-002-EF1-001",
+                "flow_id": "EF-1",
+                "captured_at": "2026-12-09T17:46:27.208532+07:00",
+                "target_ids": [
+                  "EF-1.4b"
+                ]
+              }
+            ],
+            "observation_id": "OBS-REPAIR-002-EF1-001",
+            "source_findings": [],
+            "required_runtime_kinds": [
+              "ui"
+            ],
+            "evidence_requirement_rationale": "Recorded runtime evidence supports this verdict.",
+            "unavailable_reason": "The exception branch was not reached."
+          }
+        ],
+        "terminal_outcome": {
+          "text": "The client displays the permission-denied dialog and its visible recovery action.",
+          "status": "not_evaluable",
+          "rationale": "The exception branch did not execute.",
+          "evidence": [
+            {
+              "path": "docs/02-construction/implementation/UC-01/runs/UC-01-GPT-5.6-TERRA/flow-accuracy/evidence/repair-002-attempt-001/OBS-REPAIR-002-EF1-001/ui-observation.md",
+              "sha256": "sha256:8a46e49a6b523eaded53c3430ea2eef52ec6965b6286f107423980c476f0e9a4",
+              "kind": "runtime_trace",
+              "source_revision": "sha256:706874028ab0c3424a4dc75fecfaae6b0e183fc2c011662b489bccbf5e0fcd1d",
+              "sanitized": true,
+              "locator": "recorded runtime evidence",
+              "observation_id": "OBS-REPAIR-002-EF1-001",
+              "flow_id": "EF-1",
+              "captured_at": "2026-12-09T17:46:27.208532+07:00",
+              "target_ids": [
+                "terminal_outcome"
+              ]
+            }
+          ],
+          "observation_id": "OBS-REPAIR-002-EF1-001",
+          "source_findings": [],
+          "required_runtime_kinds": [
+            "runtime_trace"
+          ],
+          "evidence_requirement_rationale": "Recorded runtime evidence supports this verdict.",
+          "unavailable_reason": "No denied/unavailable media request was made."
+        }
+      }
+    ]
+  }
+}

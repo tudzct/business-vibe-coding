@@ -1,0 +1,27 @@
+{
+  "status": "ready",
+  "compose_version": 5,
+  "verified": true,
+  "compose_project": "application-baseline",
+  "reason": "Observed running Docker Compose services via docker compose ps.",
+  "services": [
+    {
+      "name": "backend",
+      "container_id": "5bd47d1063a6",
+      "image_id": "sha256:011ba72b4f1c93c340f705224f3dd3f374c2e8e43cfdbeca906665eac86aaf29",
+      "state": "running"
+    },
+    {
+      "name": "database",
+      "container_id": "9f01813bc5da",
+      "image_id": "sha256:1d6b6a8fcee8ff758ff151d017f5203cd06792a0e698f0a593c9dfcb14609cf0",
+      "state": "running"
+    },
+    {
+      "name": "frontend",
+      "container_id": "4f47a87ce6dc",
+      "image_id": "sha256:add0b88746d2e67b3c12b8d3ea071f401d4378d76bea6900fe012989f8d78455",
+      "state": "running"
+    }
+  ]
+}

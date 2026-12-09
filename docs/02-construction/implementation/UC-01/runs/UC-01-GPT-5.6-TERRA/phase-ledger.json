@@ -16,6 +16,15 @@
       "status": "closed",
       "first_turn_id": "01a25a37-8cb8-7f91-88d8-0ce901a76d21",
       "measurement_turn_id": "01a25a43-bbd7-7212-9845-b274c5f30e28"
+    },
+    "sub_prompt_generation": {
+      "status": "closed",
+      "first_turn_id": "01a25a50-7c23-70e2-ae28-96db815f9ae3",
+      "measurement_turn_id": "01a25a59-8761-7642-8f18-5e441b127539"
+    },
+    "repair": {
+      "status": "open",
+      "first_turn_id": "01a25a5c-adf5-7680-9502-9f1a043c47d6"
     }
   },
   "segments": [
@@ -74,6 +83,150 @@
         "segment_id": "source-uc01-20261209-8d41c8a6",
         "source_revision": "sha256:30dd9485531ac771edf5ffddad3df9e2ebfc14c019ee99f70b7d89592d418927"
       }
+    },
+    {
+      "start": {
+        "at": "2026-12-09T17:20:02.000+07:00",
+        "epoch_ms": 1796811602001,
+        "timing_protocol": "generation_execution_with_separate_sub_prompt_and_repair_v3",
+        "uc_id": "UC-01",
+        "run_id": "UC-01-GPT-5.6-TERRA",
+        "session_id": "01a25a30-555e-7842-b4db-bf86dea4bfd4",
+        "turn_id": "01a25a50-7c23-70e2-ae28-96db815f9ae3",
+        "phase": "sub_prompt_generation",
+        "event": "start",
+        "segment_id": "subprompt-uc01-20261209-774c82a0",
+        "source_revision": "sha256:30dd9485531ac771edf5ffddad3df9e2ebfc14c019ee99f70b7d89592d418927"
+      },
+      "end": {
+        "at": "2026-12-09T17:21:17.452+07:00",
+        "epoch_ms": 1796811677452,
+        "timing_protocol": "generation_execution_with_separate_sub_prompt_and_repair_v3",
+        "uc_id": "UC-01",
+        "run_id": "UC-01-GPT-5.6-TERRA",
+        "session_id": "01a25a30-555e-7842-b4db-bf86dea4bfd4",
+        "turn_id": "01a25a50-7c23-70e2-ae28-96db815f9ae3",
+        "phase": "sub_prompt_generation",
+        "event": "end",
+        "segment_id": "subprompt-uc01-20261209-774c82a0",
+        "source_revision": "sha256:30dd9485531ac771edf5ffddad3df9e2ebfc14c019ee99f70b7d89592d418927"
+      }
+    },
+    {
+      "start": {
+        "at": "2026-12-09T17:26:14.398+07:00",
+        "epoch_ms": 1796811974398,
+        "timing_protocol": "generation_execution_with_separate_sub_prompt_and_repair_v3",
+        "uc_id": "UC-01",
+        "run_id": "UC-01-GPT-5.6-TERRA",
+        "session_id": "01a25a30-555e-7842-b4db-bf86dea4bfd4",
+        "turn_id": "01a25a56-8507-70e0-addb-916a882cd665",
+        "phase": "sub_prompt_generation",
+        "event": "start",
+        "segment_id": "subprompt-uc01-20261209-94b2d136",
+        "source_revision": "sha256:30dd9485531ac771edf5ffddad3df9e2ebfc14c019ee99f70b7d89592d418927"
+      },
+      "end": {
+        "at": "2026-12-09T17:27:34.203+07:00",
+        "epoch_ms": 1796812054203,
+        "timing_protocol": "generation_execution_with_separate_sub_prompt_and_repair_v3",
+        "uc_id": "UC-01",
+        "run_id": "UC-01-GPT-5.6-TERRA",
+        "session_id": "01a25a30-555e-7842-b4db-bf86dea4bfd4",
+        "turn_id": "01a25a56-8507-70e0-addb-916a882cd665",
+        "phase": "sub_prompt_generation",
+        "event": "end",
+        "segment_id": "subprompt-uc01-20261209-94b2d136",
+        "source_revision": "sha256:30dd9485531ac771edf5ffddad3df9e2ebfc14c019ee99f70b7d89592d418927"
+      }
+    },
+    {
+      "start": {
+        "at": "2026-12-09T17:33:44.395+07:00",
+        "epoch_ms": 1796812424395,
+        "timing_protocol": "generation_execution_with_separate_sub_prompt_and_repair_v3",
+        "uc_id": "UC-01",
+        "run_id": "UC-01-GPT-5.6-TERRA",
+        "session_id": "01a25a30-555e-7842-b4db-bf86dea4bfd4",
+        "turn_id": "01a25a5c-adf5-7680-9502-9f1a043c47d6",
+        "phase": "repair",
+        "event": "start",
+        "segment_id": "repair-uc01-20261209-81c34f92",
+        "source_revision": "sha256:30dd9485531ac771edf5ffddad3df9e2ebfc14c019ee99f70b7d89592d418927"
+      },
+      "end": {
+        "at": "2026-12-09T17:49:04.479+07:00",
+        "epoch_ms": 1796813344480,
+        "timing_protocol": "generation_execution_with_separate_sub_prompt_and_repair_v3",
+        "uc_id": "UC-01",
+        "run_id": "UC-01-GPT-5.6-TERRA",
+        "session_id": "01a25a30-555e-7842-b4db-bf86dea4bfd4",
+        "turn_id": "01a25a5c-adf5-7680-9502-9f1a043c47d6",
+        "phase": "repair",
+        "event": "end",
+        "segment_id": "repair-uc01-20261209-81c34f92",
+        "source_revision": "sha256:7971bb70ac1fd6b1f40713774bad7dc65145085198fee8882473c0842f828168",
+        "end_kind": "paused",
+        "pause_reason": "Waiting for operator to configure local camera and microphone site permission for denied-path verification"
+      }
+    },
+    {
+      "start": {
+        "at": "2026-12-09T17:59:04.056+07:00",
+        "epoch_ms": 1796813944057,
+        "timing_protocol": "generation_execution_with_separate_sub_prompt_and_repair_v3",
+        "uc_id": "UC-01",
+        "run_id": "UC-01-GPT-5.6-TERRA",
+        "session_id": "01a25a30-555e-7842-b4db-bf86dea4bfd4",
+        "turn_id": "01a25a73-8388-78e1-a417-3281ced2ca54",
+        "phase": "repair",
+        "event": "start",
+        "segment_id": "repair-uc01-20261209-resume-6ee38c4a",
+        "source_revision": "sha256:7971bb70ac1fd6b1f40713774bad7dc65145085198fee8882473c0842f828168"
+      },
+      "end": {
+        "at": "2026-12-09T18:14:26.409+07:00",
+        "epoch_ms": 1796814866410,
+        "timing_protocol": "generation_execution_with_separate_sub_prompt_and_repair_v3",
+        "uc_id": "UC-01",
+        "run_id": "UC-01-GPT-5.6-TERRA",
+        "session_id": "01a25a30-555e-7842-b4db-bf86dea4bfd4",
+        "turn_id": "01a25a73-8388-78e1-a417-3281ced2ca54",
+        "phase": "repair",
+        "event": "end",
+        "segment_id": "repair-uc01-20261209-resume-6ee38c4a",
+        "source_revision": "sha256:7971bb70ac1fd6b1f40713774bad7dc65145085198fee8882473c0842f828168",
+        "end_kind": "paused",
+        "pause_reason": "Need operator-provided browser evidence for session key reuse and client-local no-API network invariant; current CUA observation surface cannot read browser storage or capture request trace."
+      }
+    },
+    {
+      "start": {
+        "at": "2026-12-09T18:26:21.504+07:00",
+        "epoch_ms": 1796815581505,
+        "timing_protocol": "generation_execution_with_separate_sub_prompt_and_repair_v3",
+        "uc_id": "UC-01",
+        "run_id": "UC-01-GPT-5.6-TERRA",
+        "session_id": "01a25a30-555e-7842-b4db-bf86dea4bfd4",
+        "turn_id": "01a25a8b-95d4-7752-b10c-0c2915fc38fb",
+        "phase": "repair",
+        "event": "start",
+        "segment_id": "repair-uc01-20261209-resume2-5b2f938e",
+        "source_revision": "sha256:7971bb70ac1fd6b1f40713774bad7dc65145085198fee8882473c0842f828168"
+      },
+      "end": {
+        "at": "2026-12-09T18:28:27.614+07:00",
+        "epoch_ms": 1796815707614,
+        "timing_protocol": "generation_execution_with_separate_sub_prompt_and_repair_v3",
+        "uc_id": "UC-01",
+        "run_id": "UC-01-GPT-5.6-TERRA",
+        "session_id": "01a25a30-555e-7842-b4db-bf86dea4bfd4",
+        "turn_id": "01a25a8b-95d4-7752-b10c-0c2915fc38fb",
+        "phase": "repair",
+        "event": "end",
+        "segment_id": "repair-uc01-20261209-resume2-5b2f938e",
+        "source_revision": "sha256:7971bb70ac1fd6b1f40713774bad7dc65145085198fee8882473c0842f828168"
+      }
     }
   ],
   "observations": [
@@ -88,6 +241,12 @@
       "action": "close-phase:source_generation",
       "last_turn_id": "01a25a37-8cb8-7f91-88d8-0ce901a76d21",
       "evidence_sha256": "sha256:6131b950ed6feafe17f3e2970351017b32db1b57aebfd45662bcd6238e2a3b30"
+    },
+    {
+      "measurement_turn_id": "01a25a59-8761-7642-8f18-5e441b127539",
+      "action": "close-phase:sub_prompt_generation",
+      "last_turn_id": "01a25a56-8507-70e0-addb-916a882cd665",
+      "evidence_sha256": "sha256:151ab7917f457408b9b114dc15d07f20b9aea7ea500991cb456692517fe0af7a"
     }
   ],
   "workflow_status": "open",
