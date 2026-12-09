@@ -14,9 +14,9 @@
     "schema_fingerprint_sha256": "sha256:44e07e0b06287cf6d87c95aebedcc92b562e9bd364f637f7f389c4e7022a4e60"
   },
   "figma_dataset": {
-    "dataset_version": "100ms-2026-10-02-001",
-    "manifest_path": "resource/figma-design-dataset/100ms-2026-10-02-001/manifest.json",
-    "manifest_sha256": "sha256:ead5b6aa248f3c132950dc533b5b3392052cfdcfec6efc029c3fb01e6845c298"
+    "dataset_version": "100ms-2026-12-09-001",
+    "manifest_path": "resource/figma-design-dataset/100ms-2026-12-09-001/manifest.json",
+    "manifest_sha256": "sha256:2d3366922bd50865f2bad74bb6d5c55c5aa1e9dc51f52af0bbd67bf510fd96bb"
   },
   "audit_design": {
     "protocol": "fixed",

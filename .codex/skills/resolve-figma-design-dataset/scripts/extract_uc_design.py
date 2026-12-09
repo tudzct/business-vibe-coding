@@ -23,7 +23,7 @@ def _hex_color(color: dict, opacity: float = 1.0) -> str:
 
 def _format_paints(paints: list | None) -> list[str]:
     result = []
-    for paint in paints or []:
+    for paint in (paints if isinstance(paints, list) else []):
         if not isinstance(paint, dict) or paint.get("visible") is False:
             continue
         ptype = paint.get("type")
@@ -44,7 +44,7 @@ def _format_paints(paints: list | None) -> list[str]:
 
 def _format_effects(effects: list | None) -> list[str]:
     result = []
-    for eff in effects or []:
+    for eff in (effects if isinstance(effects, list) else []):
         if not isinstance(eff, dict) or eff.get("visible") is False:
             continue
         etype = eff.get("type", "EFFECT")
@@ -158,7 +158,8 @@ def _compact_node(
             tokens["effects"].add(e)
 
     if ntype == "TEXT":
-        font_name = node.get("fontName") or {}
+        raw_font = node.get("fontName")
+        font_name = raw_font if isinstance(raw_font, dict) else {}
         typo = {
             "family": font_name.get("family"),
             "style": font_name.get("style"),

@@ -1,0 +1,1210 @@
+{
+  "schema": "uc-design-coverage-v1",
+  "dataset_version": "100ms-2026-12-09-001",
+  "coverage_type": "design-input-sufficiency; not BR/flow audit",
+  "use_cases": {
+    "UC-001": {
+      "source_uc": "docs/01-inception/use-cases/uc-01-review-join-preview-and-permissions.md",
+      "source_uc_sha256": "sha256:f90e5074710d5de975f687d386d249f910cdba2e98ad019dbc5d7e75e7c1c3aa",
+      "primary_node_id": "6007:51246",
+      "required_node_ids": [
+        "6007:51246",
+        "6007:51266",
+        "6007:51296",
+        "6007:51317",
+        "6066:89729",
+        "6066:89749",
+        "6066:89779"
+      ],
+      "platforms": [
+        "desktop"
+      ],
+      "excluded_platforms": [
+        "mobile"
+      ],
+      "platform_scope_authorized_by": "Researcher explicitly requested desktop only; no mobile capture",
+      "flow_inventory": [
+        "Basic Flow",
+        "AF-1",
+        "EF-1"
+      ],
+      "flow_coverage": [
+        {
+          "flow_id": "Basic Flow",
+          "evidence_node_ids": [
+            "6007:51246",
+            "6007:51266",
+            "6007:51296",
+            "6007:51317",
+            "6066:89729",
+            "6066:89749",
+            "6066:89779"
+          ],
+          "coverage_kind": "captured-ui-and-spec-behavior",
+          "note": "Frames provide exact UI/control/feedback styles. UC defines actions, cancellation, failure retention and server behavior; frame reuse does not prove runtime flow correctness."
+        },
+        {
+          "flow_id": "AF-1",
+          "evidence_node_ids": [
+            "6007:51246",
+            "6007:51266",
+            "6007:51296",
+            "6007:51317",
+            "6066:89729",
+            "6066:89749",
+            "6066:89779"
+          ],
+          "coverage_kind": "captured-ui-and-spec-behavior",
+          "note": "Frames provide exact UI/control/feedback styles. UC defines actions, cancellation, failure retention and server behavior; frame reuse does not prove runtime flow correctness."
+        },
+        {
+          "flow_id": "EF-1",
+          "evidence_node_ids": [
+            "6007:51246",
+            "6007:51266",
+            "6007:51296",
+            "6007:51317",
+            "6066:89729",
+            "6066:89749",
+            "6066:89779"
+          ],
+          "coverage_kind": "captured-ui-and-spec-behavior",
+          "note": "Frames provide exact UI/control/feedback styles. UC defines actions, cancellation, failure retention and server behavior; frame reuse does not prove runtime flow correctness."
+        }
+      ],
+      "design_limitations": [
+        "No dedicated Figma screen is asserted for every server/device failure, cancellation or receipt state. Implement behavior/message semantics from this frozen UC/API using the captured controls and feedback styles.",
+        "Desktop only by researcher instruction; mobile UI references in the frozen UC are outside this dataset scope. This dataset does not establish mobile design readiness.",
+        "Representative desktop peer-count layouts preserve selected modes; redundant count variants are outside mandatory capture."
+      ]
+    },
+    "UC-002": {
+      "source_uc": "docs/01-inception/use-cases/uc-02-join-a-session.md",
+      "source_uc_sha256": "sha256:638a296d9414878bb2740d000ae20d6b8108bd461b2592575d8dd9f5ac575a5d",
+      "primary_node_id": "6066:89824",
+      "required_node_ids": [
+        "6066:89824",
+        "6007:51341",
+        "6007:51391",
+        "6007:51418"
+      ],
+      "platforms": [
+        "desktop"
+      ],
+      "excluded_platforms": [
+        "mobile"
+      ],
+      "platform_scope_authorized_by": "Researcher explicitly requested desktop only; no mobile capture",
+      "flow_inventory": [
+        "Basic Flow",
+        "AF-1",
+        "EF-1"
+      ],
+      "flow_coverage": [
+        {
+          "flow_id": "Basic Flow",
+          "evidence_node_ids": [
+            "6066:89824",
+            "6007:51341",
+            "6007:51391",
+            "6007:51418"
+          ],
+          "coverage_kind": "captured-ui-and-spec-behavior",
+          "note": "Frames provide exact UI/control/feedback styles. UC defines actions, cancellation, failure retention and server behavior; frame reuse does not prove runtime flow correctness."
+        },
+        {
+          "flow_id": "AF-1",
+          "evidence_node_ids": [
+            "6066:89824",
+            "6007:51341",
+            "6007:51391",
+            "6007:51418"
+          ],
+          "coverage_kind": "captured-ui-and-spec-behavior",
+          "note": "Frames provide exact UI/control/feedback styles. UC defines actions, cancellation, failure retention and server behavior; frame reuse does not prove runtime flow correctness."
+        },
+        {
+          "flow_id": "EF-1",
+          "evidence_node_ids": [
+            "6066:89824",
+            "6007:51341",
+            "6007:51391",
+            "6007:51418"
+          ],
+          "coverage_kind": "captured-ui-and-spec-behavior",
+          "note": "Frames provide exact UI/control/feedback styles. UC defines actions, cancellation, failure retention and server behavior; frame reuse does not prove runtime flow correctness."
+        }
+      ],
+      "design_limitations": [
+        "No dedicated Figma screen is asserted for every server/device failure, cancellation or receipt state. Implement behavior/message semantics from this frozen UC/API using the captured controls and feedback styles.",
+        "Desktop only by researcher instruction; mobile UI references in the frozen UC are outside this dataset scope. This dataset does not establish mobile design readiness.",
+        "Representative desktop peer-count layouts preserve selected modes; redundant count variants are outside mandatory capture."
+      ]
+    },
+    "UC-003": {
+      "source_uc": "docs/01-inception/use-cases/uc-03-start-a-live-stream.md",
+      "source_uc_sha256": "sha256:a60d6dd8cabf87d114de65877344a771bc2fbbd8b02c92a4c00c57e0d3cd4eda",
+      "primary_node_id": "6007:87452",
+      "required_node_ids": [
+        "6007:87452",
+        "6007:51102",
+        "6007:87457",
+        "6007:87462",
+        "6007:87294"
+      ],
+      "platforms": [
+        "desktop"
+      ],
+      "excluded_platforms": [
+        "mobile"
+      ],
+      "platform_scope_authorized_by": "Researcher explicitly requested desktop only; no mobile capture",
+      "flow_inventory": [
+        "Basic Flow",
+        "AF-1",
+        "EF-1"
+      ],
+      "flow_coverage": [
+        {
+          "flow_id": "Basic Flow",
+          "evidence_node_ids": [
+            "6007:87452",
+            "6007:51102",
+            "6007:87457",
+            "6007:87462",
+            "6007:87294"
+          ],
+          "coverage_kind": "captured-ui-and-spec-behavior",
+          "note": "Frames provide exact UI/control/feedback styles. UC defines actions, cancellation, failure retention and server behavior; frame reuse does not prove runtime flow correctness."
+        },
+        {
+          "flow_id": "AF-1",
+          "evidence_node_ids": [
+            "6007:87452",
+            "6007:51102",
+            "6007:87457",
+            "6007:87462",
+            "6007:87294"
+          ],
+          "coverage_kind": "captured-ui-and-spec-behavior",
+          "note": "Frames provide exact UI/control/feedback styles. UC defines actions, cancellation, failure retention and server behavior; frame reuse does not prove runtime flow correctness."
+        },
+        {
+          "flow_id": "EF-1",
+          "evidence_node_ids": [
+            "6007:87452",
+            "6007:51102",
+            "6007:87457",
+            "6007:87462",
+            "6007:87294"
+          ],
+          "coverage_kind": "captured-ui-and-spec-behavior",
+          "note": "Frames provide exact UI/control/feedback styles. UC defines actions, cancellation, failure retention and server behavior; frame reuse does not prove runtime flow correctness."
+        }
+      ],
+      "design_limitations": [
+        "No dedicated Figma screen is asserted for every server/device failure, cancellation or receipt state. Implement behavior/message semantics from this frozen UC/API using the captured controls and feedback styles.",
+        "Desktop only by researcher instruction; mobile UI references in the frozen UC are outside this dataset scope. This dataset does not establish mobile design readiness.",
+        "Representative desktop peer-count layouts preserve selected modes; redundant count variants are outside mandatory capture."
+      ]
+    },
+    "UC-004": {
+      "source_uc": "docs/01-inception/use-cases/uc-04-stop-a-live-stream.md",
+      "source_uc_sha256": "sha256:1cb2f05a3855c2bce834643e05b7575bb0eb8e06bcfa341fbcf523ee3fb57e61",
+      "primary_node_id": "6007:87446",
+      "required_node_ids": [
+        "6007:87446",
+        "6007:87130"
+      ],
+      "platforms": [
+        "desktop"
+      ],
+      "excluded_platforms": [
+        "mobile"
+      ],
+      "platform_scope_authorized_by": "Researcher explicitly requested desktop only; no mobile capture",
+      "flow_inventory": [
+        "Basic Flow",
+        "AF-1",
+        "EF-1"
+      ],
+      "flow_coverage": [
+        {
+          "flow_id": "Basic Flow",
+          "evidence_node_ids": [
+            "6007:87446",
+            "6007:87130"
+          ],
+          "coverage_kind": "captured-ui-and-spec-behavior",
+          "note": "Frames provide exact UI/control/feedback styles. UC defines actions, cancellation, failure retention and server behavior; frame reuse does not prove runtime flow correctness."
+        },
+        {
+          "flow_id": "AF-1",
+          "evidence_node_ids": [
+            "6007:87446",
+            "6007:87130"
+          ],
+          "coverage_kind": "captured-ui-and-spec-behavior",
+          "note": "Frames provide exact UI/control/feedback styles. UC defines actions, cancellation, failure retention and server behavior; frame reuse does not prove runtime flow correctness."
+        },
+        {
+          "flow_id": "EF-1",
+          "evidence_node_ids": [
+            "6007:87446",
+            "6007:87130"
+          ],
+          "coverage_kind": "captured-ui-and-spec-behavior",
+          "note": "Frames provide exact UI/control/feedback styles. UC defines actions, cancellation, failure retention and server behavior; frame reuse does not prove runtime flow correctness."
+        }
+      ],
+      "design_limitations": [
+        "No dedicated Figma screen is asserted for every server/device failure, cancellation or receipt state. Implement behavior/message semantics from this frozen UC/API using the captured controls and feedback styles.",
+        "Desktop only by researcher instruction; mobile UI references in the frozen UC are outside this dataset scope. This dataset does not establish mobile design readiness.",
+        "Representative desktop peer-count layouts preserve selected modes; redundant count variants are outside mandatory capture."
+      ]
+    },
+    "UC-005": {
+      "source_uc": "docs/01-inception/use-cases/uc-05-watch-a-live-stream.md",
+      "source_uc_sha256": "sha256:f37c31fadc5f1d5b8c721fe6f44c67dad31de0a7a893d70e2fd9c9d984f6c180",
+      "primary_node_id": "6007:87420",
+      "required_node_ids": [
+        "6007:87420",
+        "6007:51398",
+        "6007:87410",
+        "6007:87425"
+      ],
+      "platforms": [
+        "desktop"
+      ],
+      "excluded_platforms": [
+        "mobile"
+      ],
+      "platform_scope_authorized_by": "Researcher explicitly requested desktop only; no mobile capture",
+      "flow_inventory": [
+        "Basic Flow",
+        "AF-1",
+        "EF-1"
+      ],
+      "flow_coverage": [
+        {
+          "flow_id": "Basic Flow",
+          "evidence_node_ids": [
+            "6007:87420",
+            "6007:51398",
+            "6007:87410",
+            "6007:87425"
+          ],
+          "coverage_kind": "captured-ui-and-spec-behavior",
+          "note": "Frames provide exact UI/control/feedback styles. UC defines actions, cancellation, failure retention and server behavior; frame reuse does not prove runtime flow correctness."
+        },
+        {
+          "flow_id": "AF-1",
+          "evidence_node_ids": [
+            "6007:87420",
+            "6007:51398",
+            "6007:87410",
+            "6007:87425"
+          ],
+          "coverage_kind": "captured-ui-and-spec-behavior",
+          "note": "Frames provide exact UI/control/feedback styles. UC defines actions, cancellation, failure retention and server behavior; frame reuse does not prove runtime flow correctness."
+        },
+        {
+          "flow_id": "EF-1",
+          "evidence_node_ids": [
+            "6007:87420",
+            "6007:51398",
+            "6007:87410",
+            "6007:87425"
+          ],
+          "coverage_kind": "captured-ui-and-spec-behavior",
+          "note": "Frames provide exact UI/control/feedback styles. UC defines actions, cancellation, failure retention and server behavior; frame reuse does not prove runtime flow correctness."
+        }
+      ],
+      "design_limitations": [
+        "No dedicated Figma screen is asserted for every server/device failure, cancellation or receipt state. Implement behavior/message semantics from this frozen UC/API using the captured controls and feedback styles.",
+        "Desktop only by researcher instruction; mobile UI references in the frozen UC are outside this dataset scope. This dataset does not establish mobile design readiness.",
+        "Representative desktop peer-count layouts preserve selected modes; redundant count variants are outside mandatory capture."
+      ]
+    },
+    "UC-006": {
+      "source_uc": "docs/01-inception/use-cases/uc-06-request-stage-access.md",
+      "source_uc_sha256": "sha256:8b58237d02881ce388269ecef865a288b82cc8200463cad2b51938061c713557",
+      "primary_node_id": "6007:87266",
+      "required_node_ids": [
+        "6007:87266",
+        "6007:87261",
+        "6007:87286"
+      ],
+      "platforms": [
+        "desktop"
+      ],
+      "excluded_platforms": [
+        "mobile"
+      ],
+      "platform_scope_authorized_by": "Researcher explicitly requested desktop only; no mobile capture",
+      "flow_inventory": [
+        "Basic Flow",
+        "AF-1",
+        "EF-1"
+      ],
+      "flow_coverage": [
+        {
+          "flow_id": "Basic Flow",
+          "evidence_node_ids": [
+            "6007:87266",
+            "6007:87261",
+            "6007:87286"
+          ],
+          "coverage_kind": "captured-ui-and-spec-behavior",
+          "note": "Frames provide exact UI/control/feedback styles. UC defines actions, cancellation, failure retention and server behavior; frame reuse does not prove runtime flow correctness."
+        },
+        {
+          "flow_id": "AF-1",
+          "evidence_node_ids": [
+            "6007:87266",
+            "6007:87261",
+            "6007:87286"
+          ],
+          "coverage_kind": "captured-ui-and-spec-behavior",
+          "note": "Frames provide exact UI/control/feedback styles. UC defines actions, cancellation, failure retention and server behavior; frame reuse does not prove runtime flow correctness."
+        },
+        {
+          "flow_id": "EF-1",
+          "evidence_node_ids": [
+            "6007:87266",
+            "6007:87261",
+            "6007:87286"
+          ],
+          "coverage_kind": "captured-ui-and-spec-behavior",
+          "note": "Frames provide exact UI/control/feedback styles. UC defines actions, cancellation, failure retention and server behavior; frame reuse does not prove runtime flow correctness."
+        }
+      ],
+      "design_limitations": [
+        "No dedicated Figma screen is asserted for every server/device failure, cancellation or receipt state. Implement behavior/message semantics from this frozen UC/API using the captured controls and feedback styles.",
+        "Desktop only by researcher instruction; mobile UI references in the frozen UC are outside this dataset scope. This dataset does not establish mobile design readiness.",
+        "Representative desktop peer-count layouts preserve selected modes; redundant count variants are outside mandatory capture."
+      ]
+    },
+    "UC-007": {
+      "source_uc": "docs/01-inception/use-cases/uc-07-respond-to-a-stage-request.md",
+      "source_uc_sha256": "sha256:548a7735c32426b1cf9a0c4741e9c9782c4c1a8407105364abd9db88fe7359b8",
+      "primary_node_id": "6007:87235",
+      "required_node_ids": [
+        "6007:87235",
+        "6007:87241",
+        "6007:87247",
+        "6007:87253"
+      ],
+      "platforms": [
+        "desktop"
+      ],
+      "excluded_platforms": [
+        "mobile"
+      ],
+      "platform_scope_authorized_by": "Researcher explicitly requested desktop only; no mobile capture",
+      "flow_inventory": [
+        "Basic Flow",
+        "AF-1",
+        "EF-1"
+      ],
+      "flow_coverage": [
+        {
+          "flow_id": "Basic Flow",
+          "evidence_node_ids": [
+            "6007:87235",
+            "6007:87241",
+            "6007:87247",
+            "6007:87253"
+          ],
+          "coverage_kind": "captured-ui-and-spec-behavior",
+          "note": "Frames provide exact UI/control/feedback styles. UC defines actions, cancellation, failure retention and server behavior; frame reuse does not prove runtime flow correctness."
+        },
+        {
+          "flow_id": "AF-1",
+          "evidence_node_ids": [
+            "6007:87235",
+            "6007:87241",
+            "6007:87247",
+            "6007:87253"
+          ],
+          "coverage_kind": "captured-ui-and-spec-behavior",
+          "note": "Frames provide exact UI/control/feedback styles. UC defines actions, cancellation, failure retention and server behavior; frame reuse does not prove runtime flow correctness."
+        },
+        {
+          "flow_id": "EF-1",
+          "evidence_node_ids": [
+            "6007:87235",
+            "6007:87241",
+            "6007:87247",
+            "6007:87253"
+          ],
+          "coverage_kind": "captured-ui-and-spec-behavior",
+          "note": "Frames provide exact UI/control/feedback styles. UC defines actions, cancellation, failure retention and server behavior; frame reuse does not prove runtime flow correctness."
+        }
+      ],
+      "design_limitations": [
+        "No dedicated Figma screen is asserted for every server/device failure, cancellation or receipt state. Implement behavior/message semantics from this frozen UC/API using the captured controls and feedback styles.",
+        "Desktop only by researcher instruction; mobile UI references in the frozen UC are outside this dataset scope. This dataset does not establish mobile design readiness.",
+        "Representative desktop peer-count layouts preserve selected modes; redundant count variants are outside mandatory capture."
+      ]
+    },
+    "UC-008": {
+      "source_uc": "docs/01-inception/use-cases/uc-08-view-session-participants.md",
+      "source_uc_sha256": "sha256:cba9cf67ef6c1af2dea7bb96927502221e17b037d65f6ee8c0e367657e095bd1",
+      "primary_node_id": "6007:58204",
+      "required_node_ids": [
+        "6007:58204",
+        "6007:58211",
+        "6007:58218"
+      ],
+      "platforms": [
+        "desktop"
+      ],
+      "excluded_platforms": [
+        "mobile"
+      ],
+      "platform_scope_authorized_by": "Researcher explicitly requested desktop only; no mobile capture",
+      "flow_inventory": [
+        "Basic Flow",
+        "AF-1",
+        "EF-1"
+      ],
+      "flow_coverage": [
+        {
+          "flow_id": "Basic Flow",
+          "evidence_node_ids": [
+            "6007:58204",
+            "6007:58211",
+            "6007:58218"
+          ],
+          "coverage_kind": "captured-ui-and-spec-behavior",
+          "note": "Frames provide exact UI/control/feedback styles. UC defines actions, cancellation, failure retention and server behavior; frame reuse does not prove runtime flow correctness."
+        },
+        {
+          "flow_id": "AF-1",
+          "evidence_node_ids": [
+            "6007:58204",
+            "6007:58211",
+            "6007:58218"
+          ],
+          "coverage_kind": "captured-ui-and-spec-behavior",
+          "note": "Frames provide exact UI/control/feedback styles. UC defines actions, cancellation, failure retention and server behavior; frame reuse does not prove runtime flow correctness."
+        },
+        {
+          "flow_id": "EF-1",
+          "evidence_node_ids": [
+            "6007:58204",
+            "6007:58211",
+            "6007:58218"
+          ],
+          "coverage_kind": "captured-ui-and-spec-behavior",
+          "note": "Frames provide exact UI/control/feedback styles. UC defines actions, cancellation, failure retention and server behavior; frame reuse does not prove runtime flow correctness."
+        }
+      ],
+      "design_limitations": [
+        "No dedicated Figma screen is asserted for every server/device failure, cancellation or receipt state. Implement behavior/message semantics from this frozen UC/API using the captured controls and feedback styles.",
+        "Desktop only by researcher instruction; mobile UI references in the frozen UC are outside this dataset scope. This dataset does not establish mobile design readiness.",
+        "Representative desktop peer-count layouts preserve selected modes; redundant count variants are outside mandatory capture."
+      ]
+    },
+    "UC-009": {
+      "source_uc": "docs/01-inception/use-cases/uc-09-send-a-chat-message.md",
+      "source_uc_sha256": "sha256:73f7e9515d7068aedd9a1d36ca6c734989b81ea033fbe58a6c41ec700fa3bb4f",
+      "primary_node_id": "6007:58181",
+      "required_node_ids": [
+        "6007:58181",
+        "6007:58174",
+        "6007:58188"
+      ],
+      "platforms": [
+        "desktop"
+      ],
+      "excluded_platforms": [
+        "mobile"
+      ],
+      "platform_scope_authorized_by": "Researcher explicitly requested desktop only; no mobile capture",
+      "flow_inventory": [
+        "Basic Flow",
+        "AF-1",
+        "EF-1"
+      ],
+      "flow_coverage": [
+        {
+          "flow_id": "Basic Flow",
+          "evidence_node_ids": [
+            "6007:58181",
+            "6007:58174",
+            "6007:58188"
+          ],
+          "coverage_kind": "captured-ui-and-spec-behavior",
+          "note": "Frames provide exact UI/control/feedback styles. UC defines actions, cancellation, failure retention and server behavior; frame reuse does not prove runtime flow correctness."
+        },
+        {
+          "flow_id": "AF-1",
+          "evidence_node_ids": [
+            "6007:58181",
+            "6007:58174",
+            "6007:58188"
+          ],
+          "coverage_kind": "captured-ui-and-spec-behavior",
+          "note": "Frames provide exact UI/control/feedback styles. UC defines actions, cancellation, failure retention and server behavior; frame reuse does not prove runtime flow correctness."
+        },
+        {
+          "flow_id": "EF-1",
+          "evidence_node_ids": [
+            "6007:58181",
+            "6007:58174",
+            "6007:58188"
+          ],
+          "coverage_kind": "captured-ui-and-spec-behavior",
+          "note": "Frames provide exact UI/control/feedback styles. UC defines actions, cancellation, failure retention and server behavior; frame reuse does not prove runtime flow correctness."
+        }
+      ],
+      "design_limitations": [
+        "No dedicated Figma screen is asserted for every server/device failure, cancellation or receipt state. Implement behavior/message semantics from this frozen UC/API using the captured controls and feedback styles.",
+        "Desktop only by researcher instruction; mobile UI references in the frozen UC are outside this dataset scope. This dataset does not establish mobile design readiness.",
+        "Representative desktop peer-count layouts preserve selected modes; redundant count variants are outside mandatory capture."
+      ]
+    },
+    "UC-010": {
+      "source_uc": "docs/01-inception/use-cases/uc-10-send-an-emoji-reaction.md",
+      "source_uc_sha256": "sha256:258cad017a0bf8c992246791a63cf65782afe598b2b5c0cd5c24e39c1f18393f",
+      "primary_node_id": "6007:58047",
+      "required_node_ids": [
+        "6007:58047",
+        "6045:42131"
+      ],
+      "platforms": [
+        "desktop"
+      ],
+      "excluded_platforms": [
+        "mobile"
+      ],
+      "platform_scope_authorized_by": "Researcher explicitly requested desktop only; no mobile capture",
+      "flow_inventory": [
+        "Basic Flow",
+        "AF-1",
+        "EF-1"
+      ],
+      "flow_coverage": [
+        {
+          "flow_id": "Basic Flow",
+          "evidence_node_ids": [
+            "6007:58047",
+            "6045:42131"
+          ],
+          "coverage_kind": "captured-ui-and-spec-behavior",
+          "note": "Frames provide exact UI/control/feedback styles. UC defines actions, cancellation, failure retention and server behavior; frame reuse does not prove runtime flow correctness."
+        },
+        {
+          "flow_id": "AF-1",
+          "evidence_node_ids": [
+            "6007:58047",
+            "6045:42131"
+          ],
+          "coverage_kind": "captured-ui-and-spec-behavior",
+          "note": "Frames provide exact UI/control/feedback styles. UC defines actions, cancellation, failure retention and server behavior; frame reuse does not prove runtime flow correctness."
+        },
+        {
+          "flow_id": "EF-1",
+          "evidence_node_ids": [
+            "6007:58047",
+            "6045:42131"
+          ],
+          "coverage_kind": "captured-ui-and-spec-behavior",
+          "note": "Frames provide exact UI/control/feedback styles. UC defines actions, cancellation, failure retention and server behavior; frame reuse does not prove runtime flow correctness."
+        }
+      ],
+      "design_limitations": [
+        "No dedicated Figma screen is asserted for every server/device failure, cancellation or receipt state. Implement behavior/message semantics from this frozen UC/API using the captured controls and feedback styles.",
+        "Desktop only by researcher instruction; mobile UI references in the frozen UC are outside this dataset scope. This dataset does not establish mobile design readiness.",
+        "Representative desktop peer-count layouts preserve selected modes; redundant count variants are outside mandatory capture."
+      ]
+    },
+    "UC-011": {
+      "source_uc": "docs/01-inception/use-cases/uc-11-share-presentation-content.md",
+      "source_uc_sha256": "sha256:cfc37098551c815c20d48b9a4185ca58ceb5f81e63a6dfecb94039956f21239d",
+      "primary_node_id": "6007:58057",
+      "required_node_ids": [
+        "6007:58057",
+        "6007:58063",
+        "6007:58070",
+        "6007:87336",
+        "6007:87343",
+        "6007:77993"
+      ],
+      "platforms": [
+        "desktop"
+      ],
+      "excluded_platforms": [
+        "mobile"
+      ],
+      "platform_scope_authorized_by": "Researcher explicitly requested desktop only; no mobile capture",
+      "flow_inventory": [
+        "Basic Flow",
+        "AF-1",
+        "AF-2",
+        "EF-1"
+      ],
+      "flow_coverage": [
+        {
+          "flow_id": "Basic Flow",
+          "evidence_node_ids": [
+            "6007:58057",
+            "6007:58063",
+            "6007:58070",
+            "6007:87336",
+            "6007:87343",
+            "6007:77993"
+          ],
+          "coverage_kind": "captured-ui-and-spec-behavior",
+          "note": "Frames provide exact UI/control/feedback styles. UC defines actions, cancellation, failure retention and server behavior; frame reuse does not prove runtime flow correctness."
+        },
+        {
+          "flow_id": "AF-1",
+          "evidence_node_ids": [
+            "6007:58057",
+            "6007:58063",
+            "6007:58070",
+            "6007:87336",
+            "6007:87343",
+            "6007:77993"
+          ],
+          "coverage_kind": "captured-ui-and-spec-behavior",
+          "note": "Frames provide exact UI/control/feedback styles. UC defines actions, cancellation, failure retention and server behavior; frame reuse does not prove runtime flow correctness."
+        },
+        {
+          "flow_id": "AF-2",
+          "evidence_node_ids": [
+            "6007:58057",
+            "6007:58063",
+            "6007:58070",
+            "6007:87336",
+            "6007:87343",
+            "6007:77993"
+          ],
+          "coverage_kind": "captured-ui-and-spec-behavior",
+          "note": "Frames provide exact UI/control/feedback styles. UC defines actions, cancellation, failure retention and server behavior; frame reuse does not prove runtime flow correctness."
+        },
+        {
+          "flow_id": "EF-1",
+          "evidence_node_ids": [
+            "6007:58057",
+            "6007:58063",
+            "6007:58070",
+            "6007:87336",
+            "6007:87343",
+            "6007:77993"
+          ],
+          "coverage_kind": "captured-ui-and-spec-behavior",
+          "note": "Frames provide exact UI/control/feedback styles. UC defines actions, cancellation, failure retention and server behavior; frame reuse does not prove runtime flow correctness."
+        }
+      ],
+      "design_limitations": [
+        "No dedicated Figma screen is asserted for every server/device failure, cancellation or receipt state. Implement behavior/message semantics from this frozen UC/API using the captured controls and feedback styles.",
+        "Desktop only by researcher instruction; mobile UI references in the frozen UC are outside this dataset scope. This dataset does not establish mobile design readiness.",
+        "Representative desktop peer-count layouts preserve selected modes; redundant count variants are outside mandatory capture."
+      ]
+    },
+    "UC-012": {
+      "source_uc": "docs/01-inception/use-cases/uc-12-configure-audio-and-video-devices.md",
+      "source_uc_sha256": "sha256:1cc3cbefac8f9063eb046a46800d2df9850ad743ad4720f72a2a89151fabdc95",
+      "primary_node_id": "6007:51133",
+      "required_node_ids": [
+        "6007:51133",
+        "6007:51161",
+        "6066:89800"
+      ],
+      "platforms": [
+        "desktop"
+      ],
+      "excluded_platforms": [
+        "mobile"
+      ],
+      "platform_scope_authorized_by": "Researcher explicitly requested desktop only; no mobile capture",
+      "flow_inventory": [
+        "Basic Flow",
+        "AF-1",
+        "EF-1"
+      ],
+      "flow_coverage": [
+        {
+          "flow_id": "Basic Flow",
+          "evidence_node_ids": [
+            "6007:51133",
+            "6007:51161",
+            "6066:89800"
+          ],
+          "coverage_kind": "captured-ui-and-spec-behavior",
+          "note": "Frames provide exact UI/control/feedback styles. UC defines actions, cancellation, failure retention and server behavior; frame reuse does not prove runtime flow correctness."
+        },
+        {
+          "flow_id": "AF-1",
+          "evidence_node_ids": [
+            "6007:51133",
+            "6007:51161",
+            "6066:89800"
+          ],
+          "coverage_kind": "captured-ui-and-spec-behavior",
+          "note": "Frames provide exact UI/control/feedback styles. UC defines actions, cancellation, failure retention and server behavior; frame reuse does not prove runtime flow correctness."
+        },
+        {
+          "flow_id": "EF-1",
+          "evidence_node_ids": [
+            "6007:51133",
+            "6007:51161",
+            "6066:89800"
+          ],
+          "coverage_kind": "captured-ui-and-spec-behavior",
+          "note": "Frames provide exact UI/control/feedback styles. UC defines actions, cancellation, failure retention and server behavior; frame reuse does not prove runtime flow correctness."
+        }
+      ],
+      "design_limitations": [
+        "No dedicated Figma screen is asserted for every server/device failure, cancellation or receipt state. Implement behavior/message semantics from this frozen UC/API using the captured controls and feedback styles.",
+        "Desktop only by researcher instruction; mobile UI references in the frozen UC are outside this dataset scope. This dataset does not establish mobile design readiness.",
+        "Representative desktop peer-count layouts preserve selected modes; redundant count variants are outside mandatory capture."
+      ]
+    },
+    "UC-013": {
+      "source_uc": "docs/01-inception/use-cases/uc-13-select-a-virtual-background.md",
+      "source_uc_sha256": "sha256:7c7d909f7aa5241ff81c657e46ac809b548b43cceaf769d481e28408a6e975f8",
+      "primary_node_id": "6026:1184330",
+      "required_node_ids": [
+        "6026:1184330",
+        "6026:1184356"
+      ],
+      "platforms": [
+        "desktop"
+      ],
+      "excluded_platforms": [
+        "mobile"
+      ],
+      "platform_scope_authorized_by": "Researcher explicitly requested desktop only; no mobile capture",
+      "flow_inventory": [
+        "Basic Flow",
+        "AF-1",
+        "EF-1"
+      ],
+      "flow_coverage": [
+        {
+          "flow_id": "Basic Flow",
+          "evidence_node_ids": [
+            "6026:1184330",
+            "6026:1184356"
+          ],
+          "coverage_kind": "captured-ui-and-spec-behavior",
+          "note": "Frames provide exact UI/control/feedback styles. UC defines actions, cancellation, failure retention and server behavior; frame reuse does not prove runtime flow correctness."
+        },
+        {
+          "flow_id": "AF-1",
+          "evidence_node_ids": [
+            "6026:1184330",
+            "6026:1184356"
+          ],
+          "coverage_kind": "captured-ui-and-spec-behavior",
+          "note": "Frames provide exact UI/control/feedback styles. UC defines actions, cancellation, failure retention and server behavior; frame reuse does not prove runtime flow correctness."
+        },
+        {
+          "flow_id": "EF-1",
+          "evidence_node_ids": [
+            "6026:1184330",
+            "6026:1184356"
+          ],
+          "coverage_kind": "captured-ui-and-spec-behavior",
+          "note": "Frames provide exact UI/control/feedback styles. UC defines actions, cancellation, failure retention and server behavior; frame reuse does not prove runtime flow correctness."
+        }
+      ],
+      "design_limitations": [
+        "No dedicated Figma screen is asserted for every server/device failure, cancellation or receipt state. Implement behavior/message semantics from this frozen UC/API using the captured controls and feedback styles.",
+        "Desktop only by researcher instruction; mobile UI references in the frozen UC are outside this dataset scope. This dataset does not establish mobile design readiness.",
+        "Representative desktop peer-count layouts preserve selected modes; redundant count variants are outside mandatory capture."
+      ]
+    },
+    "UC-014": {
+      "source_uc": "docs/01-inception/use-cases/uc-14-change-session-layout.md",
+      "source_uc_sha256": "sha256:24e2974b08ca6d82cb5cd30b30512cf6ace36ebc422e1e8fc7bac71d9c217d7a",
+      "primary_node_id": "6007:96237",
+      "required_node_ids": [
+        "6007:96237",
+        "6007:96344",
+        "6007:96540",
+        "6007:96324",
+        "6007:87353",
+        "6007:87359",
+        "6007:77668",
+        "6007:77774",
+        "6007:77874",
+        "6007:78001",
+        "6007:58080"
+      ],
+      "platforms": [
+        "desktop"
+      ],
+      "excluded_platforms": [
+        "mobile"
+      ],
+      "platform_scope_authorized_by": "Researcher explicitly requested desktop only; no mobile capture",
+      "flow_inventory": [
+        "Basic Flow",
+        "AF-1",
+        "AF-2",
+        "EF-1"
+      ],
+      "flow_coverage": [
+        {
+          "flow_id": "Basic Flow",
+          "evidence_node_ids": [
+            "6007:96237",
+            "6007:96344",
+            "6007:96540",
+            "6007:96324",
+            "6007:87353",
+            "6007:87359",
+            "6007:77668",
+            "6007:77774",
+            "6007:77874",
+            "6007:78001",
+            "6007:58080"
+          ],
+          "coverage_kind": "captured-ui-and-spec-behavior",
+          "note": "Frames provide exact UI/control/feedback styles. UC defines actions, cancellation, failure retention and server behavior; frame reuse does not prove runtime flow correctness."
+        },
+        {
+          "flow_id": "AF-1",
+          "evidence_node_ids": [
+            "6007:96237",
+            "6007:96344",
+            "6007:96540",
+            "6007:96324",
+            "6007:87353",
+            "6007:87359",
+            "6007:77668",
+            "6007:77774",
+            "6007:77874",
+            "6007:78001",
+            "6007:58080"
+          ],
+          "coverage_kind": "captured-ui-and-spec-behavior",
+          "note": "Frames provide exact UI/control/feedback styles. UC defines actions, cancellation, failure retention and server behavior; frame reuse does not prove runtime flow correctness."
+        },
+        {
+          "flow_id": "AF-2",
+          "evidence_node_ids": [
+            "6007:96237",
+            "6007:96344",
+            "6007:96540",
+            "6007:96324",
+            "6007:87353",
+            "6007:87359",
+            "6007:77668",
+            "6007:77774",
+            "6007:77874",
+            "6007:78001",
+            "6007:58080"
+          ],
+          "coverage_kind": "captured-ui-and-spec-behavior",
+          "note": "Frames provide exact UI/control/feedback styles. UC defines actions, cancellation, failure retention and server behavior; frame reuse does not prove runtime flow correctness."
+        },
+        {
+          "flow_id": "EF-1",
+          "evidence_node_ids": [
+            "6007:96237",
+            "6007:96344",
+            "6007:96540",
+            "6007:96324",
+            "6007:87353",
+            "6007:87359",
+            "6007:77668",
+            "6007:77774",
+            "6007:77874",
+            "6007:78001",
+            "6007:58080"
+          ],
+          "coverage_kind": "captured-ui-and-spec-behavior",
+          "note": "Frames provide exact UI/control/feedback styles. UC defines actions, cancellation, failure retention and server behavior; frame reuse does not prove runtime flow correctness."
+        }
+      ],
+      "design_limitations": [
+        "No dedicated Figma screen is asserted for every server/device failure, cancellation or receipt state. Implement behavior/message semantics from this frozen UC/API using the captured controls and feedback styles.",
+        "Desktop only by researcher instruction; mobile UI references in the frozen UC are outside this dataset scope. This dataset does not establish mobile design readiness.",
+        "Representative desktop peer-count layouts preserve selected modes; redundant count variants are outside mandatory capture."
+      ]
+    },
+    "UC-015": {
+      "source_uc": "docs/01-inception/use-cases/uc-15-pin-or-spotlight-a-participant.md",
+      "source_uc_sha256": "sha256:83ae9a0b61a968b4e2e8505570404eb1d226147a353e45f4f983ce6c52c8148e",
+      "primary_node_id": "6007:57911",
+      "required_node_ids": [
+        "6007:57911",
+        "6007:57904",
+        "6007:58234",
+        "6073:21769"
+      ],
+      "platforms": [
+        "desktop"
+      ],
+      "excluded_platforms": [
+        "mobile"
+      ],
+      "platform_scope_authorized_by": "Researcher explicitly requested desktop only; no mobile capture",
+      "flow_inventory": [
+        "Basic Flow",
+        "AF-1",
+        "AF-2",
+        "AF-3",
+        "EF-1"
+      ],
+      "flow_coverage": [
+        {
+          "flow_id": "Basic Flow",
+          "evidence_node_ids": [
+            "6007:57911",
+            "6007:57904",
+            "6007:58234",
+            "6073:21769"
+          ],
+          "coverage_kind": "captured-ui-and-spec-behavior",
+          "note": "Frames provide exact UI/control/feedback styles. UC defines actions, cancellation, failure retention and server behavior; frame reuse does not prove runtime flow correctness."
+        },
+        {
+          "flow_id": "AF-1",
+          "evidence_node_ids": [
+            "6007:57911",
+            "6007:57904",
+            "6007:58234",
+            "6073:21769"
+          ],
+          "coverage_kind": "captured-ui-and-spec-behavior",
+          "note": "Frames provide exact UI/control/feedback styles. UC defines actions, cancellation, failure retention and server behavior; frame reuse does not prove runtime flow correctness."
+        },
+        {
+          "flow_id": "AF-2",
+          "evidence_node_ids": [
+            "6007:57911",
+            "6007:57904",
+            "6007:58234",
+            "6073:21769"
+          ],
+          "coverage_kind": "captured-ui-and-spec-behavior",
+          "note": "Frames provide exact UI/control/feedback styles. UC defines actions, cancellation, failure retention and server behavior; frame reuse does not prove runtime flow correctness."
+        },
+        {
+          "flow_id": "AF-3",
+          "evidence_node_ids": [
+            "6007:57911",
+            "6007:57904",
+            "6007:58234",
+            "6073:21769"
+          ],
+          "coverage_kind": "captured-ui-and-spec-behavior",
+          "note": "Frames provide exact UI/control/feedback styles. UC defines actions, cancellation, failure retention and server behavior; frame reuse does not prove runtime flow correctness."
+        },
+        {
+          "flow_id": "EF-1",
+          "evidence_node_ids": [
+            "6007:57911",
+            "6007:57904",
+            "6007:58234",
+            "6073:21769"
+          ],
+          "coverage_kind": "captured-ui-and-spec-behavior",
+          "note": "Frames provide exact UI/control/feedback styles. UC defines actions, cancellation, failure retention and server behavior; frame reuse does not prove runtime flow correctness."
+        }
+      ],
+      "design_limitations": [
+        "No dedicated Figma screen is asserted for every server/device failure, cancellation or receipt state. Implement behavior/message semantics from this frozen UC/API using the captured controls and feedback styles.",
+        "Desktop only by researcher instruction; mobile UI references in the frozen UC are outside this dataset scope. This dataset does not establish mobile design readiness.",
+        "Representative desktop peer-count layouts preserve selected modes; redundant count variants are outside mandatory capture."
+      ]
+    },
+    "UC-016": {
+      "source_uc": "docs/01-inception/use-cases/uc-16-control-session-recording.md",
+      "source_uc_sha256": "sha256:4bcb548ef30c73ae51c0e2cc8e8f970552ded042784e4c85e99863ca87efe4d4",
+      "primary_node_id": "6007:57969",
+      "required_node_ids": [
+        "6007:57969",
+        "6007:57964",
+        "6007:57974",
+        "6007:57979"
+      ],
+      "platforms": [
+        "desktop"
+      ],
+      "excluded_platforms": [
+        "mobile"
+      ],
+      "platform_scope_authorized_by": "Researcher explicitly requested desktop only; no mobile capture",
+      "flow_inventory": [
+        "Basic Flow",
+        "AF-1",
+        "EF-1"
+      ],
+      "flow_coverage": [
+        {
+          "flow_id": "Basic Flow",
+          "evidence_node_ids": [
+            "6007:57969",
+            "6007:57964",
+            "6007:57974",
+            "6007:57979"
+          ],
+          "coverage_kind": "captured-ui-and-spec-behavior",
+          "note": "Frames provide exact UI/control/feedback styles. UC defines actions, cancellation, failure retention and server behavior; frame reuse does not prove runtime flow correctness."
+        },
+        {
+          "flow_id": "AF-1",
+          "evidence_node_ids": [
+            "6007:57969",
+            "6007:57964",
+            "6007:57974",
+            "6007:57979"
+          ],
+          "coverage_kind": "captured-ui-and-spec-behavior",
+          "note": "Frames provide exact UI/control/feedback styles. UC defines actions, cancellation, failure retention and server behavior; frame reuse does not prove runtime flow correctness."
+        },
+        {
+          "flow_id": "EF-1",
+          "evidence_node_ids": [
+            "6007:57969",
+            "6007:57964",
+            "6007:57974",
+            "6007:57979"
+          ],
+          "coverage_kind": "captured-ui-and-spec-behavior",
+          "note": "Frames provide exact UI/control/feedback styles. UC defines actions, cancellation, failure retention and server behavior; frame reuse does not prove runtime flow correctness."
+        }
+      ],
+      "design_limitations": [
+        "No dedicated Figma screen is asserted for every server/device failure, cancellation or receipt state. Implement behavior/message semantics from this frozen UC/API using the captured controls and feedback styles.",
+        "Desktop only by researcher instruction; mobile UI references in the frozen UC are outside this dataset scope. This dataset does not establish mobile design readiness.",
+        "Representative desktop peer-count layouts preserve selected modes; redundant count variants are outside mandatory capture."
+      ]
+    },
+    "UC-017": {
+      "source_uc": "docs/01-inception/use-cases/uc-17-leave-a-session.md",
+      "source_uc_sha256": "sha256:afd589cf37c7b5c014f1202449ede289332a1730803b72bbf2ba1fd30d9bbab6",
+      "primary_node_id": "6007:58149",
+      "required_node_ids": [
+        "6007:58149",
+        "6007:58163",
+        "6007:87165",
+        "6007:87163"
+      ],
+      "platforms": [
+        "desktop"
+      ],
+      "excluded_platforms": [
+        "mobile"
+      ],
+      "platform_scope_authorized_by": "Researcher explicitly requested desktop only; no mobile capture",
+      "flow_inventory": [
+        "Basic Flow",
+        "AF-1",
+        "EF-1"
+      ],
+      "flow_coverage": [
+        {
+          "flow_id": "Basic Flow",
+          "evidence_node_ids": [
+            "6007:58149",
+            "6007:58163",
+            "6007:87165",
+            "6007:87163"
+          ],
+          "coverage_kind": "captured-ui-and-spec-behavior",
+          "note": "Frames provide exact UI/control/feedback styles. UC defines actions, cancellation, failure retention and server behavior; frame reuse does not prove runtime flow correctness."
+        },
+        {
+          "flow_id": "AF-1",
+          "evidence_node_ids": [
+            "6007:58149",
+            "6007:58163",
+            "6007:87165",
+            "6007:87163"
+          ],
+          "coverage_kind": "captured-ui-and-spec-behavior",
+          "note": "Frames provide exact UI/control/feedback styles. UC defines actions, cancellation, failure retention and server behavior; frame reuse does not prove runtime flow correctness."
+        },
+        {
+          "flow_id": "EF-1",
+          "evidence_node_ids": [
+            "6007:58149",
+            "6007:58163",
+            "6007:87165",
+            "6007:87163"
+          ],
+          "coverage_kind": "captured-ui-and-spec-behavior",
+          "note": "Frames provide exact UI/control/feedback styles. UC defines actions, cancellation, failure retention and server behavior; frame reuse does not prove runtime flow correctness."
+        }
+      ],
+      "design_limitations": [
+        "No dedicated Figma screen is asserted for every server/device failure, cancellation or receipt state. Implement behavior/message semantics from this frozen UC/API using the captured controls and feedback styles.",
+        "Desktop only by researcher instruction; mobile UI references in the frozen UC are outside this dataset scope. This dataset does not establish mobile design readiness.",
+        "Representative desktop peer-count layouts preserve selected modes; redundant count variants are outside mandatory capture."
+      ]
+    },
+    "UC-018": {
+      "source_uc": "docs/01-inception/use-cases/uc-18-end-a-session-for-everyone.md",
+      "source_uc_sha256": "sha256:9b20bb9809ed75d1cd310f2d467bea88df4a6d375b072deed2975cafaf2e447b",
+      "primary_node_id": "6007:58165",
+      "required_node_ids": [
+        "6007:58165",
+        "6007:58147",
+        "6007:87132",
+        "6007:87130"
+      ],
+      "platforms": [
+        "desktop"
+      ],
+      "excluded_platforms": [
+        "mobile"
+      ],
+      "platform_scope_authorized_by": "Researcher explicitly requested desktop only; no mobile capture",
+      "flow_inventory": [
+        "Basic Flow",
+        "AF-1",
+        "EF-1"
+      ],
+      "flow_coverage": [
+        {
+          "flow_id": "Basic Flow",
+          "evidence_node_ids": [
+            "6007:58165",
+            "6007:58147",
+            "6007:87132",
+            "6007:87130"
+          ],
+          "coverage_kind": "captured-ui-and-spec-behavior",
+          "note": "Frames provide exact UI/control/feedback styles. UC defines actions, cancellation, failure retention and server behavior; frame reuse does not prove runtime flow correctness."
+        },
+        {
+          "flow_id": "AF-1",
+          "evidence_node_ids": [
+            "6007:58165",
+            "6007:58147",
+            "6007:87132",
+            "6007:87130"
+          ],
+          "coverage_kind": "captured-ui-and-spec-behavior",
+          "note": "Frames provide exact UI/control/feedback styles. UC defines actions, cancellation, failure retention and server behavior; frame reuse does not prove runtime flow correctness."
+        },
+        {
+          "flow_id": "EF-1",
+          "evidence_node_ids": [
+            "6007:58165",
+            "6007:58147",
+            "6007:87132",
+            "6007:87130"
+          ],
+          "coverage_kind": "captured-ui-and-spec-behavior",
+          "note": "Frames provide exact UI/control/feedback styles. UC defines actions, cancellation, failure retention and server behavior; frame reuse does not prove runtime flow correctness."
+        }
+      ],
+      "design_limitations": [
+        "No dedicated Figma screen is asserted for every server/device failure, cancellation or receipt state. Implement behavior/message semantics from this frozen UC/API using the captured controls and feedback styles.",
+        "Desktop only by researcher instruction; mobile UI references in the frozen UC are outside this dataset scope. This dataset does not establish mobile design readiness.",
+        "Representative desktop peer-count layouts preserve selected modes; redundant count variants are outside mandatory capture."
+      ]
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "verified_at": "2026-12-09T05:31:45.942755+00:00",
+  "dataset_version": "100ms-2026-12-09-001",
+  "file_key": "lCvn1rB7IdRchqAuEatJJp",
+  "mcp_server": "figma_figma",
+  "mcp_session_id": "b36d517e-10ff-4dda-b9c0-f9ef12a0eb8d",
+  "account_handle": "khanhNguyenHong2311",
+  "verified_node_count": 74,
+  "verified_uc_count": 18,
+  "method": "live use_figma Plugin API traversal across all 8 pages plus sample get_metadata, get_design_context, get_screenshot, and download_assets verification; deduplicated payload artifacts carried forward cleanly from 100ms-2026-10-02-001 where geometry and text copy match live Figma identically."
+}
