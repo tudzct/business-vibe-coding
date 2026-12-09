@@ -45,8 +45,8 @@ POST-1: The client updates the pre-join interface according to the preview resul
 
 Flow ID: BF-1
 
-BF-1.1: The prospective participant opens the pre-join interface.
-BF-1.2: The client renders the pre-join controls shown by the design.
+BF-1.1: The prospective participant opens the pre-join interface; the client resolves `PreviewCommand.role` and `PreviewCommand.participantKey` client-locally from URL query parameters (`?role=<ParticipantRole>&participantKey=<key>`), defaulting omitted or unrecognized `role` values to `BROADCASTER` and generating and reusing a stable non-empty session-local key (for example stored in `sessionStorage` via `crypto.randomUUID()`) when `participantKey` is omitted or blank.
+BF-1.2: The client selects the desktop preview design variant for the resolved `PreviewCommand.role` (`HOST` and `BROADCASTER` map to Live Streaming Broadcaster Preview `"Go Live"`; `VIEWER` and `STAGE_PARTICIPANT` map to Video Conferencing Desktop Preview `"Join Now"`) and renders the pre-join controls shown by the design.
 BF-1.3: The prospective participant interacts with the displayed preview controls.
 BF-1.4: The client invokes `PreviewService::prepare` and processes the returned state.
 BF-1.5: The client updates the pre-join interface to reflect the resulting state.

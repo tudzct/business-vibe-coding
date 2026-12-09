@@ -6,7 +6,7 @@
     "comparison_group_id": "CG-100MS-01",
     "researcher_id": "researcher-khanh",
     "artifact": "docs/04-experiments/configurations/CFG-UC-01-GPT-5.6-TERRA.json",
-    "checksum": "sha256:351164fb0c4f5292ef3a7dc01730e0b1e95f04461368625fe38924cef1d59489",
+    "checksum": "sha256:4351d9b11e6961fb06263f06b9becd19b0ea87bf4bfe4509f6f57de6271f1d5d",
     "run_activation": null
   },
   "uc_id": "UC-01",

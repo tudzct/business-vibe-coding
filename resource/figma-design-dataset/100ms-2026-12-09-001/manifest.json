@@ -56,7 +56,7 @@
         "mobile"
       ],
       "source_uc": "docs/01-inception/use-cases/uc-01-review-join-preview-and-permissions.md",
-      "source_uc_sha256": "sha256:f90e5074710d5de975f687d386d249f910cdba2e98ad019dbc5d7e75e7c1c3aa",
+      "source_uc_sha256": "sha256:54ad07d67daa79294712ebb686d7359b283f7fdf2170291d76f7c6dd37cda9a2",
       "design_limitations": [
         "No dedicated Figma screen is asserted for every server/device failure, cancellation or receipt state. Implement behavior/message semantics from this frozen UC/API using the captured controls and feedback styles.",
         "Desktop only by researcher instruction; mobile UI references in the frozen UC are outside this dataset scope. This dataset does not establish mobile design readiness.",

@@ -16,7 +16,7 @@
   "figma_dataset": {
     "dataset_version": "100ms-2026-12-09-001",
     "manifest_path": "resource/figma-design-dataset/100ms-2026-12-09-001/manifest.json",
-    "manifest_sha256": "sha256:2d3366922bd50865f2bad74bb6d5c55c5aa1e9dc51f52af0bbd67bf510fd96bb"
+    "manifest_sha256": "sha256:1aa4a64f166d52646f6b6f38cc29e59f7229aec4e6f95fc82e09f23f88fa628f"
   },
   "audit_design": {
     "protocol": "fixed",
