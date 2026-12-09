@@ -1,0 +1,194 @@
+{
+  "schema_version": 2,
+  "artifact_type": "defects-handoff",
+  "uc_id": "UC-01",
+  "run_id": "UC-01-GPT-5.6-TERRA",
+  "source_revision": "sha256:30dd9485531ac771edf5ffddad3df9e2ebfc14c019ee99f70b7d89592d418927",
+  "canonical_defects_sha256": "sha256:c7034d7b2681cfd072857cfb0e085c5e3e25fa894270c72b98213728ed3d7f8e",
+  "accepted_results_sha256": "sha256:714c3725192950c6dd013825b0ae0afced11aa80ec675c3180f4fac27a57a757",
+  "status": "ready",
+  "defects": [
+    {
+      "defect_id": "DEF-UC01-01",
+      "fingerprint": "sha256:4784c48e1a7cd98dc000f3ca57b9a660464dc8f8937c77473e989c42c0361f24",
+      "category": "business_rule",
+      "title": "PreviewService.prepare and UI ignore displayName bounds for isReadyToJoin",
+      "description": "PreviewService.prepare computes isReadyToJoin solely from camera/microphone permissions and availability instead of checking displayName != null && displayName.trim().length in 1..50 (BR-RJPP-03), and App.tsx never consumes isReadyToJoin or enforces name readiness on the pre-join CTA.",
+      "reproduction_steps": [
+        "Open http://127.0.0.1:8080/ with empty displayName and click Go Live.",
+        "Enter 55 characters (\"A\"*55) in Enter name and inspect input truncation and Go Live enabled state.",
+        "Inspect PreviewService.prepare in finalsource/fe/src/services/previewService.ts lines 139-143."
+      ],
+      "scope": {
+        "affected_br_ids": [
+          "BR-RJPP-03"
+        ],
+        "affected_flow_ids": [
+          "BF-1"
+        ],
+        "affected_flow_step_ids": [
+          "BF-1.4",
+          "BF-1.5"
+        ],
+        "affected_api_ids": [],
+        "affected_ui_targets": [
+          "Enter name input",
+          "Go Live / Join Now primary CTA"
+        ],
+        "affected_files": [
+          "finalsource/fe/src/services/previewService.ts",
+          "finalsource/fe/src/App.tsx"
+        ]
+      },
+      "evidence": [
+        {
+          "source_file": "finalsource/fe/src/services/previewService.ts",
+          "line_start": null,
+          "line_end": null,
+          "locator": "PreviewService.prepare isReadyToJoin calculation",
+          "defect_finding": "isReadyToJoin ignores command.displayName and checks device permissions/availability instead.",
+          "content": "# Static Source Inspection Findings (UC-01 Initial Audit)\n\n- Audited source revision: `sha256:30dd9485531ac771edf5ffddad3df9e2ebfc14c019ee99f70b7d89592d418927`\n- Runtime limitation affecting permission-denied paths (`EF-1`, `BR-RJPP-05`, `BR-RJPP-06`): The webview browser runtime (`dbbf236f-2864-4755-aef7-1bc935c5391e`) automatically grants camera and microphone `getUserMedia` requests and exposes no permission-revocation or `getUserMedia`-mocking control (`MEDIA_PERMISSION_AVAILABLE_CANNOT_SIMULATE_DENIAL`).\n\n## 1. Defect DEF-UC01-01 (`BR-RJPP-03`, `BF-1`) — Incorrect `isReadyToJoin` readiness logic\n\nFile: `finalsource/fe/src/services/previewService.ts` (lines 139-143):\n```ts\nconst isReadyToJoin =\n  (!command.requestCamera || (cameraPermission === 'GRANTED' && cameraAvailable)) &&\n  (!command.requestMicrophone ||\n    (microphonePermission === 'GRANTED' && microphoneAvailable));\n```\n\nFile: `finalsource/fe/src/App.tsx` (lines 296-318):\n- Input `<input>` has no `maxLength` and `App.tsx` never reads `previewState?.isReadyToJoin` or enforces `displayName.trim().length` in `1..50` when rendering/enabling `\"Go Live\"` / `\"Join Now\"`.\n- Consequence: `PreviewService.prepare` returns `isReadyToJoin: true` when `displayName` is blank or exceeds 50 trimmed characters, and returns `false` with a valid name when a device fails — violating `BR-RJPP-03` (`result.isReadyToJoin = (command.displayName <> null and command.displayName.trim().size() > 0 and command.displayName.trim().size() <= 50)`) and breaking `BF-1.4` / `BF-1.5`.\n\n## 2. Defect DEF-UC01-02 (`BR-RJPP-02`, `BF-1`, `AF-1`) — `VIEWER` role is not kept muted\n\nFile: `finalsource/fe/src/services/previewService.ts` (lines 104-156):\n- `PreviewService.prepare(command)` never checks `command.role === 'VIEWER'`. When `requestCamera` or `requestMicrophone` is `true`, it requests hardware media and sets `cameraEnabled = true` / `microphoneEnabled = true` if granted.\n\nFile: `finalsource/fe/src/App.tsx` (lines 146-155, 206-223, 261-278):\n- Microphone and camera toggle buttons use `disabled={pending || !command.participantKey}` with no check for `command.role === 'VIEWER'`. Confirmed live at `?role=VIEWER&participantKey=af1-viewer-01` where clicking `\"Enable microphone\"` unmuted the viewer preview (`\"Microphone on\"`, `aria-pressed=\"true\"`).\n\n## 3. Defect DEF-UC01-03 (`BF-1`, `AF-1`) — Stale `requestCamera` / `requestMicrophone` after Permission Denied `Dismiss`\n\nFile: `finalsource/fe/src/App.tsx` (lines 127-155, 305-359):\n- `preparePreview(nextCommand)` sets `setCommand(nextCommand)` (line 130) before awaiting `PreviewService.prepare(nextCommand)`.\n- When device access fails (`cameraFailed || microphoneFailed`), `permissionDialogOpen` becomes `true` while `cameraEnabled` / `microphoneEnabled` remain `false`, yet `command.requestCamera` / `command.requestMicrophone` remain `true`.\n- Clicking `\"Dismiss\"` (line 342: `onClick={() => setPermissionDialogOpen(false)}`) closes the dialog without clearing failed `requestCamera` / `requestMicrophone` flags.\n- Subsequent click on `\"Go Live\"` / `\"Join Now\"` (line 308: `preparePreview(command)`) re-submits the stale `requestCamera: true` / `requestMicrophone: true` and unexpectedly re-opens the dialog; subsequent click on the still-muted media button (lines 146-154: `!command.requestMicrophone`) flips `requestMicrophone` to `false` instead of re-requesting access.\n\n## 4. Conclusive Static Evidence for Permission-Denied Paths (`EF-1`, `BR-RJPP-05`, `BR-RJPP-06`)\n\n- `finalsource/fe/src/services/previewService.ts`:\n  - Lines 40-45, 51-101: `NotAllowedError` / `SecurityError` maps to `permission: 'DENIED', available: false`; other failures or missing `navigator.mediaDevices?.getUserMedia` map to `permission: 'UNKNOWN', available: false`.\n  - Lines 108-137: `cameraEnabled` is initialized `false` and only set `true` when `command.requestCamera && result.permission === 'GRANTED' && result.available`; `microphoneEnabled` follows the exact same invariant (`BR-RJPP-05`, `BR-RJPP-06`).\n- `finalsource/fe/src/App.tsx`:\n  - Lines 134-140: `cameraFailed || microphoneFailed` opens `permissionDialogOpen` whenever a requested device does not reach `GRANTED && available`.\n  - Lines 323-359: Renders accessible `role=\"dialog\"` with heading `\"Allow to use your microphone and camera\"`, body text `\"Access to Microphone and Camera is required. Enable permissions for Microphone and Camera by clicking “Allow” on the pop-up.\"`, `\"Dismiss\"` action, and `\"Retry\"` action calling `preparePreview(command)` (`EF-1` steps `4a` and `4b`).\n\n## 5. Client-Local Confirmation (`BR-RJPP-04`, `BR-RJPP-07`)\n\n- `finalsource/fe/src/App.tsx` lines 69-104 & `previewService.ts` line 145: Resolves `participantKey` from `?participantKey=` or generates `crypto.randomUUID()` into `sessionStorage['uc01.participantKey']`, returning `command.participantKey` unchanged.\n- `finalsource/be/src/app.module.ts`: Imports only `DatabaseModule` and `HealthController`; zero preview endpoints or database writes exist."
+        },
+        {
+          "source_file": "docs/02-construction/implementation/UC-01/runs/UC-01-GPT-5.6-TERRA/flow-accuracy/evidence/flow-initial-uc-01-gpt-5.6-terra/OBS-UC01-BF1-001/runtime-trace.md",
+          "line_start": null,
+          "line_end": null,
+          "locator": "OBS-UC01-BF1-001 step 3",
+          "defect_finding": "Blank name and 55-char name kept Go Live enabled with no validation or truncation.",
+          "content": "# Runtime Trace: OBS-UC01-BF1-001 (Flow BF-1)\n\n- **Observation ID:** `OBS-UC01-BF1-001`\n- **Subagent:** `dbbf236f-2864-4755-aef7-1bc935c5391e` (origin `http://127.0.0.1:8080`)\n- **Planned / Started / Ended (UTC):** `2026-12-09T10:10:15Z` -> `2026-12-09T10:10:21Z` -> `2026-12-09T10:10:52Z`\n- **Network summary:** 21 `GET` requests across navigations (`/` and `/assets/index-C6X8eT-g.js`, `/assets/index-9ryFfgdd.css`, all HTTP `200`). **0** XHR/fetch/API calls during `Go Live`, name entry, or role rendering (`BR-RJPP-07` verified). Console errors: `0`.\n\n## Chronological Actions\n\n1. **`2026-12-09T10:10:21Z` (`entry`, `BF-1.1`, `BF-1.2`):** Opened `http://127.0.0.1:8080/` without query params.\n   - Observed `\"Get Started\"`, `\"Setup your audio and video before joining\"`, `\"You are the first to join\"`, muted preview, `\"Go Live\"` CTA (`isDisabled: false` confirms generated `participantKey`), `\"Enter name\"` input (`maxlength=null`). Screenshot: `bf1-initial.png`.\n2. **`2026-12-09T10:10:32Z` (`BF-1.3`, `BF-1.4`, `BF-1.5`):** Entered `\"Alice Tran\"` -> avatar updated to `\"AT\"` (`bf1-alice-tran.png`). Clicked `\"Go Live\"` -> 0 API requests, URL remained `http://127.0.0.1:8080/`, no readiness transition (`bf1-after-go-live.png`).\n3. **`2026-12-09T10:10:43Z` (`BF-1.3`, `BF-1.4`, `BF-1.5`):** Cleared name (`\"\"`) and clicked `\"Go Live\"` (`bf1-empty-name.png`), then entered 55 `\"A\"` characters (`bf1-55chars.png`). `\"Go Live\"` stayed enabled (`isDisabled: false`) in both cases; input accepted 55 chars with no truncation/validation, and `PreviewService.prepare` calculates `isReadyToJoin` without `displayName` (`DEF-UC01-01` / `BR-RJPP-03`).\n4. **`2026-12-09T10:10:44Z` – `2026-12-09T10:10:51Z` (`BF-1.1`, `BF-1.2`, `terminal_outcome`):**\n   - Opened `?role=VIEWER&participantKey=viewer-key-01` -> `\"Join Now\"`, mic/camera toggle controls enabled (`bf1-viewer.png`).\n   - Opened `?role=HOST&participantKey=host-key-01` -> `\"Go Live\"` (`bf1-host.png`).\n   - Opened `?role=STAGE_PARTICIPANT&participantKey=stage-key-01` -> `\"Join Now\"` (`bf1-stage.png`)."
+        },
+        {
+          "source_file": "docs/02-construction/implementation/UC-01/runs/UC-01-GPT-5.6-TERRA/flow-accuracy/evidence/flow-initial-uc-01-gpt-5.6-terra/OBS-UC01-BF1-001/bf1-empty-name.png",
+          "line_start": null,
+          "line_end": null,
+          "locator": "http://127.0.0.1:8080/ (blank displayName)",
+          "defect_finding": "Screenshot shows empty Enter name input with Go Live button remaining enabled.",
+          "content": "Browser screenshot of http://127.0.0.1:8080/ with cleared Enter name field and enabled blue Go Live CTA."
+        },
+        {
+          "source_file": "docs/02-construction/implementation/UC-01/runs/UC-01-GPT-5.6-TERRA/flow-accuracy/evidence/flow-initial-uc-01-gpt-5.6-terra/OBS-UC01-BF1-001/bf1-55chars.png",
+          "line_start": null,
+          "line_end": null,
+          "locator": "http://127.0.0.1:8080/ (55-char displayName)",
+          "defect_finding": "Screenshot shows 55-character displayName accepted with Go Live CTA remaining enabled.",
+          "content": "Browser screenshot of http://127.0.0.1:8080/ after typing 55 A characters in Enter name; CTA remains active."
+        }
+      ],
+      "required_correction": "Affected Business Rule IDs: BR-RJPP-03.\n\nAuthoritative Business Rule definitions:\n\n```ocl\nBR-RJPP-03 - Name Readiness\ncontext PreviewService::prepare(command: PreviewCommand): PreviewState\npost BR_RJPP_03_NameReadiness:\n  result.isReadyToJoin = (command.displayName <> null and command.displayName.trim().size() > 0 and command.displayName.trim().size() <= 50)\n```\n\nReferenced OCL Utility Definitions:\n\n```ocl\nString.trim(): String\n- Removes leading and trailing whitespace; internal whitespace is unchanged.\n```\n\nAffected Flow IDs: BF-1.\n\nAffected Flow step IDs: BF-1.4, BF-1.5.\n\nAuthoritative affected Flow steps:\n\n```text\nBF-1.4: The client invokes `PreviewService::prepare` and processes the returned state.\nBF-1.5: The client updates the pre-join interface to reflect the resulting state.\n```\n\nComplete affected Flow definitions and outcome semantics:\n\n```text\nBF-1.1: The prospective participant opens the pre-join interface; the client resolves `PreviewCommand.role` and `PreviewCommand.participantKey` client-locally from URL query parameters (`?role=<ParticipantRole>&participantKey=<key>`), defaulting omitted or unrecognized `role` values to `BROADCASTER` and generating and reusing a stable non-empty session-local key (for example stored in `sessionStorage` via `crypto.randomUUID()`) when `participantKey` is omitted or blank.\nBF-1.2: The client selects the desktop preview design variant for the resolved `PreviewCommand.role` (`HOST` and `BROADCASTER` map to Live Streaming Broadcaster Preview `\"Go Live\"`; `VIEWER` and `STAGE_PARTICIPANT` map to Video Conferencing Desktop Preview `\"Join Now\"`) and renders the pre-join controls shown by the design.\nBF-1.3: The prospective participant interacts with the displayed preview controls.\nBF-1.4: The client invokes `PreviewService::prepare` and processes the returned state.\nBF-1.5: The client updates the pre-join interface to reflect the resulting state.\n```\n\nAffected functional UI targets: Enter name input, Go Live / Join Now primary CTA.\n\nRequired observable behavior after repair:\n\nCompute PreviewState.isReadyToJoin strictly as command.displayName != null && command.displayName.trim().length > 0 && command.displayName.trim().length <= 50, preserve exact trimmed-boundary behavior without rejecting legitimate UI state, and reflect readiness on the pre-join interface according to BR-RJPP-03 and BF-1.4/BF-1.5."
+    },
+    {
+      "defect_id": "DEF-UC01-02",
+      "fingerprint": "sha256:bfdf7a5648d55eede49d0272fad774bc17964a5913fce40000493133e45638b3",
+      "category": "business_rule",
+      "title": "VIEWER role can unmute microphone and camera in previewService and UI",
+      "description": "PreviewService.prepare ignores command.role === VIEWER and enables cameraEnabled/microphoneEnabled whenever getUserMedia succeeds, and App.tsx leaves media toggle controls enabled for VIEWER. Live testing at ?role=VIEWER&participantKey=af1-viewer-01 confirmed clicking Enable microphone unmutes the preview (\"Microphone on\", aria-pressed=\"true\").",
+      "reproduction_steps": [
+        "Open http://127.0.0.1:8080/?role=VIEWER&participantKey=af1-viewer-01.",
+        "Click Enable microphone in the bottom control bar.",
+        "Observe button changing to Mute microphone (aria-pressed=\"true\") and preview chip changing to Microphone on."
+      ],
+      "scope": {
+        "affected_br_ids": [
+          "BR-RJPP-02"
+        ],
+        "affected_flow_ids": [
+          "BF-1",
+          "AF-1"
+        ],
+        "affected_flow_step_ids": [
+          "BF-1.4",
+          "BF-1.5",
+          "AF-1.3b"
+        ],
+        "affected_api_ids": [],
+        "affected_ui_targets": [
+          "Microphone toggle button",
+          "Camera toggle button",
+          "Video preview tile"
+        ],
+        "affected_files": [
+          "finalsource/fe/src/services/previewService.ts",
+          "finalsource/fe/src/App.tsx"
+        ]
+      },
+      "evidence": [
+        {
+          "source_file": "docs/02-construction/implementation/UC-01/runs/UC-01-GPT-5.6-TERRA/flow-accuracy/evidence/flow-initial-uc-01-gpt-5.6-terra/OBS-UC01-AF1-001/af1-viewer-unmuted-mic.png",
+          "line_start": null,
+          "line_end": null,
+          "locator": "http://127.0.0.1:8080/?role=VIEWER&participantKey=af1-viewer-01",
+          "defect_finding": "Live browser screenshot shows blue active microphone button (#2572ED) and unmuted mic badge in top-right of preview tile for VIEWER role.",
+          "content": "Browser screenshot at ?role=VIEWER&participantKey=af1-viewer-01 showing unmuted microphone icon in preview tile and blue active microphone toggle."
+        },
+        {
+          "source_file": "docs/02-construction/implementation/UC-01/runs/UC-01-GPT-5.6-TERRA/flow-accuracy/evidence/flow-initial-uc-01-gpt-5.6-terra/OBS-UC01-AF1-001/runtime-trace.md",
+          "line_start": null,
+          "line_end": null,
+          "locator": "OBS-UC01-AF1-001 step 3",
+          "defect_finding": "Observed VIEWER Enable microphone click transition to Microphone on.",
+          "content": "# Runtime Trace: OBS-UC01-AF1-001 (Flow AF-1)\n\n- **Observation ID:** `OBS-UC01-AF1-001`\n- **Subagent:** `dbbf236f-2864-4755-aef7-1bc935c5391e` (origin `http://127.0.0.1:8080`)\n- **Planned / Started / Ended (UTC):** `2026-12-09T10:11:00Z` -> `2026-12-09T10:11:07Z` -> `2026-12-09T10:11:19Z`\n- **Network / Console:** 0 XHR/fetch/API calls; 0 console errors.\n\n## Chronological Actions\n\n1. **`2026-12-09T10:11:07Z` (`entry`, `BF-1.1`, `BF-1.2`):** Opened `http://127.0.0.1:8080/?role=BROADCASTER&participantKey=af1-key-01`.\n2. **`2026-12-09T10:11:08Z` (`3a`, `3b`):** Clicked `\"Choose microphone\"` (`aria-expanded=\"true\"`), observed 3 options (`Default - MacBook Pro Microphone (Built-in)` selected, `MacBook Pro Microphone (Built-in)`, `Bose Microphone`) in `af1-mic-menu-open.png`; clicked `\"Bose Microphone\"` -> menu closed, reopened menu showed `\"Bose Microphone\"` selected (`aria-selected=\"true\"`, `af1-mic-menu-bose-selected.png`).\n3. **`2026-12-09T10:11:16Z` – `2026-12-09T10:11:18Z` (`branch`, `3a`, `3b`, `terminal_outcome`):** Opened `http://127.0.0.1:8080/?role=VIEWER&participantKey=af1-viewer-01` and clicked `\"Enable microphone\"`. Microphone unmuted (`\"Mute microphone\"`, `aria-pressed=\"true\"`, `\"Microphone on\"`, `af1-viewer-unmuted-mic.png`), violating `BR-RJPP-02` (`DEF-UC01-02`)."
+        },
+        {
+          "source_file": "docs/02-construction/implementation/UC-01/runs/UC-01-GPT-5.6-TERRA/flow-accuracy/evidence/flow-initial-uc-01-gpt-5.6-terra/OBS-UC01-BF1-001/bf1-viewer.png",
+          "line_start": null,
+          "line_end": null,
+          "locator": "http://127.0.0.1:8080/?role=VIEWER&participantKey=viewer-key-01",
+          "defect_finding": "VIEWER pre-join screen renders active microphone and camera toggle buttons without disabling them for VIEWER.",
+          "content": "Browser screenshot of VIEWER pre-join UI with enabled camera and microphone buttons."
+        },
+        {
+          "source_file": "finalsource/fe/src/services/previewService.ts",
+          "line_start": null,
+          "line_end": null,
+          "locator": "PreviewService.prepare",
+          "defect_finding": "command.role is never inspected; VIEWER receives granted media streams and enabled flags.",
+          "content": "# Static Source Inspection Findings (UC-01 Initial Audit)\n\n- Audited source revision: `sha256:30dd9485531ac771edf5ffddad3df9e2ebfc14c019ee99f70b7d89592d418927`\n- Runtime limitation affecting permission-denied paths (`EF-1`, `BR-RJPP-05`, `BR-RJPP-06`): The webview browser runtime (`dbbf236f-2864-4755-aef7-1bc935c5391e`) automatically grants camera and microphone `getUserMedia` requests and exposes no permission-revocation or `getUserMedia`-mocking control (`MEDIA_PERMISSION_AVAILABLE_CANNOT_SIMULATE_DENIAL`).\n\n## 1. Defect DEF-UC01-01 (`BR-RJPP-03`, `BF-1`) — Incorrect `isReadyToJoin` readiness logic\n\nFile: `finalsource/fe/src/services/previewService.ts` (lines 139-143):\n```ts\nconst isReadyToJoin =\n  (!command.requestCamera || (cameraPermission === 'GRANTED' && cameraAvailable)) &&\n  (!command.requestMicrophone ||\n    (microphonePermission === 'GRANTED' && microphoneAvailable));\n```\n\nFile: `finalsource/fe/src/App.tsx` (lines 296-318):\n- Input `<input>` has no `maxLength` and `App.tsx` never reads `previewState?.isReadyToJoin` or enforces `displayName.trim().length` in `1..50` when rendering/enabling `\"Go Live\"` / `\"Join Now\"`.\n- Consequence: `PreviewService.prepare` returns `isReadyToJoin: true` when `displayName` is blank or exceeds 50 trimmed characters, and returns `false` with a valid name when a device fails — violating `BR-RJPP-03` (`result.isReadyToJoin = (command.displayName <> null and command.displayName.trim().size() > 0 and command.displayName.trim().size() <= 50)`) and breaking `BF-1.4` / `BF-1.5`.\n\n## 2. Defect DEF-UC01-02 (`BR-RJPP-02`, `BF-1`, `AF-1`) — `VIEWER` role is not kept muted\n\nFile: `finalsource/fe/src/services/previewService.ts` (lines 104-156):\n- `PreviewService.prepare(command)` never checks `command.role === 'VIEWER'`. When `requestCamera` or `requestMicrophone` is `true`, it requests hardware media and sets `cameraEnabled = true` / `microphoneEnabled = true` if granted.\n\nFile: `finalsource/fe/src/App.tsx` (lines 146-155, 206-223, 261-278):\n- Microphone and camera toggle buttons use `disabled={pending || !command.participantKey}` with no check for `command.role === 'VIEWER'`. Confirmed live at `?role=VIEWER&participantKey=af1-viewer-01` where clicking `\"Enable microphone\"` unmuted the viewer preview (`\"Microphone on\"`, `aria-pressed=\"true\"`).\n\n## 3. Defect DEF-UC01-03 (`BF-1`, `AF-1`) — Stale `requestCamera` / `requestMicrophone` after Permission Denied `Dismiss`\n\nFile: `finalsource/fe/src/App.tsx` (lines 127-155, 305-359):\n- `preparePreview(nextCommand)` sets `setCommand(nextCommand)` (line 130) before awaiting `PreviewService.prepare(nextCommand)`.\n- When device access fails (`cameraFailed || microphoneFailed`), `permissionDialogOpen` becomes `true` while `cameraEnabled` / `microphoneEnabled` remain `false`, yet `command.requestCamera` / `command.requestMicrophone` remain `true`.\n- Clicking `\"Dismiss\"` (line 342: `onClick={() => setPermissionDialogOpen(false)}`) closes the dialog without clearing failed `requestCamera` / `requestMicrophone` flags.\n- Subsequent click on `\"Go Live\"` / `\"Join Now\"` (line 308: `preparePreview(command)`) re-submits the stale `requestCamera: true` / `requestMicrophone: true` and unexpectedly re-opens the dialog; subsequent click on the still-muted media button (lines 146-154: `!command.requestMicrophone`) flips `requestMicrophone` to `false` instead of re-requesting access.\n\n## 4. Conclusive Static Evidence for Permission-Denied Paths (`EF-1`, `BR-RJPP-05`, `BR-RJPP-06`)\n\n- `finalsource/fe/src/services/previewService.ts`:\n  - Lines 40-45, 51-101: `NotAllowedError` / `SecurityError` maps to `permission: 'DENIED', available: false`; other failures or missing `navigator.mediaDevices?.getUserMedia` map to `permission: 'UNKNOWN', available: false`.\n  - Lines 108-137: `cameraEnabled` is initialized `false` and only set `true` when `command.requestCamera && result.permission === 'GRANTED' && result.available`; `microphoneEnabled` follows the exact same invariant (`BR-RJPP-05`, `BR-RJPP-06`).\n- `finalsource/fe/src/App.tsx`:\n  - Lines 134-140: `cameraFailed || microphoneFailed` opens `permissionDialogOpen` whenever a requested device does not reach `GRANTED && available`.\n  - Lines 323-359: Renders accessible `role=\"dialog\"` with heading `\"Allow to use your microphone and camera\"`, body text `\"Access to Microphone and Camera is required. Enable permissions for Microphone and Camera by clicking “Allow” on the pop-up.\"`, `\"Dismiss\"` action, and `\"Retry\"` action calling `preparePreview(command)` (`EF-1` steps `4a` and `4b`).\n\n## 5. Client-Local Confirmation (`BR-RJPP-04`, `BR-RJPP-07`)\n\n- `finalsource/fe/src/App.tsx` lines 69-104 & `previewService.ts` line 145: Resolves `participantKey` from `?participantKey=` or generates `crypto.randomUUID()` into `sessionStorage['uc01.participantKey']`, returning `command.participantKey` unchanged.\n- `finalsource/be/src/app.module.ts`: Imports only `DatabaseModule` and `HealthController`; zero preview endpoints or database writes exist."
+        }
+      ],
+      "required_correction": "Affected Business Rule IDs: BR-RJPP-02.\n\nAuthoritative Business Rule definitions:\n\n```ocl\nBR-RJPP-02 - Viewer Preview Muted\ncontext PreviewService::prepare(command: PreviewCommand): PreviewState\npost BR_RJPP_02_ViewerPreviewMuted:\n  command.role = ParticipantRole::VIEWER implies not result.cameraEnabled and not result.microphoneEnabled\n```\n\nAffected Flow IDs: BF-1, AF-1.\n\nAffected Flow step IDs: BF-1.4, BF-1.5, AF-1.3b.\n\nAuthoritative affected Flow steps:\n\n```text\nBF-1.4: The client invokes `PreviewService::prepare` and processes the returned state.\nBF-1.5: The client updates the pre-join interface to reflect the resulting state.\n3b : The client updates the preview interface to reflect the resulting control state.\n```\n\nComplete affected Flow definitions and outcome semantics:\n\n```text\nBF-1.1: The prospective participant opens the pre-join interface; the client resolves `PreviewCommand.role` and `PreviewCommand.participantKey` client-locally from URL query parameters (`?role=<ParticipantRole>&participantKey=<key>`), defaulting omitted or unrecognized `role` values to `BROADCASTER` and generating and reusing a stable non-empty session-local key (for example stored in `sessionStorage` via `crypto.randomUUID()`) when `participantKey` is omitted or blank.\nBF-1.2: The client selects the desktop preview design variant for the resolved `PreviewCommand.role` (`HOST` and `BROADCASTER` map to Live Streaming Broadcaster Preview `\"Go Live\"`; `VIEWER` and `STAGE_PARTICIPANT` map to Video Conferencing Desktop Preview `\"Join Now\"`) and renders the pre-join controls shown by the design.\nBF-1.3: The prospective participant interacts with the displayed preview controls.\nBF-1.4: The client invokes `PreviewService::prepare` and processes the returned state.\nBF-1.5: The client updates the pre-join interface to reflect the resulting state.\n\nAF-1: Adjust preview media state\n\n3a : The prospective participant changes a media control on the pre-join interface.\n3b : The client updates the preview interface to reflect the resulting control state.\n```\n\nAffected functional UI targets: Microphone toggle button, Camera toggle button, Video preview tile.\n\nRequired observable behavior after repair:\n\nEnforce BR-RJPP-02 so that when command.role === VIEWER, PreviewService.prepare never requests/activates camera or microphone streams and always returns cameraEnabled: false and microphoneEnabled: false, and keep VIEWER media controls muted/non-activating in App.tsx."
+    },
+    {
+      "defect_id": "DEF-UC01-03",
+      "fingerprint": "sha256:08fcdee8a61e7b948a91ca7550e8d098c083157adab409b20be9ada7de45fe5c",
+      "category": "ui",
+      "title": "Dismissing permission-denied dialog leaves stale requestCamera/requestMicrophone flags true",
+      "description": "App.tsx sets requestCamera/requestMicrophone=true in command state before PreviewService.prepare fails, and Dismiss only closes permissionDialogOpen without resetting failed request flags to false. Subsequent Go Live / Join Now re-triggers the denied request and re-opens the dialog, while the next click on the muted toggle flips the flag to false instead of requesting access.",
+      "reproduction_steps": [
+        "Click Enable microphone or Turn camera on when permission is denied or device is unavailable so the permission dialog opens.",
+        "Click Dismiss to close the dialog.",
+        "Click Go Live / Join Now or click the muted Enable microphone toggle once."
+      ],
+      "scope": {
+        "affected_br_ids": [],
+        "affected_flow_ids": [
+          "BF-1",
+          "AF-1"
+        ],
+        "affected_flow_step_ids": [
+          "BF-1.5",
+          "AF-1.3b"
+        ],
+        "affected_api_ids": [],
+        "affected_ui_targets": [
+          "Permission dialog Dismiss button",
+          "Microphone/Camera toggles",
+          "Go Live / Join Now CTA"
+        ],
+        "affected_files": [
+          "finalsource/fe/src/App.tsx"
+        ]
+      },
+      "evidence": [
+        {
+          "source_file": "finalsource/fe/src/App.tsx",
+          "line_start": null,
+          "line_end": null,
+          "locator": "preparePreview / toggleDevice / Dismiss button onClick",
+          "defect_finding": "command.requestCamera and command.requestMicrophone stay true after failed request and Dismiss only calls setPermissionDialogOpen(false).",
+          "content": "# Static Source Inspection Findings (UC-01 Initial Audit)\n\n- Audited source revision: `sha256:30dd9485531ac771edf5ffddad3df9e2ebfc14c019ee99f70b7d89592d418927`\n- Runtime limitation affecting permission-denied paths (`EF-1`, `BR-RJPP-05`, `BR-RJPP-06`): The webview browser runtime (`dbbf236f-2864-4755-aef7-1bc935c5391e`) automatically grants camera and microphone `getUserMedia` requests and exposes no permission-revocation or `getUserMedia`-mocking control (`MEDIA_PERMISSION_AVAILABLE_CANNOT_SIMULATE_DENIAL`).\n\n## 1. Defect DEF-UC01-01 (`BR-RJPP-03`, `BF-1`) — Incorrect `isReadyToJoin` readiness logic\n\nFile: `finalsource/fe/src/services/previewService.ts` (lines 139-143):\n```ts\nconst isReadyToJoin =\n  (!command.requestCamera || (cameraPermission === 'GRANTED' && cameraAvailable)) &&\n  (!command.requestMicrophone ||\n    (microphonePermission === 'GRANTED' && microphoneAvailable));\n```\n\nFile: `finalsource/fe/src/App.tsx` (lines 296-318):\n- Input `<input>` has no `maxLength` and `App.tsx` never reads `previewState?.isReadyToJoin` or enforces `displayName.trim().length` in `1..50` when rendering/enabling `\"Go Live\"` / `\"Join Now\"`.\n- Consequence: `PreviewService.prepare` returns `isReadyToJoin: true` when `displayName` is blank or exceeds 50 trimmed characters, and returns `false` with a valid name when a device fails — violating `BR-RJPP-03` (`result.isReadyToJoin = (command.displayName <> null and command.displayName.trim().size() > 0 and command.displayName.trim().size() <= 50)`) and breaking `BF-1.4` / `BF-1.5`.\n\n## 2. Defect DEF-UC01-02 (`BR-RJPP-02`, `BF-1`, `AF-1`) — `VIEWER` role is not kept muted\n\nFile: `finalsource/fe/src/services/previewService.ts` (lines 104-156):\n- `PreviewService.prepare(command)` never checks `command.role === 'VIEWER'`. When `requestCamera` or `requestMicrophone` is `true`, it requests hardware media and sets `cameraEnabled = true` / `microphoneEnabled = true` if granted.\n\nFile: `finalsource/fe/src/App.tsx` (lines 146-155, 206-223, 261-278):\n- Microphone and camera toggle buttons use `disabled={pending || !command.participantKey}` with no check for `command.role === 'VIEWER'`. Confirmed live at `?role=VIEWER&participantKey=af1-viewer-01` where clicking `\"Enable microphone\"` unmuted the viewer preview (`\"Microphone on\"`, `aria-pressed=\"true\"`).\n\n## 3. Defect DEF-UC01-03 (`BF-1`, `AF-1`) — Stale `requestCamera` / `requestMicrophone` after Permission Denied `Dismiss`\n\nFile: `finalsource/fe/src/App.tsx` (lines 127-155, 305-359):\n- `preparePreview(nextCommand)` sets `setCommand(nextCommand)` (line 130) before awaiting `PreviewService.prepare(nextCommand)`.\n- When device access fails (`cameraFailed || microphoneFailed`), `permissionDialogOpen` becomes `true` while `cameraEnabled` / `microphoneEnabled` remain `false`, yet `command.requestCamera` / `command.requestMicrophone` remain `true`.\n- Clicking `\"Dismiss\"` (line 342: `onClick={() => setPermissionDialogOpen(false)}`) closes the dialog without clearing failed `requestCamera` / `requestMicrophone` flags.\n- Subsequent click on `\"Go Live\"` / `\"Join Now\"` (line 308: `preparePreview(command)`) re-submits the stale `requestCamera: true` / `requestMicrophone: true` and unexpectedly re-opens the dialog; subsequent click on the still-muted media button (lines 146-154: `!command.requestMicrophone`) flips `requestMicrophone` to `false` instead of re-requesting access.\n\n## 4. Conclusive Static Evidence for Permission-Denied Paths (`EF-1`, `BR-RJPP-05`, `BR-RJPP-06`)\n\n- `finalsource/fe/src/services/previewService.ts`:\n  - Lines 40-45, 51-101: `NotAllowedError` / `SecurityError` maps to `permission: 'DENIED', available: false`; other failures or missing `navigator.mediaDevices?.getUserMedia` map to `permission: 'UNKNOWN', available: false`.\n  - Lines 108-137: `cameraEnabled` is initialized `false` and only set `true` when `command.requestCamera && result.permission === 'GRANTED' && result.available`; `microphoneEnabled` follows the exact same invariant (`BR-RJPP-05`, `BR-RJPP-06`).\n- `finalsource/fe/src/App.tsx`:\n  - Lines 134-140: `cameraFailed || microphoneFailed` opens `permissionDialogOpen` whenever a requested device does not reach `GRANTED && available`.\n  - Lines 323-359: Renders accessible `role=\"dialog\"` with heading `\"Allow to use your microphone and camera\"`, body text `\"Access to Microphone and Camera is required. Enable permissions for Microphone and Camera by clicking “Allow” on the pop-up.\"`, `\"Dismiss\"` action, and `\"Retry\"` action calling `preparePreview(command)` (`EF-1` steps `4a` and `4b`).\n\n## 5. Client-Local Confirmation (`BR-RJPP-04`, `BR-RJPP-07`)\n\n- `finalsource/fe/src/App.tsx` lines 69-104 & `previewService.ts` line 145: Resolves `participantKey` from `?participantKey=` or generates `crypto.randomUUID()` into `sessionStorage['uc01.participantKey']`, returning `command.participantKey` unchanged.\n- `finalsource/be/src/app.module.ts`: Imports only `DatabaseModule` and `HealthController`; zero preview endpoints or database writes exist."
+        }
+      ],
+      "required_correction": "Affected Flow IDs: BF-1, AF-1.\n\nAffected Flow step IDs: BF-1.5, AF-1.3b.\n\nAuthoritative affected Flow steps:\n\n```text\nBF-1.5: The client updates the pre-join interface to reflect the resulting state.\n3b : The client updates the preview interface to reflect the resulting control state.\n```\n\nComplete affected Flow definitions and outcome semantics:\n\n```text\nBF-1.1: The prospective participant opens the pre-join interface; the client resolves `PreviewCommand.role` and `PreviewCommand.participantKey` client-locally from URL query parameters (`?role=<ParticipantRole>&participantKey=<key>`), defaulting omitted or unrecognized `role` values to `BROADCASTER` and generating and reusing a stable non-empty session-local key (for example stored in `sessionStorage` via `crypto.randomUUID()`) when `participantKey` is omitted or blank.\nBF-1.2: The client selects the desktop preview design variant for the resolved `PreviewCommand.role` (`HOST` and `BROADCASTER` map to Live Streaming Broadcaster Preview `\"Go Live\"`; `VIEWER` and `STAGE_PARTICIPANT` map to Video Conferencing Desktop Preview `\"Join Now\"`) and renders the pre-join controls shown by the design.\nBF-1.3: The prospective participant interacts with the displayed preview controls.\nBF-1.4: The client invokes `PreviewService::prepare` and processes the returned state.\nBF-1.5: The client updates the pre-join interface to reflect the resulting state.\n\nAF-1: Adjust preview media state\n\n3a : The prospective participant changes a media control on the pre-join interface.\n3b : The client updates the preview interface to reflect the resulting control state.\n```\n\nAffected functional UI targets: Permission dialog Dismiss button, Microphone/Camera toggles, Go Live / Join Now CTA.\n\nRequired observable behavior after repair:\n\nReset any failed/denied requestCamera or requestMicrophone flag in React command state (matching actual cameraEnabled/microphoneEnabled false state) when access fails or when Dismiss is clicked, so Go Live / Join Now does not repeat denied prompts after dismissal and the next media toggle cleanly requests access."
+    }
+  ]
+}

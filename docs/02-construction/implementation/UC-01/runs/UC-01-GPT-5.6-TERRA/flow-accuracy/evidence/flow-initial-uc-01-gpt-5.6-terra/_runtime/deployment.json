@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "uc_id": "UC-01",
+  "run_id": "UC-01-GPT-5.6-TERRA",
+  "stage": "initial",
+  "source_revision": "sha256:30dd9485531ac771edf5ffddad3df9e2ebfc14c019ee99f70b7d89592d418927",
+  "compose_project": "application-baseline",
+  "compose_version": "5.4.0",
+  "verified_at": "2026-12-09T10:09:45Z",
+  "services": [
+    {
+      "name": "frontend",
+      "container_id": "1a9287cd75a4203e1fc61bdc40dd8bc4083ec35d27968f928ac31d8bd9e013c9",
+      "image_id": "sha256:9f3ad6d56269acf9daee72080c2404329afa4a7bf1b454a30d359a14e05b0780",
+      "state": "running",
+      "health": "healthy",
+      "started_at": "2026-12-09T08:09:42Z_rebuilt_10:09:09Z",
+      "bundle_assets": [
+        "/usr/share/nginx/html/assets/index-C6X8eT-g.js (192398B)",
+        "/usr/share/nginx/html/assets/index-9ryFfgdd.css (10259B)"
+      ],
+      "endpoints": [
+        { "url": "http://127.0.0.1:8080/", "http_status": 200 },
+        { "url": "http://127.0.0.1:8080/api/health", "http_status": 200 }
+      ]
+    },
+    {
+      "name": "backend",
+      "container_id": "5bd47d1063a633d4f0b1af67eb8fa0bde2486b9f43326852407186d245fd970c",
+      "image_id": "sha256:2cb2456804ab001c4e9199a6cd19e35a47d4e21d8cbc8b5efc4235183de9d812",
+      "state": "running",
+      "health": "healthy",
+      "endpoints": [
+        { "url": "http://127.0.0.1:3000/api/health", "http_status": 200 }
+      ]
+    },
+    {
+      "name": "database",
+      "container_id": "9f01813bc5dab0a2300ec82111a99d0600e79ae6cbe65679ae4f60a4ae00dd9d",
+      "image_id": "sha256:b3b90af2a6552ae30c266fdb7d5dd55f3afb72404bb78d37fe8a23eb857fd3fb",
+      "state": "running",
+      "health": "healthy"
+    }
+  ],
+  "audited_source_files": {
+    "finalsource/fe/src/App.tsx": "sha256:f82aaa5d024b1420699b861009d0a6ada12f53c5a175d2a0d16dae09dfdcf632",
+    "finalsource/fe/src/index.css": "sha256:2822e3cbefe629fa2168575aeafb42a20fe35d48a21d8d607e7cd62910ddd3b0",
+    "finalsource/fe/src/assets/figmaSvgAssets.ts": "sha256:8e6fdd49ac033dd630b4c01b23e238d1432f63bfcbe2d405462aca5455eb8874",
+    "finalsource/fe/src/services/previewService.ts": "sha256:eb72b4f8cf1cb3f38a6f32f3d575d4734e32094b15f80d3b3d23a56f7468f6f2"
+  },
+  "database_baseline_checks": {
+    "pre_observation": "PASS database_baseline",
+    "post_verification": "PASS database_baseline"
+  }
+}
