@@ -11,6 +11,10 @@
       "status": "closed",
       "first_turn_id": "01a2595f-24a1-7b13-b010-39f538cedfa8",
       "measurement_turn_id": "01a25968-aef3-7f92-93be-57eff83b97f4"
+    },
+    "source_generation": {
+      "status": "open",
+      "first_turn_id": "01a2596c-8970-7c40-8363-6318d8f50424"
     }
   },
   "segments": [
@@ -40,6 +44,62 @@
         "event": "end",
         "segment_id": "prompt-generation-UC-01-20261209-01",
         "source_revision": "sha256:81389386aa584847f9f5b10f6158dc8a2089baa7f2db3dfeff1abe6df670091e"
+      }
+    },
+    {
+      "start": {
+        "at": "2026-12-09T13:26:51.909+07:00",
+        "epoch_ms": 1796797611910,
+        "timing_protocol": "generation_execution_with_separate_sub_prompt_and_repair_v3",
+        "uc_id": "UC-01",
+        "run_id": "UC-01-GPT-5.6-TERRA",
+        "session_id": "01a2595f-2204-7ce1-be5c-77305f99ad46",
+        "turn_id": "01a2596c-8970-7c40-8363-6318d8f50424",
+        "phase": "source_generation",
+        "event": "start",
+        "segment_id": "source-generation-UC-01-20261209-01",
+        "source_revision": "sha256:81389386aa584847f9f5b10f6158dc8a2089baa7f2db3dfeff1abe6df670091e"
+      },
+      "end": {
+        "at": "2026-12-09T13:27:36.385+07:00",
+        "epoch_ms": 1796797656386,
+        "timing_protocol": "generation_execution_with_separate_sub_prompt_and_repair_v3",
+        "uc_id": "UC-01",
+        "run_id": "UC-01-GPT-5.6-TERRA",
+        "session_id": "01a2595f-2204-7ce1-be5c-77305f99ad46",
+        "turn_id": "01a2596c-8970-7c40-8363-6318d8f50424",
+        "phase": "source_generation",
+        "event": "end",
+        "segment_id": "source-generation-UC-01-20261209-01",
+        "source_revision": "sha256:db28ca7a022dec48e427e8a3c403dc4b4e2558ae002fb46631cc799cbe7ffd8b"
+      }
+    },
+    {
+      "start": {
+        "at": "2026-12-09T13:32:10.861+07:00",
+        "epoch_ms": 1796797930862,
+        "timing_protocol": "generation_execution_with_separate_sub_prompt_and_repair_v3",
+        "uc_id": "UC-01",
+        "run_id": "UC-01-GPT-5.6-TERRA",
+        "session_id": "01a2595f-2204-7ce1-be5c-77305f99ad46",
+        "turn_id": "01a2596c-8970-7c40-8363-6318d8f50424",
+        "phase": "source_generation",
+        "event": "start",
+        "segment_id": "source-generation-UC-01-20261209-02",
+        "source_revision": "sha256:db28ca7a022dec48e427e8a3c403dc4b4e2558ae002fb46631cc799cbe7ffd8b"
+      },
+      "end": {
+        "at": "2026-12-09T13:33:24.395+07:00",
+        "epoch_ms": 1796798004396,
+        "timing_protocol": "generation_execution_with_separate_sub_prompt_and_repair_v3",
+        "uc_id": "UC-01",
+        "run_id": "UC-01-GPT-5.6-TERRA",
+        "session_id": "01a2595f-2204-7ce1-be5c-77305f99ad46",
+        "turn_id": "01a2596c-8970-7c40-8363-6318d8f50424",
+        "phase": "source_generation",
+        "event": "end",
+        "segment_id": "source-generation-UC-01-20261209-02",
+        "source_revision": "sha256:f869f4916ca6ca6ede7a43f2dcb120797ee3b9490785548d031ede9611826ca7"
       }
     }
   ],

@@ -7,7 +7,7 @@ Machine authority: phase-ledger.json. Each turn belongs to one phase.
 | Phase | Status | First turn | Measurement boundary (excluded) |
 |---|---|---|---|
 | prompt_generation | closed | 01a2595f-24a1-7b13-b010-39f538cedfa8 | 01a25968-aef3-7f92-93be-57eff83b97f4 |
-| source_generation | not_started |  |  |
+| source_generation | open | 01a2596c-8970-7c40-8363-6318d8f50424 |  |
 | sub_prompt_generation | not_started |  |  |
 | repair | not_started |  |  |
 
