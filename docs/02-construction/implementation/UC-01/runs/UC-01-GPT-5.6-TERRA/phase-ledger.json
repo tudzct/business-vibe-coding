@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "uc_id": "UC-01",
+  "run_id": "UC-01-GPT-5.6-TERRA",
+  "session_id": "01a2595f-2204-7ce1-be5c-77305f99ad46",
+  "session_ids": [
+    "01a2595f-2204-7ce1-be5c-77305f99ad46"
+  ],
+  "phases": {
+    "prompt_generation": {
+      "status": "open",
+      "first_turn_id": "01a2595f-24a1-7b13-b010-39f538cedfa8"
+    }
+  },
+  "segments": [
+    {
+      "start": {
+        "at": "2026-12-09T12:56:24.741+07:00",
+        "epoch_ms": 1796795784742,
+        "timing_protocol": "generation_execution_with_separate_sub_prompt_and_repair_v3",
+        "uc_id": "UC-01",
+        "run_id": "UC-01-GPT-5.6-TERRA",
+        "session_id": "01a2595f-2204-7ce1-be5c-77305f99ad46",
+        "turn_id": "01a2595f-24a1-7b13-b010-39f538cedfa8",
+        "phase": "prompt_generation",
+        "event": "start",
+        "segment_id": "prompt-generation-UC-01-20261209-01",
+        "source_revision": "sha256:81389386aa584847f9f5b10f6158dc8a2089baa7f2db3dfeff1abe6df670091e"
+      },
+      "end": {
+        "at": "2026-12-09T13:02:38.620+07:00",
+        "epoch_ms": 1796796158621,
+        "timing_protocol": "generation_execution_with_separate_sub_prompt_and_repair_v3",
+        "uc_id": "UC-01",
+        "run_id": "UC-01-GPT-5.6-TERRA",
+        "session_id": "01a2595f-2204-7ce1-be5c-77305f99ad46",
+        "turn_id": "01a2595f-24a1-7b13-b010-39f538cedfa8",
+        "phase": "prompt_generation",
+        "event": "end",
+        "segment_id": "prompt-generation-UC-01-20261209-01",
+        "source_revision": "sha256:81389386aa584847f9f5b10f6158dc8a2089baa7f2db3dfeff1abe6df670091e"
+      }
+    }
+  ],
+  "observations": [],
+  "workflow_status": "open",
+  "timing_protocol": "generation_execution_with_separate_sub_prompt_and_repair_v3"
+}
