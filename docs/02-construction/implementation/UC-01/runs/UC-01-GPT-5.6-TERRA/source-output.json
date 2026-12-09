@@ -1,0 +1,36 @@
+{
+  "uc_id": "UC-01",
+  "run_id": "UC-01-GPT-5.6-TERRA",
+  "source_output_sha256": "sha256:30dd9485531ac771edf5ffddad3df9e2ebfc14c019ee99f70b7d89592d418927",
+  "changed_files": [
+    "finalsource/fe/src/App.tsx",
+    "finalsource/fe/src/index.css",
+    "finalsource/fe/src/assets/figmaSvgAssets.ts",
+    "finalsource/fe/src/services/previewService.ts"
+  ],
+  "prompt": {
+    "path": "docs/02-construction/coding-prompts/UC-01-coding-prompt.md",
+    "sha256": "sha256:0c2854041eee806b6db7c4fc6f2477b5b288d57d8450c97449b3124c0ddf8c52"
+  },
+  "timing": {
+    "phase": "source_generation",
+    "segment_id": "source-uc01-20261209-8d41c8a6",
+    "start": {
+      "at": "2026-12-09T16:54:11.054+07:00",
+      "epoch_ms": 1796810051055,
+      "turn_id": "01a25a37-8cb8-7f91-88d8-0ce901a76d21",
+      "source_revision": "sha256:81389386aa584847f9f5b10f6158dc8a2089baa7f2db3dfeff1abe6df670091e"
+    },
+    "end": {
+      "at": "2026-12-09T17:00:20.260+07:00",
+      "epoch_ms": 1796810420260,
+      "turn_id": "01a25a37-8cb8-7f91-88d8-0ce901a76d21",
+      "source_revision": "sha256:30dd9485531ac771edf5ffddad3df9e2ebfc14c019ee99f70b7d89592d418927"
+    }
+  },
+  "verification": {
+    "lint": "passed",
+    "production_build": "passed",
+    "tests": "not_run"
+  }
+}

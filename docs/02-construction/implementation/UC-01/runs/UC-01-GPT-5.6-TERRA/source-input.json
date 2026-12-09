@@ -1,0 +1,19 @@
+{
+  "uc_id": "UC-01",
+  "run_id": "UC-01-GPT-5.6-TERRA",
+  "configuration": {
+    "id": "CFG-UC-01-GPT-5.6-TERRA",
+    "path": "docs/04-experiments/configurations/CFG-UC-01-GPT-5.6-TERRA.json",
+    "sha256": "sha256:4351d9b11e6961fb06263f06b9becd19b0ea87bf4bfe4509f6f57de6271f1d5d"
+  },
+  "prompt": {
+    "path": "docs/02-construction/coding-prompts/UC-01-coding-prompt.md",
+    "sha256": "sha256:0c2854041eee806b6db7c4fc6f2477b5b288d57d8450c97449b3124c0ddf8c52"
+  },
+  "model": "GPT-5.6-TERRA",
+  "replicate": null,
+  "order": null,
+  "replicate_order_reason": "Not emitted by the validated source preflight; configuration contents are outside this operation's direct-read boundary.",
+  "current_input_source_sha256": "sha256:81389386aa584847f9f5b10f6158dc8a2089baa7f2db3dfeff1abe6df670091e",
+  "predecessor_source_sha256": "sha256:81389386aa584847f9f5b10f6158dc8a2089baa7f2db3dfeff1abe6df670091e"
+}
