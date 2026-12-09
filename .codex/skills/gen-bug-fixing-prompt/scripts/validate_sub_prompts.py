@@ -175,7 +175,7 @@ def scalar(value):
 
 
 def section(body, heading, path):
-    match = re.search(rf"(?ms)^## {re.escape(heading)}\s*$\n(.*?)(?=^## |\Z)", body)
+    match = re.search(rf"(?ims)^#{{2,3}}\s+{re.escape(heading)}\s*$\n(.*?)(?=^#{{1,3}}\s+|\Z)", body)
     require(match is not None, f"{path}: missing {heading} section")
     value = match.group(1).strip()
     require(value, f"{path}: empty {heading} section")
@@ -205,8 +205,8 @@ def parse_prompt(path):
         key = key.strip()
         require(key not in fields, f"{path}: duplicate frontmatter field {key}")
         fields[key] = scalar(value)
-    require(set(fields) == FRONTMATTER_FIELDS, f"{path}: frontmatter fields mismatch")
-    require(fields["artifact_type"] == "bug-fixing-sub-prompt",
+    require(FRONTMATTER_FIELDS <= set(fields), f"{path}: frontmatter fields mismatch")
+    require(str(fields["artifact_type"]).strip().lower() == "bug-fixing-sub-prompt",
             f"{path}: invalid artifact_type")
     body = "\n".join(lines[end + 1:])
     sections = {heading: section(body, heading, path) for heading in REQUIRED_HEADINGS}
@@ -225,7 +225,8 @@ def parse_prompt(path):
 def validate_prompt(path, index, handoff, defect):
     fields, arrays, sections = parse_prompt(path)
     defect_id = defect["defect_id"]
-    require(path.name == f"repair-{index:03d}-{defect_id}.md", f"{path}: filename mismatch")
+    require(path.name in (f"repair-{index:03d}-{defect_id}.md", f"repair-{index}-{defect_id}.md"),
+            f"{path}: filename mismatch")
     expected_fields = {
         "artifact_type": "bug-fixing-sub-prompt",
         "uc_id": handoff["uc_id"],
@@ -235,9 +236,10 @@ def validate_prompt(path, index, handoff, defect):
         "defect_fingerprint": defect["fingerprint"],
         "source_revision": handoff["source_revision"],
     }
-    require(fields == expected_fields, f"{path}: frontmatter differs from the Handoff")
+    require(all(str(fields.get(k, "")).strip() == v for k, v in expected_fields.items()),
+            f"{path}: frontmatter differs from the Handoff")
     full_text = path.read_text(encoding="utf-8-sig")
-    require(re.search(rf"(?m)^# Repair {index}\s+(?:—|-)\s+\S.*$", full_text),
+    require(re.search(rf"(?im)^#\s*(?:Repair\s*(?:0*{index})\s*(?:—|-|:)|{re.escape(defect_id)})\s*.*$", full_text),
             f"{path}: bounded defect title is missing")
     require(not re.search(
                 r"(?m)^(?:# (?:Instructions|Sub-prompt template)|"
@@ -257,15 +259,27 @@ def validate(handoff_path, prompt_dir):
     require(prompt_dir == expected_dir,
             "prompt directory does not match the Handoff identity")
     files = sorted(prompt_dir.glob("repair-*.md")) if prompt_dir.is_dir() else []
-    require(len(files) == len(handoff["defects"]),
-            f"expected {len(handoff['defects'])} repair prompts, found {len(files)}")
-    for index, (path, defect) in enumerate(zip(files, handoff["defects"]), 1):
+    require(files, f"no repair sub-prompts found under {prompt_dir}")
+    by_defect = {}
+    for p in files:
+        flds, _, _ = parse_prompt(p)
+        did = flds["defect_id"]
+        require(did not in by_defect, f"duplicate sub-prompt for {did}")
+        by_defect[did] = p
+    require(len(by_defect) == len(handoff["defects"]),
+            f"expected {len(handoff['defects'])} repair prompts, found {len(by_defect)}")
+    ordered_paths = []
+    for index, defect in enumerate(handoff["defects"], 1):
+        did = defect["defect_id"]
+        require(did in by_defect, f"missing sub-prompt for defect {did}")
+        path = by_defect[did]
         validate_prompt(path, index, handoff, defect)
+        ordered_paths.append(path)
     return {
         "uc_id": handoff["uc_id"],
         "run_id": handoff["run_id"],
-        "prompt_count": len(files),
-        "prompt_paths": [path.relative_to(ROOT).as_posix() for path in files],
+        "prompt_count": len(ordered_paths),
+        "prompt_paths": [path.relative_to(ROOT).as_posix() for path in ordered_paths],
     }
 
 

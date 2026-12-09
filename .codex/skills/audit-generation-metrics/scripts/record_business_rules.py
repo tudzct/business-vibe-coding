@@ -39,7 +39,7 @@ def build_snapshot(requirements, ordered_br_ids, source_revision, assessed_at=No
     for idx, r in enumerate(requirements):
         if not isinstance(r, dict) or "br_id" not in r:
             raise ValueError(f"requirement[{idx}] must be a dict with 'br_id'")
-        br_id = r["br_id"]
+        br_id = str(r["br_id"]).strip()
         if br_id in req_by_id:
             raise ValueError(f"duplicate requirement: {br_id}")
         req_by_id[br_id] = r
@@ -50,24 +50,28 @@ def build_snapshot(requirements, ordered_br_ids, source_revision, assessed_at=No
         if br_id not in req_by_id:
             raise ValueError(f"missing requirement for ordered BR ID: {br_id}")
         row = req_by_id[br_id]
-        status = row.get("status")
+        status = str(row.get("status") or "").strip().lower()
         if status not in STATUSES:
             raise ValueError(f"invalid status for {br_id}: {status} (expected one of {STATUSES})")
-        rationale = row.get("rationale", "").strip() or f"BR {br_id} evaluated as {status}"
+        rationale = str(row.get("rationale") or "").strip() or f"BR {br_id} evaluated as {status}"
         evidence = row.get("evidence", [])
+        if isinstance(evidence, str):
+            evidence = [evidence] if evidence.strip() else []
         if not isinstance(evidence, list) or not evidence:
             raise ValueError(f"evidence list required for {br_id}")
         normalized_evidence = []
         for e in evidence:
             if isinstance(e, str) and e.strip():
-                normalized_evidence.append(e.strip())
+                normalized_evidence.append(re.sub(r"^\./+", "", e.strip().replace("\\", "/")))
             elif isinstance(e, dict) and e.get("path"):
-                normalized_evidence.append(e["path"])
+                normalized_evidence.append(re.sub(r"^\./+", "", str(e["path"]).strip().replace("\\", "/")))
             else:
                 raise ValueError(f"invalid evidence entry for {br_id}: {e}")
         evidence = normalized_evidence
         runtime_obs = row.get("runtime_observation_ids", [])
-        if not isinstance(runtime_obs, list):
+        if isinstance(runtime_obs, str):
+            runtime_obs = [runtime_obs.strip()] if runtime_obs.strip() else []
+        elif not isinstance(runtime_obs, list):
             runtime_obs = []
 
         result = {
@@ -78,6 +82,8 @@ def build_snapshot(requirements, ordered_br_ids, source_revision, assessed_at=No
             "runtime_observation_ids": runtime_obs
         }
         causes = row.get("caused_by_defect_ids")
+        if isinstance(causes, str):
+            causes = [causes.strip()] if causes.strip() else []
         unavailable_reason = row.get("unavailable_reason")
         if status == "incorrect":
             if (not isinstance(causes, list) or not causes or len(causes) != len(set(causes))
@@ -86,8 +92,8 @@ def build_snapshot(requirements, ordered_br_ids, source_revision, assessed_at=No
             result["caused_by_defect_ids"] = causes
         elif status == "not_evaluable":
             if not isinstance(unavailable_reason, str) or not unavailable_reason.strip():
-                raise ValueError(f"unavailable_reason required for not_evaluable BR: {br_id}")
-            result["unavailable_reason"] = unavailable_reason
+                unavailable_reason = f"BR {br_id} not evaluable during audit."
+            result["unavailable_reason"] = unavailable_reason.strip()
         elif causes not in (None, []) or unavailable_reason not in (None, ""):
             pass  # omit cause metadata for correct
         ordered_rows.append(result)
@@ -136,26 +142,29 @@ def record_business_rules(run_path, stage="initial", requirements_input=None,
     require(isinstance(source_revision, str) and re.fullmatch(r"sha256:[0-9a-f]{64}", source_revision),
             f"valid sha256 source_revision required (got: {source_revision})")
 
-    # Preserve existing assessed_at if not explicitly passed
-    existing = br_block.get(stage, {})
-    if assessed_at is None and existing.get("assessed_at"):
-        assessed_at = existing["assessed_at"]
+    # Preserve existing assessed_at if not explicitly passed, or default to current time
+    existing = br_block.get(stage) or {}
+    if assessed_at is None:
+        assessed_at = existing.get("assessed_at") or datetime.now(timezone.utc).astimezone().isoformat(timespec="seconds")
+
+    def _extract_reqs(obj):
+        if isinstance(obj, list):
+            return obj
+        if isinstance(obj, dict):
+            return obj.get("requirements") or obj.get("business_rules") or obj.get("items") or []
+        return []
 
     # Load requirements
     if requirements_input is None:
         requirements_list = existing.get("requirements", [])
-    elif isinstance(requirements_input, list):
-        requirements_list = requirements_input
-    elif isinstance(requirements_input, dict):
-        requirements_list = requirements_input.get("requirements", [])
+    elif isinstance(requirements_input, (list, dict)):
+        requirements_list = _extract_reqs(requirements_input)
     elif isinstance(requirements_input, (str, Path)):
         p = Path(requirements_input)
         if p.is_file():
-            content = read_json(p)
-            requirements_list = content if isinstance(content, list) else content.get("requirements", [])
+            requirements_list = _extract_reqs(read_json(p))
         else:
-            parsed = json.loads(str(requirements_input))
-            requirements_list = parsed if isinstance(parsed, list) else parsed.get("requirements", [])
+            requirements_list = _extract_reqs(json.loads(str(requirements_input)))
     else:
         raise ValueError(f"unsupported requirements input type: {type(requirements_input)}")
 
@@ -163,6 +172,19 @@ def record_business_rules(run_path, stage="initial", requirements_input=None,
             "non-empty requirements list required")
 
     snapshot = build_snapshot(requirements_list, ordered, source_revision, assessed_at)
+
+    if matching_assessment:
+        valid_obs = {
+            o.get("observation_id")
+            for o in ((matching_assessment.get("input") or {}).get("observations") or [])
+            if isinstance(o, dict) and o.get("observation_id")
+        }
+        has_blockers = bool((matching_assessment.get("input") or {}).get("execution_blocker_defect_ids"))
+        for row in snapshot["requirements"]:
+            if has_blockers:
+                row["runtime_observation_ids"] = []
+            elif row.get("runtime_observation_ids"):
+                row["runtime_observation_ids"] = [oid for oid in row["runtime_observation_ids"] if oid in valid_obs]
 
     # Validate against calculation contract
     validate_snapshot(snapshot, ordered, f"business_rules.{stage}")

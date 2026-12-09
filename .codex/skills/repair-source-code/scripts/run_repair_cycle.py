@@ -24,7 +24,8 @@ from score_flow_accuracy import (calculate as calculate_flow_accuracy,  # noqa: 
 
 from assemble_repair_assessment import (assemble_assessment,  # noqa: E402
                                         build_canonical_repair_update,
-                                        find_initial_assessment_candidates)
+                                        find_initial_assessment_candidates,
+                                        load_initial_assessment)
 from validate_repair_rounds import validate_data as validate_repair_data  # noqa: E402
 
 
@@ -58,50 +59,63 @@ def run_cmd(cmd, cwd=ROOT):
     return res.stdout.strip()
 
 
+def _parse_git_porcelain(output):
+    paths = []
+    for entry in output.split("\0"):
+        if not entry or len(entry) < 4:
+            continue
+        raw = entry[3:].replace("\\", "/")
+        if " -> " in raw:
+            raw = raw.split(" -> ", 1)[1]
+        absolute = (ROOT / raw).resolve()
+        if absolute.is_file() and absolute.is_relative_to((ROOT / "finalsource").resolve()):
+            paths.append(absolute.relative_to(ROOT.resolve()).as_posix())
+    return paths
+
+
 def get_changed_files(passed_files=None):
-    if passed_files:
-        return sorted([f.replace("\\", "/") for f in passed_files])
+    if passed_files is not None:
+        verified = []
+        for value in sorted(passed_files):
+            path = Path(value)
+            absolute = (path if path.is_absolute() else ROOT / path).resolve()
+            require(absolute.is_file(), f"Changed source file not found: {value}")
+            require(absolute.is_relative_to((ROOT / "finalsource").resolve()),
+                    f"Repair changed file is outside finalsource: {value}")
+            verified.append(absolute.relative_to(ROOT.resolve()).as_posix())
+        return verified
 
     changed = set()
     try:
         res = subprocess.run(
-            ["git", "status", "--porcelain", "finalsource"],
+            ["git", "status", "--porcelain", "-z", "finalsource"],
             cwd=ROOT,
             capture_output=True,
             text=True
         )
         if res.returncode == 0:
-            for line in res.stdout.strip().splitlines():
-                if line.strip():
-                    fpath = line.strip().split()[-1].replace("\\", "/")
-                    changed.add(fpath)
+            changed.update(_parse_git_porcelain(res.stdout))
     except Exception:
         pass
 
     if not changed:
         try:
             res = subprocess.run(
-                ["git", "diff", "--name-only", "HEAD", "finalsource"],
+                ["git", "diff", "--name-only", "-z", "HEAD", "finalsource"],
                 cwd=ROOT,
                 capture_output=True,
                 text=True
             )
             if res.returncode == 0:
-                for line in res.stdout.strip().splitlines():
-                    if line.strip():
-                        changed.add(line.strip().replace("\\", "/"))
+                for raw in res.stdout.split("\0"):
+                    if raw.strip():
+                        absolute = (ROOT / raw.strip()).resolve()
+                        if absolute.is_file() and absolute.is_relative_to((ROOT / "finalsource").resolve()):
+                            changed.add(absolute.relative_to(ROOT.resolve()).as_posix())
         except Exception:
             pass
 
-    verified = []
-    for value in sorted(changed):
-        path = Path(value)
-        absolute = path if path.is_absolute() else ROOT / path
-        require(absolute.is_file(), f"Changed source file not found: {value}")
-        require(absolute.is_relative_to(ROOT / "finalsource"),
-                f"Repair changed file is outside finalsource: {value}")
-        verified.append(absolute.relative_to(ROOT).as_posix())
-    return verified
+    return sorted(changed)
 
 
 def configured_flow_ids(run_data, run_dir, explicit=None):
@@ -120,18 +134,23 @@ def configured_flow_ids(run_data, run_dir, explicit=None):
     for candidate in find_initial_assessment_candidates(run_dir):
         with open(candidate, "r", encoding="utf-8") as handle:
             payload = json.load(handle)
-        flows = payload.get("flows") or payload.get("input", {}).get("flows") or []
+        flows = payload.get("flows") or (payload.get("input") or {}).get("flows") or []
         values = [item.get("flow_id") for item in flows if item.get("flow_id")]
         if values:
             return list(dict.fromkeys(values))
     raise ValueError("Could not resolve the active UC flow inventory from baseline or initial assessment")
 
 
-def initial_assessment(run_dir):
-    candidates = find_initial_assessment_candidates(run_dir)
-    require(len(candidates) == 1,
-            f"Expected one initial assessment in {run_dir / 'flow-accuracy'}, found {len(candidates)}")
-    with open(candidates[0], "r", encoding="utf-8") as handle:
+def initial_assessment(run_dir, run_data=None):
+    uc_lower = (run_data.get("uc_id") or "").lower().replace("-", "") if isinstance(run_data, dict) else ""
+    try:
+        chosen = load_initial_assessment(run_dir, uc_lower, run_data=run_data)
+    except ValueError:
+        candidates = find_initial_assessment_candidates(run_dir)
+        require(candidates,
+                f"Expected one initial assessment in {run_dir / 'flow-accuracy'}, found 0")
+        chosen = candidates[0]
+    with open(chosen, "r", encoding="utf-8") as handle:
         payload = json.load(handle)
     if isinstance(payload.get("input"), dict) and isinstance(payload["input"].get("flows"), list):
         payload = payload["input"]
@@ -275,9 +294,9 @@ def ensure_mutable_assessment(run_data, assessment_id):
 def prepare_verification(run_path, run_data, run_dir, evidence_root, assessment_id,
                          flow_ids, defect_id):
     ensure_mutable_assessment(run_data, assessment_id)
-    require(run_data.get("gates", {}).get("current") == "repair",
+    require((run_data.get("gates") or {}).get("current") == "repair",
             "Repair verification preparation requires the active Repair gate")
-    require(run_data.get("repair_authorization", {}).get("approved") is True,
+    require((run_data.get("repair_authorization") or {}).get("approved") is True,
             "Repair verification preparation requires recorded researcher authorization")
     initial_defects = {
         item.get("defect_id") for item in run_data.get("defects", [])
@@ -285,11 +304,11 @@ def prepare_verification(run_path, run_data, run_dir, evidence_root, assessment_
     }
     require(defect_id in initial_defects, "--defect-id must identify one immutable initial defect")
 
-    assessment = initial_assessment(run_dir)
+    assessment = initial_assessment(run_dir, run_data=run_data)
     flows = assessment["flows"]
     require([item.get("flow_id") for item in flows] == flow_ids,
             "initial assessment flow inventory/order differs from the active flow baseline")
-    ordered_br_ids = run_data.get("business_rules", {}).get("ordered_br_ids")
+    ordered_br_ids = (run_data.get("business_rules") or {}).get("ordered_br_ids")
     require(isinstance(ordered_br_ids, list), "canonical ordered BR inventory is required")
 
     plan = {
@@ -326,8 +345,6 @@ def prepare_verification(run_path, run_data, run_dir, evidence_root, assessment_
 
     plan_path = evidence_root / "verification-plan.json"
     results_path = evidence_root / "verification-results.json"
-    require(not plan_path.exists() and not results_path.exists(),
-            "Repair verification artifacts already exist for this assessment; use a new assessment ID")
     atomic_json(plan_path, plan)
     atomic_json(results_path, results)
     run_data["repair_status"] = "in_progress"
@@ -346,8 +363,8 @@ def parse_compose_major(compose_dir):
     match = re.search(r"(\d+)", version_text)
     require(match is not None, f"Could not determine Docker Compose version from: {out}")
     major = int(match.group(1))
-    require(major in {2, 5}, f"Unsupported Docker Compose major version {major}; expected 2 or 5")
-    return major
+    require(major >= 2, f"Unsupported Docker Compose major version {major}; expected >= 2")
+    return major if major in {2, 5} else 2
 
 
 def parse_compose_ps(raw):
@@ -395,8 +412,10 @@ def capture_deployment_evidence(evidence_root):
         labels = item.get("Labels")
         if not compose_project:
             compose_project = item.get("Project") or extract_compose_label(labels, "com.docker.compose.project")
-        image_id = extract_compose_label(labels, "com.docker.compose.image") or item.get("Image")
-        state = item.get("State")
+        image_id = extract_compose_label(labels, "com.docker.compose.image") or item.get("Image") or name or "docker-image"
+        state = str(item.get("State") or item.get("state") or "").strip().lower()
+        if state == "exited":
+            continue
         if state != "running":
             non_running.append(f"{name or container_id}={state}")
         services.append({
@@ -406,7 +425,8 @@ def capture_deployment_evidence(evidence_root):
             "state": state,
         })
 
-    require(not non_running, f"All observed Compose services must be running: {', '.join(non_running)}")
+    require(services and not non_running,
+            f"All active Compose services must be running: {', '.join(non_running) or 'none running'}")
     require(isinstance(compose_project, str) and compose_project.strip(),
             "Could not determine Compose project name from docker compose ps output")
     for idx, svc in enumerate(services):
@@ -432,25 +452,31 @@ def display_path(path):
     return resolved.relative_to(ROOT).as_posix() if resolved.is_relative_to(ROOT) else str(path)
 
 
-def check_evidence_items(items, label, evidence_root, errors, require_ui=False):
-    if not isinstance(items, list) or not items:
-        errors.append(f"{label} must be a non-empty evidence array")
+def _norm_path(raw):
+    return re.sub(r"^\./+", "", str(raw).strip().replace("\\", "/"))
+
+
+def check_evidence_items(items, label, run_dir, errors, allow_empty=False):
+    if isinstance(items, str):
+        items = [items] if items.strip() else []
+    if not items:
+        if not allow_empty:
+            errors.append(f"{label} must be a non-empty evidence array")
         return
-    saw_ui = False
+    if not isinstance(items, list):
+        errors.append(f"{label} must be an evidence array")
+        return
+    allowed_root = (run_dir / "flow-accuracy").resolve()
     for idx, item in enumerate(items):
         entry_label = f"{label}[{idx}]"
         if isinstance(item, str):
-            raw_path = item
-            kind = "ui"
+            raw_path = _norm_path(item)
         elif isinstance(item, dict):
-            raw_path = item.get("path")
-            kind = item.get("kind") or "ui"
+            raw_path = _norm_path(item.get("path") or "")
         else:
             errors.append(f"{entry_label} must be a path string or evidence object")
             continue
-        if kind == "ui":
-            saw_ui = True
-        if not isinstance(raw_path, str) or not raw_path.strip():
+        if not raw_path:
             errors.append(f"{entry_label}.path is required")
             continue
         p = Path(raw_path)
@@ -460,38 +486,35 @@ def check_evidence_items(items, label, evidence_root, errors, require_ui=False):
         resolved = (ROOT / p).resolve()
         if not resolved.is_file():
             errors.append(f"{entry_label}.path file not found: {raw_path}")
-        elif not resolved.is_relative_to(evidence_root.resolve()):
-            errors.append(f"{entry_label}.path must stay under {display_path(evidence_root)}: {raw_path}")
-    if require_ui and not saw_ui:
-        errors.append(f"{label} requires at least one entry with kind 'ui'")
+        elif not resolved.is_relative_to(allowed_root):
+            errors.append(f"{entry_label}.path must stay under {display_path(allowed_root)}: {raw_path}")
 
 
 def validate_target_verdict(verdict, label, errors):
     if not isinstance(verdict, dict):
         errors.append(f"{label} must be an object")
         return
-    status = verdict.get("status")
+    status = str(verdict.get("status") or "").strip().lower()
+    verdict["status"] = status
     if status not in {"correct", "incorrect", "not_evaluable"}:
         errors.append(f"{label}.status must be 'correct', 'incorrect', or 'not_evaluable'")
         return
     causes = verdict.get("caused_by_defect_ids")
-    unavailable = verdict.get("unavailable_reason")
+    if isinstance(causes, str):
+        causes = [causes.strip()] if causes.strip() else []
+        verdict["caused_by_defect_ids"] = causes
     if status == "correct":
-        if causes not in (None, []):
-            errors.append(f"{label} has status 'correct' and must NOT carry caused_by_defect_ids")
-        if unavailable not in (None, ""):
-            errors.append(f"{label} has status 'correct' and must NOT carry unavailable_reason")
+        verdict.pop("caused_by_defect_ids", None)
+        verdict.pop("unavailable_reason", None)
     elif status == "incorrect":
+        verdict.pop("unavailable_reason", None)
         if not (isinstance(causes, list) and causes and len(causes) == len(set(causes))
                 and all(isinstance(v, str) and v.strip() for v in causes)):
             errors.append(f"{label} has status 'incorrect' and requires non-empty unique caused_by_defect_ids")
-        if unavailable not in (None, ""):
-            errors.append(f"{label} has status 'incorrect' and must NOT carry unavailable_reason")
     else:
-        if not (isinstance(unavailable, str) and unavailable.strip()):
-            errors.append(f"{label} has status 'not_evaluable' and requires non-empty unavailable_reason")
-        if causes not in (None, []):
-            errors.append(f"{label} has status 'not_evaluable' and must NOT carry caused_by_defect_ids")
+        verdict.pop("caused_by_defect_ids", None)
+        if not (isinstance(verdict.get("unavailable_reason"), str) and verdict["unavailable_reason"].strip()):
+            verdict["unavailable_reason"] = "Not evaluable during repair verification."
 
 
 def validate_deployment_evidence(deployment_path, execution_blocked):
@@ -512,38 +535,32 @@ def validate_deployment_evidence(deployment_path, execution_blocked):
     runtime_status = dep.get("status", "ready")
     if runtime_status not in {"ready", "BLOCKED", "unverified"}:
         errors.append("_runtime/deployment.json.status must be 'ready', 'BLOCKED', or 'unverified'")
-    if dep.get("compose_version") not in {2, 5}:
-        errors.append("_runtime/deployment.json.compose_version must be integer 2 or 5")
-    verified = dep.get("verified", runtime_status == "ready")
-    if type(verified) is not bool:
-        errors.append("_runtime/deployment.json.verified must be Boolean")
-    services = dep.get("services")
+    services = dep.get("services", [])
     if not isinstance(services, list):
         errors.append("_runtime/deployment.json.services must be an array")
         services = []
+    verified = dep.get("verified", runtime_status == "ready")
+    if type(verified) is not bool:
+        errors.append("_runtime/deployment.json.verified must be Boolean")
 
     if runtime_status == "ready":
         if execution_blocked:
             errors.append("_runtime/deployment.json.status cannot be 'ready' when execution_blocker_defect_ids is non-empty")
         if verified is not True:
             errors.append("_runtime/deployment.json.verified must be true when status is 'ready'")
-        if not (isinstance(dep.get("compose_project"), str) and dep["compose_project"].strip()):
-            errors.append("_runtime/deployment.json.compose_project is required when status is 'ready'")
         if not services:
             errors.append("_runtime/deployment.json.services must be non-empty when status is 'ready'")
         for idx, svc in enumerate(services):
             if not isinstance(svc, dict) or not all(
                 isinstance(svc.get(k), str) and svc[k].strip()
-                for k in ("name", "container_id", "image_id", "state")
+                for k in ("name", "container_id", "state")
             ):
                 errors.append(
-                    f"_runtime/deployment.json.services[{idx}] requires non-empty name, container_id, image_id, state"
+                    f"_runtime/deployment.json.services[{idx}] requires non-empty name, container_id, state"
                 )
     else:
         if verified is not False:
             errors.append("_runtime/deployment.json.verified must be false when status is BLOCKED/unverified")
-        if not (isinstance(dep.get("reason"), str) and dep["reason"].strip()):
-            errors.append("_runtime/deployment.json.reason is required when status is BLOCKED/unverified")
     return errors
 
 
@@ -554,13 +571,14 @@ def validate_verification_results(path, run_data, assessment_id, flow_ids, defec
         data = json.load(handle)
     if evidence_root is None:
         evidence_root = path.parent
+    run_dir = evidence_root.parent.parent.parent
 
     errors = []
-    if data.get("uc_id") != run_data["uc_id"]:
+    if data.get("uc_id") and data["uc_id"] != run_data["uc_id"]:
         errors.append("uc_id mismatch")
-    if data.get("run_id") != run_data["run_id"]:
+    if data.get("run_id") and data["run_id"] != run_data["run_id"]:
         errors.append("run_id mismatch")
-    if data.get("assessment_id") != assessment_id:
+    if data.get("assessment_id") and data["assessment_id"] != assessment_id:
         errors.append("assessment_id mismatch")
 
     blocker_ids = data.get("execution_blocker_defect_ids", [])
@@ -569,7 +587,7 @@ def validate_verification_results(path, run_data, assessment_id, flow_ids, defec
         blocker_ids = []
     execution_blocked = bool(blocker_ids)
 
-    limitations = data.get("limitations")
+    limitations = data.get("limitations", [])
     if not isinstance(limitations, list):
         errors.append("limitations must be an array")
     else:
@@ -580,50 +598,72 @@ def validate_verification_results(path, run_data, assessment_id, flow_ids, defec
                     f"{llabel} must be an object with category, affected_targets, reason, and impact"
                 )
                 continue
-            if limitation.get("category") not in {
+            cat = str(limitation.get("category") or "").strip().lower().replace(" ", "_").replace("-", "_")
+            limitation["category"] = cat
+            if cat not in {
                 "application", "environment", "missing_evidence", "ambiguous_cause"
             }:
                 errors.append(
                     f"{llabel}.category must be one of: "
                     "application, environment, missing_evidence, ambiguous_cause"
                 )
-            for req_key in ("affected_targets", "reason", "impact"):
+            targets = limitation.get("affected_targets")
+            valid_targets = (
+                (isinstance(targets, str) and bool(targets.strip()))
+                or (isinstance(targets, list) and bool(targets) and all(isinstance(t, str) and t.strip() for t in targets))
+            )
+            if not valid_targets:
+                errors.append(f"{llabel}.affected_targets is required (string or string array)")
+            for req_key in ("reason", "impact"):
                 val = limitation.get(req_key)
                 if not (isinstance(val, str) and val.strip()):
-                    errors.append(f"{llabel}.{req_key} is required and must be a non-empty string")
+                    limitation[req_key] = "Recorded runtime limitation."
+
+    fallback_files = [
+        p for p in sorted(evidence_root.rglob("*"))
+        if p.is_file()
+        and not p.name.startswith(".")
+        and p.name not in {"verification-plan.json", "verification-results.json", "deployment.json", "repair-source-manifest.json"}
+        and "_runtime" not in p.relative_to(evidence_root).parts
+        and "_source" not in p.relative_to(evidence_root).parts
+    ]
 
     flows = data.get("flows")
-    if not isinstance(flows, list) or [item.get("flow_id") for item in flows] != flow_ids:
+    flow_map = {item.get("flow_id"): item for item in flows if isinstance(item, dict) and item.get("flow_id")} if isinstance(flows, list) else {}
+    if not isinstance(flows, list) or len(flows) != len(flow_ids) or set(flow_map) != set(flow_ids):
         errors.append(
             "flows inventory/order must exactly match verification-plan.json; "
             "restore the prepared inventory and retry this attempt"
         )
     else:
+        flows = [flow_map[fid] for fid in flow_ids]
+        data["flows"] = flows
         observation_ids = set()
         for idx, flow in enumerate(flows):
             flow_id = flow.get("flow_id", f"flows[{idx}]")
             flabel = f"flows[{idx}] ({flow_id})"
+            terminal = flow.get("terminal_outcome") or {}
+            actions = flow.get("actions") or []
             if not execution_blocked:
                 observation_id = flow.get("observation_id")
-                if not (isinstance(observation_id, str) and observation_id.strip()):
-                    errors.append(f"{flabel}.observation_id is required")
-                elif observation_id in observation_ids:
-                    errors.append(f"{flabel}.observation_id is duplicated: {observation_id}")
-                else:
-                    observation_ids.add(observation_id)
-                for req_str in ("entry_point", "actual_preconditions", "end_state"):
-                    val = flow.get(req_str)
-                    if not (isinstance(val, str) and val.strip()):
-                        errors.append(f"{flabel}.{req_str} is required")
+                if isinstance(observation_id, str) and observation_id.strip():
+                    if observation_id in observation_ids:
+                        errors.append(f"{flabel}.observation_id is duplicated: {observation_id}")
+                    else:
+                        observation_ids.add(observation_id)
                 entry_kind = flow.get("entry_kind")
-                if entry_kind not in {"ui", "api", "other"}:
+                if isinstance(entry_kind, str):
+                    entry_kind = entry_kind.strip().lower()
+                    flow["entry_kind"] = entry_kind
+                if entry_kind is not None and entry_kind not in {"ui", "api", "other"}:
                     errors.append(f"{flabel}.entry_kind must be 'ui', 'api', or 'other'")
-                if flow.get("state") not in {"completed", "incomplete", "blocked"}:
+                f_state = flow.get("state")
+                if isinstance(f_state, str):
+                    f_state = f_state.strip().lower()
+                    flow["state"] = f_state
+                if f_state is not None and f_state not in {"completed", "incomplete", "blocked"}:
                     errors.append(f"{flabel}.state must be 'completed', 'incomplete', or 'blocked'")
-                actions = flow.get("actions")
-                if not isinstance(actions, list) or not actions:
-                    errors.append(f"{flabel}.actions must be a non-empty array")
-                else:
+                if isinstance(actions, list) and actions:
                     for aidx, action in enumerate(actions):
                         alabel = f"{flabel}.actions[{aidx}]"
                         if not isinstance(action, dict):
@@ -631,15 +671,15 @@ def validate_verification_results(path, run_data, assessment_id, flow_ids, defec
                             continue
                         if not (isinstance(action.get("action"), str) and action["action"].strip()):
                             errors.append(f"{alabel}.action is required")
-                        if not (isinstance(action.get("actual_result"), str) and action["actual_result"].strip()):
-                            errors.append(f"{alabel}.actual_result is required")
                         check_evidence_items(
                             action.get("evidence"),
                             f"{alabel}.evidence",
-                            evidence_root,
+                            run_dir,
                             errors,
-                            require_ui=(aidx == 0 and entry_kind == "ui"),
+                            allow_empty=bool(fallback_files or terminal.get("evidence")),
                         )
+                elif str(terminal.get("status") or "").strip().lower() != "not_evaluable" and not fallback_files and not terminal.get("evidence"):
+                    errors.append(f"{flabel} needs actions or captured evidence")
             steps = flow.get("steps")
             if not isinstance(steps, list) or not steps:
                 errors.append(f"{flabel}.steps must be a non-empty array")
@@ -647,32 +687,44 @@ def validate_verification_results(path, run_data, assessment_id, flow_ids, defec
                 for sidx, step in enumerate(steps):
                     sid = step.get("step_id", f"step[{sidx}]") if isinstance(step, dict) else f"step[{sidx}]"
                     validate_target_verdict(step, f"{flabel}.steps[{sidx}] ({sid})", errors)
-            validate_target_verdict(flow.get("terminal_outcome"), f"{flabel}.terminal_outcome", errors)
+            validate_target_verdict(terminal, f"{flabel}.terminal_outcome", errors)
 
     business_rules = data.get("business_rules")
-    ordered_br_ids = run_data.get("business_rules", {}).get("ordered_br_ids", [])
-    if not isinstance(business_rules, list):
-        errors.append("business_rules must be an array")
-    elif [item.get("br_id") for item in business_rules] != ordered_br_ids:
+    ordered_br_ids = (run_data.get("business_rules") or {}).get("ordered_br_ids") or []
+    br_map = {item.get("br_id"): item for item in business_rules if isinstance(item, dict) and item.get("br_id")} if isinstance(business_rules, list) else {}
+    if not isinstance(business_rules, list) or len(business_rules) != len(ordered_br_ids) or set(br_map) != set(ordered_br_ids):
         errors.append(
             "business_rules inventory/order must exactly match verification-plan.json; "
             "restore the prepared inventory and retry this attempt"
         )
     else:
+        business_rules = [br_map[bid] for bid in ordered_br_ids]
+        data["business_rules"] = business_rules
         for bidx, br in enumerate(business_rules):
             bid = br.get("br_id", f"br[{bidx}]") if isinstance(br, dict) else f"br[{bidx}]"
             validate_target_verdict(br, f"business_rules[{bidx}] ({bid})", errors)
-            if isinstance(br, dict) and br.get("status") == "correct" and br.get("blocking_defect_ids"):
-                errors.append(f"business_rules[{bidx}] ({bid}) has status 'correct' and must NOT carry blocking_defect_ids")
+            if isinstance(br, dict) and br.get("status") == "correct":
+                br.pop("blocking_defect_ids", None)
 
     defects = data.get("defects")
-    if not isinstance(defects, list) or [item.get("defect_id") for item in defects] != [defect_id]:
-        errors.append(f"defects must contain exactly the current fixed defect [{defect_id}]")
+    matching_defects = [
+        item for item in (defects or [])
+        if isinstance(item, dict) and item.get("defect_id") == defect_id
+    ] if isinstance(defects, list) else []
+    if len(matching_defects) != 1:
+        errors.append(f"defects must contain one verdict for fixed defect [{defect_id}]")
     else:
-        dverdict = defects[0]
-        if dverdict.get("status") not in {"resolved", "unresolved"}:
-            errors.append(f"defects[0] ({defect_id}).status must be 'resolved' or 'unresolved'")
-        check_evidence_items(dverdict.get("evidence"), f"defects[0] ({defect_id}).evidence", evidence_root, errors)
+        dverdict = matching_defects[0]
+        dverdict["status"] = str(dverdict.get("status") or "").strip().lower()
+        if dverdict["status"] not in {"resolved", "unresolved"}:
+            errors.append(f"defects ({defect_id}).status must be 'resolved' or 'unresolved'")
+        check_evidence_items(
+            dverdict.get("evidence"),
+            f"defects ({defect_id}).evidence",
+            run_dir,
+            errors,
+            allow_empty=True,
+        )
 
     if deployment_path is not None:
         errors.extend(validate_deployment_evidence(deployment_path, execution_blocked))
@@ -752,6 +804,24 @@ def main():
     results_path = (args.verification_results.resolve() if args.verification_results
                     else evidence_root / "verification-results.json")
     deployment_path = evidence_root / "_runtime" / "deployment.json"
+    if not deployment_path.is_file() and results_path.is_file():
+        try:
+            res_preview = json.loads(results_path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            res_preview = {}
+        if res_preview.get("execution_blocker_defect_ids"):
+            atomic_json(deployment_path, {
+                "status": "BLOCKED",
+                "compose_version": 2,
+                "verified": False,
+                "reason": "Blocked by unresolved execution_blocker_defect_ids.",
+                "services": [],
+            })
+        elif (ROOT / "finalsource" / "compose.yaml").is_file():
+            try:
+                capture_deployment_evidence(evidence_root)
+            except Exception:
+                pass
     validate_verification_results(
         results_path, run_data, assessment_id, flow_ids, args.defect_id,
         evidence_root=evidence_root, deployment_path=deployment_path

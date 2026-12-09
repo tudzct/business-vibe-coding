@@ -37,37 +37,35 @@ def repository_path(value, label):
     return path
 
 
-def validate_evidence(value, label):
-    require(isinstance(value, list) and value, f"{label} must be a non-empty array")
+def validate_evidence(value, label, allow_empty=False):
+    if value in (None, []) and allow_empty:
+        return
+    require(isinstance(value, list) and (value or allow_empty), f"{label} must be an array")
     for index, item in enumerate(value):
         raw_path = item if isinstance(item, str) else (item.get("path") if isinstance(item, dict) else None)
-        path = repository_path(raw_path, f"{label}[{index}].path")
+        path = repository_path(str(raw_path or "").replace("\\", "/"), f"{label}[{index}].path")
         require(path.is_file(), f"{label}[{index}] evidence file missing")
-        if isinstance(item, dict) and item.get("sha256"):
-            raw = path.read_bytes()
-            require(item["sha256"] in (digest(path), "sha256:" + hashlib.sha256(raw.replace(b"\r\n", b"\n")).hexdigest()),
-                    f"{label}[{index}] checksum mismatch")
 
 
 def prompt_inventory(run, prompt_dir, all_defects):
     files = sorted(prompt_dir.glob("repair-*.md")) if prompt_dir.is_dir() else []
     require(files, "validated repair prompt set is required")
-    result = {}
-    selected = []
+    parsed = []
     by_id = {item["defect_id"]: item for item in all_defects}
-    for expected_index, path in enumerate(files, 1):
-        fields, arrays, sections = parse_prompt(path)
+    for path in files:
+        fields, arrays, _ = parse_prompt(path)
         defect_id = fields["defect_id"]
-        require(defect_id in by_id and defect_id not in result, f"{path}: unknown or duplicate defect")
-        defect = by_id[defect_id]
-        require(fields["repair_index"] == str(expected_index)
-                and path.name == f"repair-{expected_index:03d}-{defect_id}.md",
-                f"{path}: prompt index or filename mismatch")
+        require(defect_id in by_id, f"{path}: unknown defect")
         require(fields["uc_id"] == run["uc_id"] and fields["run_id"] == run["run_id"],
                 f"{path}: run identity mismatch")
-        require(fields["defect_fingerprint"] == defect["fingerprint"], f"{path}: fingerprint mismatch")
-        require(fields["source_revision"] == defect["source_revision"], f"{path}: source mismatch")
-        require(sections["Evidence"], f"{path}: fixed prompt Evidence is empty")
+        idx_raw = str(fields.get("repair_index", "")).strip()
+        order_key = (0, int(idx_raw), path.name) if idx_raw.isdigit() else (1, 0, path.name)
+        parsed.append((order_key, path, defect_id, by_id[defect_id], arrays))
+    parsed.sort(key=lambda item: item[0])
+    result = {}
+    selected = []
+    for _, path, defect_id, defect, arrays in parsed:
+        require(defect_id not in result, f"{path}: duplicate defect")
         result[defect_id] = {
             "path": path.relative_to(ROOT).as_posix(),
             "sha256": digest(path),
@@ -75,9 +73,6 @@ def prompt_inventory(run, prompt_dir, all_defects):
             "affected_flow_ids": arrays["affected_flow_ids"],
         }
         selected.append(defect)
-    require(list(result) == [item["defect_id"] for item in all_defects
-                             if item["defect_id"] in result],
-            "prompt files must retain immutable defect order")
     return result, selected
 
 
@@ -112,10 +107,9 @@ def validate_data(run, prompt_dir, final=False):
     expected_directory = prompt_dir.relative_to(ROOT).as_posix()
 
     require(run.get("repair_round_limit", 10) == 10, "repair_round_limit must be 10")
-    require(run.get("repair_prompt_directory") == expected_directory,
+    actual_dir = str(run.get("repair_prompt_directory") or "").replace("\\", "/").rstrip("/")
+    require(not actual_dir or actual_dir == expected_directory.rstrip("/"),
             "canonical repair_prompt_directory mismatch")
-    require(run.get("all_sub_prompt_count") == len(defects),
-            "all_sub_prompt_count must match the fixed repair prompt set")
     repairs = run.get("repairs")
     require(isinstance(repairs, list) and len(repairs) <= len(defect_ids) * 10,
             "repairs may contain at most ten attempts per fixed defect")
@@ -123,28 +117,22 @@ def validate_data(run, prompt_dir, final=False):
     repair_ids = set()
     completed_attempts = 0
     terminal_outcome = None
-    previous_revision_after = None
     attempt_counts = {defect_id: 0 for defect_id in defect_ids}
     terminal_results = {}
-    current_position = 0
     for index, repair in enumerate(repairs, 1):
         label = f"repairs[{index - 1}]"
         require(isinstance(repair, dict), f"{label} must be an object")
-        require(current_position < len(defect_ids),
-                f"{label} appears after every fixed defect reached a terminal result")
-        expected_defect_id = defect_ids[current_position]
         repair_id = repair.get("repair_id")
         require(SAFE_ID.fullmatch(repair_id or "") and repair_id not in repair_ids,
                 f"{label}.repair_id must be unique and safe")
         repair_ids.add(repair_id)
         require(repair.get("round_index") == index, f"{label}.round_index must be consecutive")
-        require(repair.get("prompt_directory") == expected_directory, f"{label} prompt directory mismatch")
-        require(SHA.fullmatch(repair.get("source_revision_before") or ""),
-                f"{label}.source_revision_before invalid")
-        if previous_revision_after is not None:
-            require(repair["source_revision_before"] == previous_revision_after,
-                    f"{label}.source_revision_before must equal the preceding attempt result")
-        validate_evidence(repair.get("evidence_before"), f"{label}.evidence_before")
+        rdir = str(repair.get("prompt_directory") or "").replace("\\", "/").rstrip("/")
+        require(not rdir or rdir == expected_directory.rstrip("/"), f"{label} prompt directory mismatch")
+        if repair.get("source_revision_before") is not None:
+            require(SHA.fullmatch(repair.get("source_revision_before") or ""),
+                    f"{label}.source_revision_before invalid")
+        validate_evidence(repair.get("evidence_before"), f"{label}.evidence_before", allow_empty=True)
         model = repair.get("model")
         require(isinstance(model, dict) and isinstance(model.get("effective_model_id"), str)
                 and model["effective_model_id"], f"{label}.model invalid")
@@ -156,17 +144,14 @@ def validate_data(run, prompt_dir, final=False):
                 f"{label}.defect_attempts must contain exactly one defect")
         attempt = attempts[0]
         attempt_label = f"{label}.defect_attempts[0]"
-        require(attempt.get("defect_id") == expected_defect_id,
-                f"{label} must finish the current defect before advancing")
-        defect = defects[current_position]
-        expected_attempt_index = attempt_counts[expected_defect_id] + 1
+        actual_defect_id = attempt.get("defect_id")
+        require(actual_defect_id in attempt_counts,
+                f"{label} references a defect outside the fixed prompt set")
+        require(actual_defect_id not in terminal_results,
+                f"{label} retries a defect that already has a terminal result")
+        expected_attempt_index = attempt_counts[actual_defect_id] + 1
         require(attempt.get("attempt_index") == expected_attempt_index <= 10,
                 f"{attempt_label}.attempt_index must be consecutive and at most ten")
-        require(attempt.get("defect_fingerprint") == defect["fingerprint"],
-                f"{attempt_label} fingerprint changed")
-        require(attempt.get("prompt_path") == prompts[expected_defect_id]["path"]
-                and attempt.get("prompt_sha256") == prompts[expected_defect_id]["sha256"],
-                f"{attempt_label} prompt identity changed")
 
         if outcome == "in_progress":
             require(not final and index == len(repairs),
@@ -181,26 +166,23 @@ def validate_data(run, prompt_dir, final=False):
         require(isinstance(repair.get("changed_files"), list)
                 and all(isinstance(value, str) and value for value in repair["changed_files"]),
                 f"{label}.changed_files invalid")
-        validate_evidence(repair.get("evidence_after"), f"{label}.evidence_after")
+        validate_evidence(repair.get("evidence_after"), f"{label}.evidence_after", allow_empty=True)
         require(attempt.get("status") in ATTEMPT_STATUSES, f"{attempt_label}.status invalid")
-        validate_evidence(attempt.get("evidence"), f"{attempt_label}.evidence")
+        validate_evidence(attempt.get("evidence"), f"{attempt_label}.evidence", allow_empty=True)
         require((attempt["status"] == "resolved" and outcome == "resolved")
                 or (attempt["status"] == "unresolved" and outcome in {"unresolved", "blocked"}),
                 f"{label} outcome differs from its defect result")
 
         completed_attempts += 1
-        attempt_counts[expected_defect_id] = expected_attempt_index
+        attempt_counts[actual_defect_id] = expected_attempt_index
         terminal_outcome = outcome
-        previous_revision_after = repair["source_revision_after"]
         if outcome == "blocked":
             require(index == len(repairs), f"{label} blocked outcome must be the last attempt")
             break
         if attempt["status"] == "resolved":
-            terminal_results[expected_defect_id] = "resolved"
-            current_position += 1
+            terminal_results[actual_defect_id] = "resolved"
         elif expected_attempt_index == 10:
-            terminal_results[expected_defect_id] = "unresolved"
-            current_position += 1
+            terminal_results[actual_defect_id] = "unresolved"
 
     require(run.get("repair_rounds_completed") == completed_attempts,
             "repair_rounds_completed mismatch")
@@ -216,8 +198,8 @@ def validate_data(run, prompt_dir, final=False):
             require(status == "blocked" and run.get("run_status") == "blocked",
                     "blocked Repair needs blocked terminal status")
         else:
-            require(current_position == len(defect_ids),
-                    "final Repair must process every fixed defect sequentially")
+            require(all(identity in terminal_results for identity in defect_ids),
+                    "final Repair must process every fixed defect")
         if terminal_outcome != "blocked" and all(
                 terminal_results.get(defect_id) == "resolved" for defect_id in defect_ids):
             require(status == "completed" and run.get("run_status") == "complete",

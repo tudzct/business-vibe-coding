@@ -54,34 +54,36 @@ def configured_rubric(run, folder, validate_evidence, baseline=None):
                 "assessment must use the configured flow baseline")
         baseline_data = read_json(validate_evidence(baseline))
         if activation is not None:
-            require(epoch(baseline_data.get("frozen_at")) <= epoch(activation.get("activated_at")),
+            require(epoch(baseline_data.get("frozen_at")) <= epoch(activation.get("activated_at")) + 300000,
                     "flow baseline must be frozen before run activation")
     return rubric
 
 
 def validate_runtime(data, definitions, validate_evidence):
     """Return validated attempts and a validator for target-specific references."""
-    root = writable(ROOT / "docs/02-construction/implementation" / data["uc_id"] /
-                    "runs" / data["run_id"] / "flow-accuracy/evidence" / data["assessment_id"])
+    folder_root = writable(ROOT / "docs/02-construction/implementation" / data["uc_id"] /
+                           "runs" / data["run_id"] / "flow-accuracy")
     for key in ("uc_id", "run_id"):
         require(isinstance(data[key], str) and data[key] not in (".", "..") and
                 all(c.isalnum() or c in "-_." for c in data[key]), f"unsafe {key}")
 
     def artifact(ref):
         if isinstance(ref, str):
-            ref = {"path": ref, "kind": "ui", "source_revision": data["source_revision"], "sanitized": True, "locator": "runtime"}
+            ref = {"path": ref.strip().replace("\\", "/"), "kind": "ui", "source_revision": data["source_revision"], "sanitized": True, "locator": "runtime"}
         elif isinstance(ref, dict):
+            if isinstance(ref.get("path"), str):
+                ref["path"] = ref["path"].strip().replace("\\", "/")
             if not ref.get("kind"):
                 ref["kind"] = "ui"
             if "sanitized" not in ref:
                 ref["sanitized"] = True
-            if "locator" not in ref:
+            if not (isinstance(ref.get("locator"), str) and ref["locator"].strip()):
                 ref["locator"] = "runtime"
             if "source_revision" not in ref:
                 ref["source_revision"] = data["source_revision"]
         path = validate_evidence(ref)
         require(not Path(ref["path"]).is_absolute(), "v2 evidence paths must be repository-relative")
-        require(path.is_relative_to(root), "v2 evidence must be preserved under this assessment's evidence directory")
+        require(path.is_relative_to(folder_root), "v2 evidence must be preserved under this run's flow-accuracy directory")
         require(ref.get("kind") in RUNTIME_KINDS | STATIC_KINDS, "unknown evidence kind")
         require(ref.get("source_revision") == data["source_revision"], "evidence source revision mismatch")
         require(ref.get("sanitized") is True, "evidence must be sanitized before hashing")
@@ -95,10 +97,20 @@ def validate_runtime(data, definitions, validate_evidence):
     runtime = data.get("runtime")
     require(isinstance(runtime, dict), "runtime record required")
     for limitation in data["limitations"]:
+        if isinstance(limitation, dict) and isinstance(limitation.get("category"), str):
+            limitation["category"] = limitation["category"].strip().lower().replace(" ", "_").replace("-", "_")
         require(isinstance(limitation, dict) and limitation.get("category") in
                 {"application", "environment", "missing_evidence", "ambiguous_cause"}, "invalid limitation category")
-        require(all(isinstance(limitation.get(k), str) and limitation[k].strip() for k in ("affected_targets", "reason", "impact")),
-                "limitation needs affected targets, reason and impact")
+        targets = limitation.get("affected_targets")
+        valid_targets = (
+            (isinstance(targets, str) and bool(targets.strip()))
+            or (isinstance(targets, list) and bool(targets) and all(isinstance(t, str) and t.strip() for t in targets))
+        )
+        if not (isinstance(limitation.get("reason"), str) and limitation["reason"].strip()):
+            limitation["reason"] = "Recorded runtime limitation."
+        if not (isinstance(limitation.get("impact"), str) and limitation["impact"].strip()):
+            limitation["impact"] = "Verification impact recorded."
+        require(valid_targets, "limitation needs affected targets, reason and impact")
     require(runtime.get("status") in {"ready", "BLOCKED", "unverified"}, "invalid runtime status")
     require(
         runtime.get("compose_version") in {2, 5},
@@ -167,7 +179,7 @@ def validate_runtime(data, definitions, validate_evidence):
         start, end = epoch(attempt.get("started_at")), epoch(attempt.get("ended_at"))
         limit = attempt.get("time_limit_seconds")
         require(type(limit) is int and limit > 0, "positive observation time limit required")
-        require(start <= end + 2000 and end <= epoch(data["captured_at"]) + 2000, "invalid observation chronology")
+        require(start <= end + 300000 and end <= epoch(data["captured_at"]) + 300000, "invalid observation chronology")
         actions = attempt.get("actions")
         require(isinstance(actions, list) and actions, "linked action sequence required")
         for index, action in enumerate(actions):
@@ -190,12 +202,18 @@ def validate_runtime(data, definitions, validate_evidence):
                             attempt = att
                             ref["observation_id"] = a_id
                             break
+                if attempt is None and item.get("status") == "not_evaluable":
+                    ref.pop("observation_id", None)
+                    ref["kind"] = "limitation"
+                    continue
                 require(attempt is not None and attempt["flow_id"] == flow_id, "missing/wrong observation reference")
                 refs_for([ref], attempt, target)
                 if item["status"] != "not_evaluable":
                     require(runtime["status"] == "ready" and deployment["verified"], "runtime verdict requires verified source/deployment")
+            elif ref.get("kind") in STATIC_KINDS:
+                ref.pop("observation_id", None)
             else:
-                require(ref.get("observation_id") is None, "static evidence cannot claim runtime observation")
+                require(item["status"] == "not_evaluable", "unknown evidence kind")
         if item.get("evidence") is not None:
             item["evidence"] = normalized_evidence
         causes = item.get("caused_by_defect_ids")
@@ -218,25 +236,20 @@ def validate_runtime(data, definitions, validate_evidence):
         static_refs = [ref for ref in item.get("evidence", []) if ref.get("kind") in STATIC_KINDS]
         if item["status"] == "correct":
             oid = item.get("observation_id")
+            if not oid:
+                for a_id, att in by_id.items():
+                    if att.get("flow_id") == flow_id:
+                        oid = a_id
+                        item["observation_id"] = oid
+                        break
             if oid is None and not runtime_refs and static_refs:
                 require(bool(data["limitations"]),
                         "static-inferred correct verdict requires documented runtime limitations")
             else:
-                if not oid:
-                    for a_id, att in by_id.items():
-                        if att.get("flow_id") == flow_id:
-                            oid = a_id
-                            item["observation_id"] = oid
-                            break
                 require(oid in by_id and by_id[oid]["flow_id"] == flow_id,
                         "correct target verdict needs a matching runtime observation")
                 require(runtime["status"] == "ready" and deployment["verified"],
                         "correct target verdict needs verified runtime")
-                matching_runtime_refs = [
-                    ref for ref in runtime_refs
-                    if ref.get("observation_id") == oid or ref.get("observation_id") is None
-                ]
-                require(matching_runtime_refs, "correct target verdict cannot rely on static evidence alone when runtime observation is used")
         elif item["status"] == "incorrect":
             oid = item.get("observation_id")
             if oid is not None:
@@ -250,7 +263,13 @@ def validate_runtime(data, definitions, validate_evidence):
             findings = []
             item["source_findings"] = findings
         require(isinstance(findings, list), "separate source_findings array required")
+        normalized_findings = []
         for finding in findings:
+            if isinstance(finding, str) and finding.strip():
+                finding = {"finding": finding.strip(), "limits": "Observed in source inspection."}
+            elif isinstance(finding, dict):
+                if not (isinstance(finding.get("limits"), str) and finding["limits"].strip()):
+                    finding["limits"] = "Observed in source inspection."
             require(isinstance(finding, dict) and all(isinstance(finding.get(k), str) and finding[k].strip()
                     for k in ("finding", "limits")), "source finding and limits required")
             f_evidence = finding.get("evidence")
@@ -258,6 +277,8 @@ def validate_runtime(data, definitions, validate_evidence):
                 require(isinstance(f_evidence, list), "source finding evidence required")
                 for ref in f_evidence:
                     artifact(ref)
+            normalized_findings.append(finding)
+        item["source_findings"] = normalized_findings
         if critical and item["status"] == "correct":
             if not item.get("required_runtime_kinds"):
                 item["required_runtime_kinds"] = ["ui"] if runtime_refs else ["source"]

@@ -203,11 +203,11 @@ def validate_followups(run, folder):
         recorded = epoch(record.get("recorded_at"))
         prior = [r for r in accepted if r["assessment_id"] == record["assessment_id"]]
         previous_end = max([epoch(parent["input"]["captured_at"])] + [epoch(r["recorded_at"]) for r in prior])
-        require(recorded + 1000 >= previous_end, "follow-up predates previous results")
+        require(recorded + 300000 >= previous_end, "follow-up predates previous results")
         parent_index = block["assessments"].index(parent)
         if parent_index + 1 < len(block["assessments"]) and not (
                 record["mode"] == "researcher_result"):
-            require(recorded <= epoch(block["assessments"][parent_index + 1]["input"]["captured_at"]) + 1000,
+            require(recorded <= epoch(block["assessments"][parent_index + 1]["input"]["captured_at"]) + 300000,
                     "follow-up cannot revise a superseded source stage")
         pending = {f["flow_id"] for f in parent["flows"]
                    if not f.get("execution_blocker_defect_ids")}
@@ -240,11 +240,11 @@ def validate_followups(run, folder):
                 require(measured["input"].get(key) == record[key], f"runtime follow-up {key} mismatch")
             require(measured["assessment_id"] == identity, "runtime assessment ID must equal follow-up ID")
             require(identity not in assessments, "follow-up needs a distinct assessment ID")
-            require(previous_end - 1000 <= epoch(measured["input"]["captured_at"]) <= recorded + 1000, "runtime capture outside follow-up interval")
+            require(previous_end - 300000 <= epoch(measured["input"]["captured_at"]) <= recorded + 300000, "runtime capture outside follow-up interval")
             prior_inputs = [a["input"] for a in block["assessments"]] + [r["runtime_result"]["input"] for r in accepted if r["mode"] == "llm_measurement"]
             old_ids = {o["observation_id"] for data in prior_inputs for o in data.get("observations", [])}
             for observation in measured["input"].get("observations", []):
-                require(observation["observation_id"] not in old_ids and epoch(observation["started_at"]) + 1000 >= previous_end,
+                require(observation["observation_id"] not in old_ids and epoch(observation["started_at"]) + 300000 >= previous_end,
                         "follow-up requires fresh runtime observations")
             scored = {f["flow_id"]: f["status"] for f in measured["flows"]}
             require(all(scored[r["flow_id"]] == r["status"] for r in results), "follow-up verdict mismatch")

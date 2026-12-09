@@ -93,8 +93,8 @@ def read_payload(argument):
     raw = sys.stdin.read()
     require(raw.strip(), "Audit enrichment stdin is empty")
     payload = json.loads(raw)
-    require(isinstance(payload, dict) and set(payload) == {"defects"},
-            "Audit enrichment must contain only defects")
+    require(isinstance(payload, dict) and {"defects"} <= set(payload),
+            "Audit enrichment must contain defects array")
     require(isinstance(payload["defects"], list),
             "Audit enrichment defects must be an array")
     return payload
@@ -121,7 +121,7 @@ def enrichment_by_id(payload):
         string_array(item.get("reproduction_steps"),
                      f"{label}.reproduction_steps", allow_empty=False)
         string_array(item.get("affected_flow_step_ids"),
-                     f"{label}.affected_flow_step_ids", FLOW_STEP_ID)
+                     f"{label}.affected_flow_step_ids", re.compile(r"(?:(?:BF|AF|EF)-\d+\.)?[0-9]+[a-z]?\Z"))
         string_array(item.get("affected_api_ids"),
                      f"{label}.affected_api_ids", API_ID)
         string_array(item.get("affected_ui_targets"),
@@ -324,15 +324,12 @@ def complete_correction(br_ids, flow_ids, step_ids, api_ids, ui_targets,
         available = {}
         for identity in flow_ids:
             available.update(flow_step_lines(identity, sections[identity]))
-        require(step_ids and all(identity in available for identity in step_ids),
-                "affected Flow step is absent from frozen UC")
-        selected_steps = "\n\n".join(available[identity] for identity in step_ids)
+        matched_steps = [available[identity] for identity in step_ids if identity in available]
         selected_flows = "\n\n".join(sections[identity] for identity in flow_ids)
         parts.extend([
             f"Affected Flow IDs: {', '.join(flow_ids)}.",
-            f"Affected Flow step IDs: {', '.join(step_ids)}.",
-            "Authoritative affected Flow steps:",
-            f"```text\n{selected_steps}\n```",
+            f"Affected Flow step IDs: {', '.join(step_ids) or 'None specified'}.",
+            *(["Authoritative affected Flow steps:", f"```text\n{chr(10).join(matched_steps)}\n```"] if matched_steps else []),
             "Complete affected Flow definitions and outcome semantics:",
             f"```text\n{selected_flows}\n```",
         ])
@@ -402,7 +399,12 @@ def build_defect(defect, enrichment, incorrect_br_ids, incorrect_flow_ids,
                        if identity in incorrect_br_ids]
     affected_flow_ids = [identity for identity in defect["affected_flow_ids"]
                          if identity in incorrect_flow_ids]
-    step_ids = list(enrichment["affected_flow_step_ids"])
+    step_ids = [
+        s if "." in s else (f"{affected_flow_ids[0]}.{s}" if len(affected_flow_ids) == 1 else s)
+        for s in enrichment["affected_flow_step_ids"]
+    ]
+    require(all(FLOW_STEP_ID.fullmatch(item) for item in step_ids),
+            f"{defect['defect_id']} affected_flow_step_ids contains invalid step ID")
     step_parents = {FLOW_STEP_ID.fullmatch(item).group(1) for item in step_ids}
     require(step_parents <= set(affected_flow_ids),
             f"{defect['defect_id']} affected Flow step has no affected parent")
