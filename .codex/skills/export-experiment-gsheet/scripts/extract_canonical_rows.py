@@ -224,7 +224,9 @@ def main() -> int:
     parser.add_argument("--uc", nargs="+", default=["all"], help="UC ID(s) like uc-01 or 'all'.")
     parser.add_argument("--model", default=None, help="Filter by model suffix, e.g. GPT-6-Luna.")
     parser.add_argument("--run-json", default=None, help="Explicit path to one canonical-run JSON.")
-    parser.add_argument("--output", default=None, help="Optional output JSON path.")
+    parser.add_argument("--format", choices=["json", "tsv"], default="json", help="Output format (json or tsv).")
+    parser.add_argument("--include-header", action="store_true", help="Include header row in TSV output.")
+    parser.add_argument("--output", default=None, help="Optional output path.")
     args = parser.parse_args()
 
     files = discover_files(args.uc, args.model, args.run_json)
@@ -244,12 +246,22 @@ def main() -> int:
         elif row:
             rows.append(row)
 
-    payload = {
-        "headers": HEADERS,
-        "rows": rows,
-        "errors": errors,
-    }
-    text = json.dumps(payload, indent=2, ensure_ascii=False)
+    if args.format == "tsv":
+        lines: List[str] = []
+        if args.include_header:
+            lines.append("\t".join(HEADERS))
+        for r in rows:
+            cells = [str(v).replace("\t", " ").replace("\r", " ").replace("\n", " ") for v in r["ordered_values"]]
+            lines.append("\t".join(cells))
+        text = "\n".join(lines)
+    else:
+        payload = {
+            "headers": HEADERS,
+            "rows": rows,
+            "errors": errors,
+        }
+        text = json.dumps(payload, indent=2, ensure_ascii=False)
+
     if args.output:
         with open(args.output, "w", encoding="utf-8") as f:
             f.write(text + "\n")
