@@ -23,7 +23,8 @@ from score_flow_accuracy import (calculate as calculate_flow_accuracy,  # noqa: 
                                  markdown as flow_markdown)
 
 from assemble_repair_assessment import (assemble_assessment,  # noqa: E402
-                                        build_canonical_repair_update)
+                                        build_canonical_repair_update,
+                                        find_initial_assessment_candidates)
 from validate_repair_rounds import validate_data as validate_repair_data  # noqa: E402
 
 
@@ -116,9 +117,7 @@ def configured_flow_ids(run_data, run_dir, explicit=None):
         if values:
             return list(dict.fromkeys(values))
 
-    candidates = [p for p in sorted((run_dir / "flow-accuracy").glob("*initial*.json"))
-                  if not p.name.endswith(".input.json") and not p.name.endswith("-input.json")]
-    for candidate in candidates:
+    for candidate in find_initial_assessment_candidates(run_dir):
         with open(candidate, "r", encoding="utf-8") as handle:
             payload = json.load(handle)
         flows = payload.get("flows") or payload.get("input", {}).get("flows") or []
@@ -129,11 +128,7 @@ def configured_flow_ids(run_data, run_dir, explicit=None):
 
 
 def initial_assessment(run_dir):
-    candidates = [p for p in sorted((run_dir / "flow-accuracy").glob("assessment-*-initial.json"))
-                  if not p.name.endswith(".input.json") and not p.name.endswith("-input.json")]
-    if not candidates:
-        candidates = [p for p in sorted((run_dir / "flow-accuracy").glob("*initial*.json"))
-                      if not p.name.endswith(".input.json") and not p.name.endswith("-input.json")]
+    candidates = find_initial_assessment_candidates(run_dir)
     require(len(candidates) == 1,
             f"Expected one initial assessment in {run_dir / 'flow-accuracy'}, found {len(candidates)}")
     with open(candidates[0], "r", encoding="utf-8") as handle:

@@ -151,6 +151,38 @@ def compute_source_revision(manifest_path, changed_files=None):
     return "sha256:" + h.hexdigest()
 
 
+def find_initial_assessment_candidates(run_dir):
+    fa_dir = run_dir / "flow-accuracy"
+    for pattern in ("assessment-*-initial.json", "*initial*.json"):
+        matches = [p for p in sorted(fa_dir.glob(pattern))
+                   if not p.name.endswith(".input.json") and not p.name.endswith("-input.json")]
+        if matches:
+            return matches
+    matches = []
+    for p in sorted(fa_dir.glob("*.json")):
+        if p.name.endswith(".input.json") or p.name.endswith("-input.json"):
+            continue
+        try:
+            with open(p, "r", encoding="utf-8") as handle:
+                raw = json.load(handle)
+        except (OSError, ValueError):
+            continue
+        payload = raw.get("input") if isinstance(raw.get("input"), dict) and isinstance(raw["input"].get("flows"), list) else raw
+        if isinstance(payload, dict) and payload.get("stage") == "initial" and isinstance(payload.get("flows"), list):
+            matches.append(p)
+    return matches
+
+
+def load_initial_assessment(run_dir, uc_lower):
+    initial_path = run_dir / "flow-accuracy" / f"assessment-{uc_lower}-initial.json"
+    if not initial_path.is_file():
+        initial_candidates = find_initial_assessment_candidates(run_dir)
+        require(len(initial_candidates) == 1,
+                f"Expected one initial assessment in {run_dir / 'flow-accuracy'}, found {len(initial_candidates)}")
+        initial_path = initial_candidates[0]
+    return initial_path
+
+
 def assemble_assessment(run_data, run_dir, assessment_id=None, stage="final", source_rev=None,
                         changed_files=None, verification_results_path=None):
     uc_id = run_data["uc_id"]
@@ -161,16 +193,7 @@ def assemble_assessment(run_data, run_dir, assessment_id=None, stage="final", so
         assessment_id = f"asm-{uc_lower}-{stage}"
 
     # Locate initial assessment input
-    initial_path = run_dir / "flow-accuracy" / f"assessment-{uc_lower}-initial.json"
-    if not initial_path.is_file():
-        initial_candidates = [p for p in (run_dir / "flow-accuracy").glob("assessment-*-initial.json")
-                              if not p.name.endswith(".input.json") and not p.name.endswith("-input.json")]
-        if not initial_candidates:
-            initial_candidates = [p for p in (run_dir / "flow-accuracy").glob("*initial*.json")
-                                  if not p.name.endswith(".input.json") and not p.name.endswith("-input.json")]
-        require(len(initial_candidates) == 1,
-                f"Expected one initial assessment in {run_dir / 'flow-accuracy'}, found {len(initial_candidates)}")
-        initial_path = initial_candidates[0]
+    initial_path = load_initial_assessment(run_dir, uc_lower)
 
     with open(initial_path, "r", encoding="utf-8") as f:
         data = json.load(f)
@@ -509,10 +532,16 @@ def build_canonical_repair_update(run_data, source_rev, changed_files=None, asse
                 or (initial_defects[0].get("source_revision") if initial_defects else None)
                 or run_data.get("source_revision")
             )
-            initial_dirs = [
-                item for item in (run_dir / "flow-accuracy" / "evidence").iterdir()
-                if item.is_dir() and "initial" in item.name.lower()
-            ]
+            initial_path = load_initial_assessment(run_dir, run_data["uc_id"].lower().replace("-", ""))
+            evidence_base = run_dir / "flow-accuracy" / "evidence"
+            preferred_dir = evidence_base / initial_path.stem
+            if preferred_dir.is_dir():
+                initial_dirs = [preferred_dir]
+            else:
+                initial_dirs = [
+                    item for item in evidence_base.iterdir()
+                    if item.is_dir() and "initial" in item.name.lower()
+                ]
             require(len(initial_dirs) == 1,
                     f"Expected one initial evidence directory, found {len(initial_dirs)}")
             ev_before = [
