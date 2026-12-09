@@ -1,0 +1,24 @@
+{
+  "observation_id": "obs-af1-initial-01",
+  "url": "http://localhost:8080/",
+  "viewport": "1512x982",
+  "network_api_requests": 0,
+  "console_errors": 0,
+  "steps": [
+    {
+      "seq": 1,
+      "action": "Click 'Choose microphone'",
+      "observed": "Menu 'Microphone devices' opened with 5 menuitemradio rows (noncritical observation: 2 Default rows checked); toggled closed by clicking 'Choose microphone'"
+    },
+    {
+      "seq": 2,
+      "action": "Click 'Turn microphone on', then 'Turn microphone off'",
+      "observed": "data-microphone-permission became 'GRANTED', button switched to 'Turn microphone off' [pressed], muted badge cleared; toggling off restored 'Turn microphone on' and muted badge"
+    },
+    {
+      "seq": 3,
+      "action": "Click 'Turn camera on', then 'Turn camera off'",
+      "observed": "data-camera-permission became 'GRANTED', button switched to 'Turn camera off' [pressed], <video> element active; toggling off stopped feed cleanly"
+    }
+  ]
+}

@@ -6,18 +6,18 @@
   "token_attribution_method": "semantic_primary_phase_per_turn",
   "uc_id": "UC-01",
   "run_id": "UC-01-GPT-5.6-TERRA",
-  "status": "open",
-  "measured_at": "2026-12-09T06:39:30.254058+00:00",
+  "status": "finalized",
+  "measured_at": "2026-12-09T06:52:39.924459+00:00",
   "session": {
     "session_id": "01a2595f-2204-7ce1-be5c-77305f99ad46",
     "file_name": "rollout-2026-12-09T12-55-36-01a2595f-2204-7ce1-be5c-77305f99ad46.jsonl",
-    "sha256": "sha256:36062ec23a7976e70969cabde5602baa966bee34601df5e6929319a79cbbb15d"
+    "sha256": "sha256:310e2a6b18c4d2c47cccef0595e7c2f935560334e9e2254cda22ba996c9d8bde"
   },
   "sessions": [
     {
       "session_id": "01a2595f-2204-7ce1-be5c-77305f99ad46",
       "file_name": "rollout-2026-12-09T12-55-36-01a2595f-2204-7ce1-be5c-77305f99ad46.jsonl",
-      "sha256": "sha256:36062ec23a7976e70969cabde5602baa966bee34601df5e6929319a79cbbb15d"
+      "sha256": "sha256:310e2a6b18c4d2c47cccef0595e7c2f935560334e9e2254cda22ba996c9d8bde"
     }
   ],
   "selection_evidence_sha256": "sha256:c5fae496106b9d25712db3cbb80d7d49c9bd0c3b1becdbfd7300202fbb276c13",
@@ -64,12 +64,46 @@
       }
     },
     "sub_prompt_generation": {
-      "status": "not_started",
-      "values": null
+      "status": "skipped",
+      "values": {
+        "tokens": {
+          "input_tokens": 0,
+          "cached_input_tokens": 0,
+          "output_tokens": 0,
+          "reasoning_output_tokens": 0,
+          "total_tokens": 0
+        },
+        "token_unavailable_reasons": {},
+        "duration_seconds": 0,
+        "wall_clock_seconds": 0,
+        "timing_unavailable_reason": null,
+        "workflow_turn_count": 0,
+        "tool_call_count": 0,
+        "model_call_count": null,
+        "model_call_count_unavailable_reason": "Rollout usage updates are not proven model request events"
+      },
+      "reason": "No evidenced defects remain after the saved audit follow-up; repair is unnecessary."
     },
     "repair": {
-      "status": "not_started",
-      "values": null
+      "status": "skipped",
+      "values": {
+        "tokens": {
+          "input_tokens": 0,
+          "cached_input_tokens": 0,
+          "output_tokens": 0,
+          "reasoning_output_tokens": 0,
+          "total_tokens": 0
+        },
+        "token_unavailable_reasons": {},
+        "duration_seconds": 0,
+        "wall_clock_seconds": 0,
+        "timing_unavailable_reason": null,
+        "workflow_turn_count": 0,
+        "tool_call_count": 0,
+        "model_call_count": null,
+        "model_call_count_unavailable_reason": "Rollout usage updates are not proven model request events"
+      },
+      "reason": "No evidenced defects remain after the saved audit follow-up; repair is unnecessary."
     }
   },
   "workflow": {
@@ -81,9 +115,9 @@
       "total_tokens": 6816065
     },
     "token_unavailable_reasons": {},
-    "duration_seconds": null,
+    "duration_seconds": 491.889,
     "wall_clock_seconds": 1878.385,
-    "timing_unavailable_reason": "Generation phase timing pending or unavailable; see phases",
+    "timing_unavailable_reason": null,
     "workflow_turn_count": 2,
     "tool_call_count": 54,
     "model_call_count": null,
@@ -271,6 +305,10 @@
     {
       "turn_id": "01a25983-14d1-7943-a098-a2eb0e0e4b53",
       "reason": "measurement/report turn"
+    },
+    {
+      "turn_id": "01a25992-c487-72f3-abff-71c9ec5c11b4",
+      "reason": "measurement/report turn"
     }
   ],
   "phase_ledger": {
@@ -291,6 +329,14 @@
         "status": "closed",
         "first_turn_id": "01a2596c-8970-7c40-8363-6318d8f50424",
         "measurement_turn_id": "01a25983-14d1-7943-a098-a2eb0e0e4b53"
+      },
+      "sub_prompt_generation": {
+        "status": "skipped",
+        "reason": "No evidenced defects remain after the saved audit follow-up; repair is unnecessary."
+      },
+      "repair": {
+        "status": "skipped",
+        "reason": "No evidenced defects remain after the saved audit follow-up; repair is unnecessary."
       }
     },
     "segments": [
@@ -391,9 +437,15 @@
         "action": "close-phase:source_generation",
         "last_turn_id": "01a2596c-8970-7c40-8363-6318d8f50424",
         "evidence_sha256": "sha256:c5fae496106b9d25712db3cbb80d7d49c9bd0c3b1becdbfd7300202fbb276c13"
+      },
+      {
+        "measurement_turn_id": "01a25992-c487-72f3-abff-71c9ec5c11b4",
+        "action": "finalize-workflow",
+        "last_turn_id": "01a2596c-8970-7c40-8363-6318d8f50424",
+        "evidence_sha256": "sha256:c5fae496106b9d25712db3cbb80d7d49c9bd0c3b1becdbfd7300202fbb276c13"
       }
     ],
-    "workflow_status": "open",
+    "workflow_status": "finalized",
     "timing_protocol": "generation_execution_with_separate_sub_prompt_and_repair_v3"
   }
 }

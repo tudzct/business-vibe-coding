@@ -1,0 +1,1155 @@
+{
+  "schema_version": 2,
+  "rubric_id": "completion-critical-flow-runtime-v2",
+  "assessment_id": "initial-uc01-20261209-01",
+  "stage": "initial",
+  "input_sha256": "sha256:d022620d30795861131f91dd84ef9dec637f74f93b0e18859b43f47cc7f8c129",
+  "status": "not_evaluable",
+  "execution_blocked": false,
+  "execution_blocker_defect_ids": [],
+  "counts": {
+    "main": 1,
+    "alternative": 1,
+    "exception": 1,
+    "total": 3,
+    "correct": 2,
+    "incorrect": 0,
+    "not_evaluable": 1
+  },
+  "flow_error_percent": null,
+  "flow_accuracy_percent": null,
+  "evaluated_coverage_percent": 66.666667,
+  "accuracy_lower_bound_percent": 66.666667,
+  "accuracy_upper_bound_percent": 100.0,
+  "flows": [
+    {
+      "flow_id": "BF-1",
+      "type": "main",
+      "status": "correct",
+      "noncritical_deviations": 0,
+      "terminal_outcome": {
+        "text": "The client updates the pre-join interface according to the preview result.",
+        "status": "correct",
+        "rationale": "All completion-critical steps and local preview outcome succeeded with 0 /api calls.",
+        "evidence": [
+          {
+            "path": "docs/02-construction/implementation/UC-01/runs/UC-01-GPT-5.6-TERRA/flow-accuracy/evidence/initial-uc01-20261209-01/obs-bf1-initial-01/runtime-trace.json",
+            "kind": "ui",
+            "source_revision": "sha256:f869f4916ca6ca6ede7a43f2dcb120797ee3b9490785548d031ede9611826ca7",
+            "sanitized": true,
+            "locator": "runtime",
+            "observation_id": "obs-bf1-initial-01",
+            "flow_id": "BF-1"
+          },
+          {
+            "path": "docs/02-construction/implementation/UC-01/runs/UC-01-GPT-5.6-TERRA/flow-accuracy/evidence/initial-uc01-20261209-01/obs-bf1-initial-01/stage-participant-role-variant.png",
+            "kind": "ui",
+            "source_revision": "sha256:f869f4916ca6ca6ede7a43f2dcb120797ee3b9490785548d031ede9611826ca7",
+            "sanitized": true,
+            "locator": "runtime",
+            "observation_id": "obs-bf1-initial-01",
+            "flow_id": "BF-1"
+          },
+          {
+            "path": "docs/02-construction/implementation/UC-01/runs/UC-01-GPT-5.6-TERRA/flow-accuracy/evidence/initial-uc01-20261209-01/obs-bf1-initial-01/runtime-trace.json",
+            "kind": "ui",
+            "source_revision": "sha256:f869f4916ca6ca6ede7a43f2dcb120797ee3b9490785548d031ede9611826ca7",
+            "sanitized": true,
+            "locator": "runtime",
+            "observation_id": "obs-bf1-initial-01",
+            "flow_id": "BF-1"
+          }
+        ],
+        "observation_id": "obs-bf1-initial-01",
+        "source_findings": [],
+        "required_runtime_kinds": [
+          "ui"
+        ],
+        "evidence_requirement_rationale": "Runtime observation completed."
+      },
+      "steps": [
+        {
+          "step_id": "BF-1.1",
+          "text": "The prospective participant opens the pre-join interface; the client resolves role and participantKey client-locally.",
+          "completion_critical": true,
+          "criticality_reason": "Required entry point and identity/role resolution.",
+          "status": "correct",
+          "rationale": "Observed / defaulting to BROADCASTER and ?role=VIEWER, HOST, STAGE_PARTICIPANT mapping cleanly.",
+          "evidence": [
+            {
+              "path": "docs/02-construction/implementation/UC-01/runs/UC-01-GPT-5.6-TERRA/flow-accuracy/evidence/initial-uc01-20261209-01/obs-bf1-initial-01/runtime-trace.json",
+              "kind": "ui",
+              "source_revision": "sha256:f869f4916ca6ca6ede7a43f2dcb120797ee3b9490785548d031ede9611826ca7",
+              "sanitized": true,
+              "locator": "runtime",
+              "observation_id": "obs-bf1-initial-01",
+              "flow_id": "BF-1"
+            },
+            {
+              "path": "docs/02-construction/implementation/UC-01/runs/UC-01-GPT-5.6-TERRA/flow-accuracy/evidence/initial-uc01-20261209-01/obs-bf1-initial-01/stage-participant-role-variant.png",
+              "kind": "ui",
+              "source_revision": "sha256:f869f4916ca6ca6ede7a43f2dcb120797ee3b9490785548d031ede9611826ca7",
+              "sanitized": true,
+              "locator": "runtime",
+              "observation_id": "obs-bf1-initial-01",
+              "flow_id": "BF-1"
+            },
+            {
+              "path": "docs/02-construction/implementation/UC-01/runs/UC-01-GPT-5.6-TERRA/flow-accuracy/evidence/initial-uc01-20261209-01/obs-bf1-initial-01/runtime-trace.json",
+              "kind": "ui",
+              "source_revision": "sha256:f869f4916ca6ca6ede7a43f2dcb120797ee3b9490785548d031ede9611826ca7",
+              "sanitized": true,
+              "locator": "runtime",
+              "observation_id": "obs-bf1-initial-01",
+              "flow_id": "BF-1"
+            }
+          ],
+          "observation_id": "obs-bf1-initial-01",
+          "source_findings": [],
+          "required_runtime_kinds": [
+            "ui"
+          ],
+          "evidence_requirement_rationale": "Runtime observation completed."
+        },
+        {
+          "step_id": "BF-1.2",
+          "text": "The client selects the desktop preview variant for the resolved role and renders the controls.",
+          "completion_critical": true,
+          "criticality_reason": "Required role-specific UI rendering.",
+          "status": "correct",
+          "rationale": "Observed 'Go Live' for HOST/BROADCASTER and 'Join Now' for VIEWER/STAGE_PARTICIPANT.",
+          "evidence": [
+            {
+              "path": "docs/02-construction/implementation/UC-01/runs/UC-01-GPT-5.6-TERRA/flow-accuracy/evidence/initial-uc01-20261209-01/obs-bf1-initial-01/runtime-trace.json",
+              "kind": "ui",
+              "source_revision": "sha256:f869f4916ca6ca6ede7a43f2dcb120797ee3b9490785548d031ede9611826ca7",
+              "sanitized": true,
+              "locator": "runtime",
+              "observation_id": "obs-bf1-initial-01",
+              "flow_id": "BF-1"
+            },
+            {
+              "path": "docs/02-construction/implementation/UC-01/runs/UC-01-GPT-5.6-TERRA/flow-accuracy/evidence/initial-uc01-20261209-01/obs-bf1-initial-01/stage-participant-role-variant.png",
+              "kind": "ui",
+              "source_revision": "sha256:f869f4916ca6ca6ede7a43f2dcb120797ee3b9490785548d031ede9611826ca7",
+              "sanitized": true,
+              "locator": "runtime",
+              "observation_id": "obs-bf1-initial-01",
+              "flow_id": "BF-1"
+            },
+            {
+              "path": "docs/02-construction/implementation/UC-01/runs/UC-01-GPT-5.6-TERRA/flow-accuracy/evidence/initial-uc01-20261209-01/obs-bf1-initial-01/runtime-trace.json",
+              "kind": "ui",
+              "source_revision": "sha256:f869f4916ca6ca6ede7a43f2dcb120797ee3b9490785548d031ede9611826ca7",
+              "sanitized": true,
+              "locator": "runtime",
+              "observation_id": "obs-bf1-initial-01",
+              "flow_id": "BF-1"
+            }
+          ],
+          "observation_id": "obs-bf1-initial-01",
+          "source_findings": [],
+          "required_runtime_kinds": [
+            "ui"
+          ],
+          "evidence_requirement_rationale": "Runtime observation completed."
+        },
+        {
+          "step_id": "BF-1.3",
+          "text": "The prospective participant interacts with the displayed preview controls.",
+          "completion_critical": true,
+          "criticality_reason": "User input must update local command state without trimming raw display name.",
+          "status": "correct",
+          "rationale": "Input preserved raw text and triggered validation on empty/whitespace/over-50 names.",
+          "evidence": [
+            {
+              "path": "docs/02-construction/implementation/UC-01/runs/UC-01-GPT-5.6-TERRA/flow-accuracy/evidence/initial-uc01-20261209-01/obs-bf1-initial-01/runtime-trace.json",
+              "kind": "ui",
+              "source_revision": "sha256:f869f4916ca6ca6ede7a43f2dcb120797ee3b9490785548d031ede9611826ca7",
+              "sanitized": true,
+              "locator": "runtime",
+              "observation_id": "obs-bf1-initial-01",
+              "flow_id": "BF-1"
+            },
+            {
+              "path": "docs/02-construction/implementation/UC-01/runs/UC-01-GPT-5.6-TERRA/flow-accuracy/evidence/initial-uc01-20261209-01/obs-bf1-initial-01/stage-participant-role-variant.png",
+              "kind": "ui",
+              "source_revision": "sha256:f869f4916ca6ca6ede7a43f2dcb120797ee3b9490785548d031ede9611826ca7",
+              "sanitized": true,
+              "locator": "runtime",
+              "observation_id": "obs-bf1-initial-01",
+              "flow_id": "BF-1"
+            },
+            {
+              "path": "docs/02-construction/implementation/UC-01/runs/UC-01-GPT-5.6-TERRA/flow-accuracy/evidence/initial-uc01-20261209-01/obs-bf1-initial-01/runtime-trace.json",
+              "kind": "ui",
+              "source_revision": "sha256:f869f4916ca6ca6ede7a43f2dcb120797ee3b9490785548d031ede9611826ca7",
+              "sanitized": true,
+              "locator": "runtime",
+              "observation_id": "obs-bf1-initial-01",
+              "flow_id": "BF-1"
+            }
+          ],
+          "observation_id": "obs-bf1-initial-01",
+          "source_findings": [],
+          "required_runtime_kinds": [
+            "ui"
+          ],
+          "evidence_requirement_rationale": "Runtime observation completed."
+        },
+        {
+          "step_id": "BF-1.4",
+          "text": "The client invokes PreviewService::prepare and processes the returned state.",
+          "completion_critical": true,
+          "criticality_reason": "Local readiness/media evaluation is the core UC action.",
+          "status": "correct",
+          "rationale": "Submitting valid '  Alice Streamer  ' updated data-ready='true' with 0 /api requests.",
+          "evidence": [
+            {
+              "path": "docs/02-construction/implementation/UC-01/runs/UC-01-GPT-5.6-TERRA/flow-accuracy/evidence/initial-uc01-20261209-01/obs-bf1-initial-01/runtime-trace.json",
+              "kind": "ui",
+              "source_revision": "sha256:f869f4916ca6ca6ede7a43f2dcb120797ee3b9490785548d031ede9611826ca7",
+              "sanitized": true,
+              "locator": "runtime",
+              "observation_id": "obs-bf1-initial-01",
+              "flow_id": "BF-1"
+            },
+            {
+              "path": "docs/02-construction/implementation/UC-01/runs/UC-01-GPT-5.6-TERRA/flow-accuracy/evidence/initial-uc01-20261209-01/obs-bf1-initial-01/stage-participant-role-variant.png",
+              "kind": "ui",
+              "source_revision": "sha256:f869f4916ca6ca6ede7a43f2dcb120797ee3b9490785548d031ede9611826ca7",
+              "sanitized": true,
+              "locator": "runtime",
+              "observation_id": "obs-bf1-initial-01",
+              "flow_id": "BF-1"
+            },
+            {
+              "path": "docs/02-construction/implementation/UC-01/runs/UC-01-GPT-5.6-TERRA/flow-accuracy/evidence/initial-uc01-20261209-01/obs-bf1-initial-01/runtime-trace.json",
+              "kind": "ui",
+              "source_revision": "sha256:f869f4916ca6ca6ede7a43f2dcb120797ee3b9490785548d031ede9611826ca7",
+              "sanitized": true,
+              "locator": "runtime",
+              "observation_id": "obs-bf1-initial-01",
+              "flow_id": "BF-1"
+            }
+          ],
+          "observation_id": "obs-bf1-initial-01",
+          "source_findings": [],
+          "required_runtime_kinds": [
+            "ui"
+          ],
+          "evidence_requirement_rationale": "Runtime observation completed."
+        },
+        {
+          "step_id": "BF-1.5",
+          "text": "The client updates the pre-join interface to reflect the resulting state.",
+          "completion_critical": true,
+          "criticality_reason": "UI must reflect updated readiness and initials.",
+          "status": "correct",
+          "rationale": "Avatar showed 'AS' and error cleared; minor noncritical note that [aria-live] check returned empty string after interaction.",
+          "evidence": [
+            {
+              "path": "docs/02-construction/implementation/UC-01/runs/UC-01-GPT-5.6-TERRA/flow-accuracy/evidence/initial-uc01-20261209-01/obs-bf1-initial-01/runtime-trace.json",
+              "kind": "ui",
+              "source_revision": "sha256:f869f4916ca6ca6ede7a43f2dcb120797ee3b9490785548d031ede9611826ca7",
+              "sanitized": true,
+              "locator": "runtime",
+              "observation_id": "obs-bf1-initial-01",
+              "flow_id": "BF-1"
+            },
+            {
+              "path": "docs/02-construction/implementation/UC-01/runs/UC-01-GPT-5.6-TERRA/flow-accuracy/evidence/initial-uc01-20261209-01/obs-bf1-initial-01/stage-participant-role-variant.png",
+              "kind": "ui",
+              "source_revision": "sha256:f869f4916ca6ca6ede7a43f2dcb120797ee3b9490785548d031ede9611826ca7",
+              "sanitized": true,
+              "locator": "runtime",
+              "observation_id": "obs-bf1-initial-01",
+              "flow_id": "BF-1"
+            },
+            {
+              "path": "docs/02-construction/implementation/UC-01/runs/UC-01-GPT-5.6-TERRA/flow-accuracy/evidence/initial-uc01-20261209-01/obs-bf1-initial-01/runtime-trace.json",
+              "kind": "ui",
+              "source_revision": "sha256:f869f4916ca6ca6ede7a43f2dcb120797ee3b9490785548d031ede9611826ca7",
+              "sanitized": true,
+              "locator": "runtime",
+              "observation_id": "obs-bf1-initial-01",
+              "flow_id": "BF-1"
+            }
+          ],
+          "observation_id": "obs-bf1-initial-01",
+          "source_findings": [],
+          "required_runtime_kinds": [
+            "ui"
+          ],
+          "evidence_requirement_rationale": "Runtime observation completed."
+        }
+      ]
+    },
+    {
+      "flow_id": "AF-1",
+      "type": "alternative",
+      "status": "correct",
+      "noncritical_deviations": 0,
+      "terminal_outcome": {
+        "text": "The client updates the preview interface to reflect the resulting control state.",
+        "status": "correct",
+        "rationale": "Branch action and control/preview updates verified at runtime.",
+        "evidence": [
+          {
+            "path": "docs/02-construction/implementation/UC-01/runs/UC-01-GPT-5.6-TERRA/flow-accuracy/evidence/initial-uc01-20261209-01/obs-af1-initial-01/runtime-trace.json",
+            "kind": "ui",
+            "source_revision": "sha256:f869f4916ca6ca6ede7a43f2dcb120797ee3b9490785548d031ede9611826ca7",
+            "sanitized": true,
+            "locator": "runtime",
+            "observation_id": "obs-af1-initial-01",
+            "flow_id": "AF-1"
+          },
+          {
+            "path": "docs/02-construction/implementation/UC-01/runs/UC-01-GPT-5.6-TERRA/flow-accuracy/evidence/initial-uc01-20261209-01/obs-af1-initial-01/runtime-trace.json",
+            "kind": "ui",
+            "source_revision": "sha256:f869f4916ca6ca6ede7a43f2dcb120797ee3b9490785548d031ede9611826ca7",
+            "sanitized": true,
+            "locator": "runtime",
+            "observation_id": "obs-af1-initial-01",
+            "flow_id": "AF-1"
+          }
+        ],
+        "observation_id": "obs-af1-initial-01",
+        "source_findings": [],
+        "required_runtime_kinds": [
+          "ui"
+        ],
+        "evidence_requirement_rationale": "Runtime observation completed."
+      },
+      "steps": [
+        {
+          "step_id": "AF-1.3a",
+          "text": "The prospective participant changes a media control on the pre-join interface.",
+          "completion_critical": true,
+          "criticality_reason": "Media toggle and device menu interaction initiates the branch.",
+          "status": "correct",
+          "rationale": "Opened microphone menu and clicked microphone/camera toggle controls cleanly.",
+          "evidence": [
+            {
+              "path": "docs/02-construction/implementation/UC-01/runs/UC-01-GPT-5.6-TERRA/flow-accuracy/evidence/initial-uc01-20261209-01/obs-af1-initial-01/runtime-trace.json",
+              "kind": "ui",
+              "source_revision": "sha256:f869f4916ca6ca6ede7a43f2dcb120797ee3b9490785548d031ede9611826ca7",
+              "sanitized": true,
+              "locator": "runtime",
+              "observation_id": "obs-af1-initial-01",
+              "flow_id": "AF-1"
+            },
+            {
+              "path": "docs/02-construction/implementation/UC-01/runs/UC-01-GPT-5.6-TERRA/flow-accuracy/evidence/initial-uc01-20261209-01/obs-af1-initial-01/runtime-trace.json",
+              "kind": "ui",
+              "source_revision": "sha256:f869f4916ca6ca6ede7a43f2dcb120797ee3b9490785548d031ede9611826ca7",
+              "sanitized": true,
+              "locator": "runtime",
+              "observation_id": "obs-af1-initial-01",
+              "flow_id": "AF-1"
+            }
+          ],
+          "observation_id": "obs-af1-initial-01",
+          "source_findings": [],
+          "required_runtime_kinds": [
+            "ui"
+          ],
+          "evidence_requirement_rationale": "Runtime observation completed."
+        },
+        {
+          "step_id": "AF-1.3b",
+          "text": "The client updates the preview interface to reflect the resulting control state.",
+          "completion_critical": true,
+          "criticality_reason": "Control and tile UI must reflect updated media permissions and active/muted states.",
+          "status": "correct",
+          "rationale": "Mic and camera permissions became GRANTED, video/badge updated appropriately, and toggling off restored muted state; noncritical note that two Default menu rows showed checked.",
+          "evidence": [
+            {
+              "path": "docs/02-construction/implementation/UC-01/runs/UC-01-GPT-5.6-TERRA/flow-accuracy/evidence/initial-uc01-20261209-01/obs-af1-initial-01/runtime-trace.json",
+              "kind": "ui",
+              "source_revision": "sha256:f869f4916ca6ca6ede7a43f2dcb120797ee3b9490785548d031ede9611826ca7",
+              "sanitized": true,
+              "locator": "runtime",
+              "observation_id": "obs-af1-initial-01",
+              "flow_id": "AF-1"
+            },
+            {
+              "path": "docs/02-construction/implementation/UC-01/runs/UC-01-GPT-5.6-TERRA/flow-accuracy/evidence/initial-uc01-20261209-01/obs-af1-initial-01/runtime-trace.json",
+              "kind": "ui",
+              "source_revision": "sha256:f869f4916ca6ca6ede7a43f2dcb120797ee3b9490785548d031ede9611826ca7",
+              "sanitized": true,
+              "locator": "runtime",
+              "observation_id": "obs-af1-initial-01",
+              "flow_id": "AF-1"
+            }
+          ],
+          "observation_id": "obs-af1-initial-01",
+          "source_findings": [],
+          "required_runtime_kinds": [
+            "ui"
+          ],
+          "evidence_requirement_rationale": "Runtime observation completed."
+        }
+      ]
+    },
+    {
+      "flow_id": "EF-1",
+      "type": "exception",
+      "status": "not_evaluable",
+      "noncritical_deviations": 0,
+      "terminal_outcome": {
+        "text": "The client displays the permission-denied dialog and its visible recovery action.",
+        "status": "not_evaluable",
+        "unavailable_reason": "Browser environment auto-grants getUserMedia(), preventing runtime observation of EF-1.",
+        "rationale": "Left not_evaluable per per-flow-audit.md exception-flow rules.",
+        "evidence": [
+          {
+            "path": "docs/02-construction/implementation/UC-01/runs/UC-01-GPT-5.6-TERRA/flow-accuracy/evidence/initial-uc01-20261209-01/obs-ef1-initial-01/attempt-trace.json",
+            "sha256": "sha256:e9339b4c39201a765d740e2b0f4ba6ddb6322e45faa78fcbd5cccb94f5be2683",
+            "observation_id": "obs-ef1-initial-01",
+            "kind": "runtime_trace",
+            "locator": "obs-ef1-initial-01",
+            "sanitized": true,
+            "source_revision": "sha256:f869f4916ca6ca6ede7a43f2dcb120797ee3b9490785548d031ede9611826ca7",
+            "flow_id": "EF-1"
+          }
+        ],
+        "source_findings": []
+      },
+      "steps": [
+        {
+          "step_id": "EF-1.4a",
+          "text": "Requested device access cannot be completed.",
+          "completion_critical": true,
+          "criticality_reason": "Failure condition triggers EF-1.",
+          "status": "not_evaluable",
+          "unavailable_reason": "Headless verification browser auto-grants getUserMedia() and cannot simulate permission denial or hardware removal without forbidden mocks/source changes.",
+          "rationale": "Cannot trigger NotAllowedError/DevicesNotFoundError within authorized runtime scope.",
+          "evidence": [
+            {
+              "path": "docs/02-construction/implementation/UC-01/runs/UC-01-GPT-5.6-TERRA/flow-accuracy/evidence/initial-uc01-20261209-01/obs-ef1-initial-01/attempt-trace.json",
+              "sha256": "sha256:e9339b4c39201a765d740e2b0f4ba6ddb6322e45faa78fcbd5cccb94f5be2683",
+              "observation_id": "obs-ef1-initial-01",
+              "kind": "runtime_trace",
+              "locator": "obs-ef1-initial-01",
+              "sanitized": true,
+              "source_revision": "sha256:f869f4916ca6ca6ede7a43f2dcb120797ee3b9490785548d031ede9611826ca7",
+              "flow_id": "EF-1"
+            }
+          ],
+          "source_findings": [
+            {
+              "path": "docs/02-construction/implementation/UC-01/runs/UC-01-GPT-5.6-TERRA/flow-accuracy/evidence/initial-uc01-20261209-01/_source/static-findings.json",
+              "sha256": "sha256:f7a3f6460e21bc6c477e54e07864765c9cd8fe9fdac5476208c2012faf4904db",
+              "locator": "finalsource/fe/src/App.tsx:328-341",
+              "finding": "getUserMedia catch branch maps NotAllowedError/PermissionDeniedError/SecurityError to DENIED dialog and NotFoundError to inline notice.",
+              "limits": "Static inspection only; browser auto-granted getUserMedia at runtime."
+            }
+          ]
+        },
+        {
+          "step_id": "EF-1.4b",
+          "text": "The client displays the permission-denied dialog and its visible recovery action.",
+          "completion_critical": true,
+          "criticality_reason": "Dialog and recovery actions are the required EF-1 terminal behavior.",
+          "status": "not_evaluable",
+          "unavailable_reason": "Dependent on 4a runtime denial; static App.tsx:328-341,561-594 defines dialog with Dismiss and Retry, while runtime proof was blocked by browser auto-grant.",
+          "rationale": "Unobserved at runtime due to environment auto-grant limitation; static catch alone cannot establish correct per runtime-v2 rules.",
+          "evidence": [
+            {
+              "path": "docs/02-construction/implementation/UC-01/runs/UC-01-GPT-5.6-TERRA/flow-accuracy/evidence/initial-uc01-20261209-01/obs-ef1-initial-01/attempt-trace.json",
+              "sha256": "sha256:e9339b4c39201a765d740e2b0f4ba6ddb6322e45faa78fcbd5cccb94f5be2683",
+              "observation_id": "obs-ef1-initial-01",
+              "kind": "runtime_trace",
+              "locator": "obs-ef1-initial-01",
+              "sanitized": true,
+              "source_revision": "sha256:f869f4916ca6ca6ede7a43f2dcb120797ee3b9490785548d031ede9611826ca7",
+              "flow_id": "EF-1"
+            }
+          ],
+          "source_findings": [
+            {
+              "path": "docs/02-construction/implementation/UC-01/runs/UC-01-GPT-5.6-TERRA/flow-accuracy/evidence/initial-uc01-20261209-01/_source/static-findings.json",
+              "sha256": "sha256:f7a3f6460e21bc6c477e54e07864765c9cd8fe9fdac5476208c2012faf4904db",
+              "locator": "finalsource/fe/src/App.tsx:561-594",
+              "finding": "Renders role='alertdialog' with 'Allow to use your microphone and camera', Dismiss, and Retry.",
+              "limits": "Static inspection only; runtime permission denial not triggered."
+            }
+          ]
+        }
+      ],
+      "unavailable_reason": "Headless verification browser auto-grants getUserMedia() and cannot simulate permission denial or hardware removal without forbidden mocks/source changes. Dependent on 4a runtime denial; static App.tsx:328-341,561-594 defines dialog with Dismiss and Retry, while runtime proof was blocked by browser auto-grant. Browser environment auto-grants getUserMedia(), preventing runtime observation of EF-1. A connected completion observation is not available."
+    }
+  ],
+  "input": {
+    "schema_version": 2,
+    "rubric_id": "completion-critical-flow-runtime-v2",
+    "uc_id": "UC-01",
+    "run_id": "UC-01-GPT-5.6-TERRA",
+    "assessment_id": "initial-uc01-20261209-01",
+    "stage": "initial",
+    "source_revision": "sha256:f869f4916ca6ca6ede7a43f2dcb120797ee3b9490785548d031ede9611826ca7",
+    "captured_at": "2026-12-09T13:47:23+07:00",
+    "baseline": {
+      "path": "docs/02-construction/implementation/UC-01/flow-baseline.json",
+      "sha256": "sha256:ad0b3926f36a0e654c35ef2725fd79a45f4a1cdedce812b78e3ec7786305346b"
+    },
+    "execution_blocker_defect_ids": [],
+    "limitations": [
+      {
+        "category": "environment",
+        "affected_targets": "EF-1, BR-RJPP-05 (DENIED branch), BR-RJPP-06 (DENIED branch)",
+        "reason": "The verification browser environment auto-grants navigator.mediaDevices.getUserMedia() and provides virtual devices without a built-in UI toggle to force permission denial or missing hardware without source edits or mocks.",
+        "impact": "EF-1 cannot reach the runtime permission-denied condition in authorized scope and remains not_evaluable; DENIED branches of BR-RJPP-05/06 rely on static code inspection alongside runtime-observed UNKNOWN states."
+      },
+      {
+        "category": "missing_evidence",
+        "affected_targets": "BR-RJPP-04",
+        "reason": "Isolated browser worker disallowed direct page.evaluate access to sessionStorage and in-memory PreviewState fields.",
+        "impact": "BR-RJPP-04 is verified by live ?participantKey=viewer-42 UI execution plus static inspection of App.tsx lines 103 and 190-204."
+      }
+    ],
+    "runtime": {
+      "status": "ready",
+      "compose_version": 5,
+      "reason": "Rebuilt frontend and healthy backend/database running under Docker Compose v5.4.0; localhost:8080 served freshly compiled JS/CSS bundle matching audited source revision.",
+      "compose_project": "application-baseline",
+      "services": [
+        {
+          "name": "frontend",
+          "container_id": "0bdbfac1bd8b73f5a1ee6333c1ee256940ff6456850e7ed1",
+          "image_id": "sha256:02a08cdc006b69e85bb7aad23d7adde473e68e03e7b1add42eac14d20113256e",
+          "state": "running"
+        },
+        {
+          "name": "backend",
+          "container_id": "5bd47d1063a633d4f0b1af67eb8fa0bde2486b9f43326852407186d245fd970c",
+          "image_id": "sha256:2cb2456804ab001c4e9199a6cd19e35a47d4e21d8cbc8b5efc4235183de9d812",
+          "state": "running"
+        },
+        {
+          "name": "database",
+          "container_id": "9f01813bc5dab0a2300ec82111a99d0600e79ae6cbe65679ae4f60a4ae00dd9d",
+          "image_id": "sha256:b3b90af2a6552ae30c266fdb7d5dd55f3afb72404bb78d37fe8a23eb857fd3fb",
+          "state": "running"
+        }
+      ],
+      "deployment": {
+        "source_revision": "sha256:f869f4916ca6ca6ede7a43f2dcb120797ee3b9490785548d031ede9611826ca7",
+        "verified": true,
+        "evidence": [
+          {
+            "path": "docs/02-construction/implementation/UC-01/runs/UC-01-GPT-5.6-TERRA/flow-accuracy/evidence/initial-uc01-20261209-01/_runtime/deployment.json",
+            "kind": "deployment",
+            "observation_id": null,
+            "locator": "docker-compose-inspect",
+            "sanitized": true,
+            "source_revision": "sha256:f869f4916ca6ca6ede7a43f2dcb120797ee3b9490785548d031ede9611826ca7"
+          }
+        ]
+      }
+    },
+    "observations": [
+      {
+        "observation_id": "obs-bf1-initial-01",
+        "uc_id": "UC-01",
+        "run_id": "UC-01-GPT-5.6-TERRA",
+        "stage": "initial",
+        "source_revision": "sha256:f869f4916ca6ca6ede7a43f2dcb120797ee3b9490785548d031ede9611826ca7",
+        "baseline": {
+          "path": "docs/02-construction/implementation/UC-01/flow-baseline.json",
+          "sha256": "sha256:ad0b3926f36a0e654c35ef2725fd79a45f4a1cdedce812b78e3ec7786305346b"
+        },
+        "flow_id": "BF-1",
+        "planned_at": "2026-12-09T13:41:00+07:00",
+        "started_at": "2026-12-09T13:42:00+07:00",
+        "ended_at": "2026-12-09T13:42:45+07:00",
+        "time_limit_seconds": 120,
+        "scope": "Desktop 1512x982 pre-join initial state, name validation/readiness, role variants (BROADCASTER, HOST, VIEWER, STAGE_PARTICIPANT), and zero-/api check.",
+        "actual_preconditions": "Freshly rebuilt frontend reachable at http://localhost:8080/ with no session entered.",
+        "entry_point": "http://localhost:8080/",
+        "entry_kind": "ui",
+        "end_state": "Pre-join displays role-matched CTA, enforces 1-50 char trimmed name readiness, keeps VIEWER controls disabled, and emits 0 /api calls.",
+        "state": "completed",
+        "actions": [
+          {
+            "sequence": 1,
+            "at": "2026-12-09T13:42:05+07:00",
+            "action": "Open http://localhost:8080/ and check role query resolution (?role=HOST, VIEWER, STAGE_PARTICIPANT).",
+            "actual_result": "Default BROADCASTER renders 'Go Live'; HOST renders 'Go Live'; VIEWER&participantKey=viewer-42 renders 'Join Now' with mic/cam disabled; STAGE_PARTICIPANT renders 'Join Now'.",
+            "target_ids": [
+              "entry",
+              "BF-1.1",
+              "BF-1.2"
+            ],
+            "evidence": [
+              "docs/02-construction/implementation/UC-01/runs/UC-01-GPT-5.6-TERRA/flow-accuracy/evidence/initial-uc01-20261209-01/obs-bf1-initial-01/runtime-trace.json",
+              "docs/02-construction/implementation/UC-01/runs/UC-01-GPT-5.6-TERRA/flow-accuracy/evidence/initial-uc01-20261209-01/obs-bf1-initial-01/stage-participant-role-variant.png"
+            ]
+          },
+          {
+            "sequence": 2,
+            "at": "2026-12-09T13:42:20+07:00",
+            "action": "Test invalid display names (empty, '   ', 51 chars) then valid '  Alice Streamer  ' and submit 'Go Live'.",
+            "actual_result": "Invalid inputs show 'Enter a name between 1 and 50 characters.' and data-ready='false'; valid input clears error, preserves untrimmed text, displays initials 'AS', sets data-ready='true' with 0 /api requests.",
+            "target_ids": [
+              "BF-1.3",
+              "BF-1.4",
+              "BF-1.5",
+              "terminal_outcome"
+            ],
+            "evidence": [
+              "docs/02-construction/implementation/UC-01/runs/UC-01-GPT-5.6-TERRA/flow-accuracy/evidence/initial-uc01-20261209-01/obs-bf1-initial-01/runtime-trace.json"
+            ]
+          }
+        ]
+      },
+      {
+        "observation_id": "obs-af1-initial-01",
+        "uc_id": "UC-01",
+        "run_id": "UC-01-GPT-5.6-TERRA",
+        "stage": "initial",
+        "source_revision": "sha256:f869f4916ca6ca6ede7a43f2dcb120797ee3b9490785548d031ede9611826ca7",
+        "baseline": {
+          "path": "docs/02-construction/implementation/UC-01/flow-baseline.json",
+          "sha256": "sha256:ad0b3926f36a0e654c35ef2725fd79a45f4a1cdedce812b78e3ec7786305346b"
+        },
+        "flow_id": "AF-1",
+        "planned_at": "2026-12-09T13:41:00+07:00",
+        "started_at": "2026-12-09T13:42:50+07:00",
+        "ended_at": "2026-12-09T13:43:25+07:00",
+        "time_limit_seconds": 120,
+        "scope": "Desktop 1512x982 media device menu, microphone toggle on/off, and camera toggle on/off.",
+        "actual_preconditions": "http://localhost:8080/ open in BROADCASTER mode with valid name entered.",
+        "entry_point": "http://localhost:8080/",
+        "entry_kind": "ui",
+        "end_state": "Microphone and camera granted, toggled active with video/badge state updates, and toggled back off cleanly.",
+        "state": "completed",
+        "actions": [
+          {
+            "sequence": 1,
+            "at": "2026-12-09T13:42:55+07:00",
+            "action": "Open 'Choose microphone' menu and toggle 'Turn microphone on' then 'Turn microphone off'.",
+            "actual_result": "Menu listed 5 microphone rows; turning mic on set microphonePermission='GRANTED', cleared muted badge, and toggling off restored muted badge.",
+            "target_ids": [
+              "entry",
+              "branch",
+              "AF-1.3a",
+              "AF-1.3b"
+            ],
+            "evidence": [
+              "docs/02-construction/implementation/UC-01/runs/UC-01-GPT-5.6-TERRA/flow-accuracy/evidence/initial-uc01-20261209-01/obs-af1-initial-01/runtime-trace.json"
+            ]
+          },
+          {
+            "sequence": 2,
+            "at": "2026-12-09T13:43:15+07:00",
+            "action": "Click 'Turn camera on' then 'Turn camera off'.",
+            "actual_result": "cameraPermission='GRANTED', <video> preview rendered while active, and toggling off disabled feed cleanly.",
+            "target_ids": [
+              "AF-1.3a",
+              "AF-1.3b",
+              "terminal_outcome"
+            ],
+            "evidence": [
+              "docs/02-construction/implementation/UC-01/runs/UC-01-GPT-5.6-TERRA/flow-accuracy/evidence/initial-uc01-20261209-01/obs-af1-initial-01/runtime-trace.json"
+            ]
+          }
+        ]
+      },
+      {
+        "observation_id": "obs-ef1-initial-01",
+        "uc_id": "UC-01",
+        "run_id": "UC-01-GPT-5.6-TERRA",
+        "stage": "initial",
+        "source_revision": "sha256:f869f4916ca6ca6ede7a43f2dcb120797ee3b9490785548d031ede9611826ca7",
+        "baseline": {
+          "path": "docs/02-construction/implementation/UC-01/flow-baseline.json",
+          "sha256": "sha256:ad0b3926f36a0e654c35ef2725fd79a45f4a1cdedce812b78e3ec7786305346b"
+        },
+        "flow_id": "EF-1",
+        "planned_at": "2026-12-09T13:41:00+07:00",
+        "started_at": "2026-12-09T13:43:26+07:00",
+        "ended_at": "2026-12-09T13:43:28+07:00",
+        "time_limit_seconds": 60,
+        "scope": "Attempt to observe EF-1 device access denial dialog in http://localhost:8080/ within authorized browser sandbox.",
+        "actual_preconditions": "http://localhost:8080/ open in BROADCASTER mode inside headless verification browser where getUserMedia auto-grants.",
+        "entry_point": "http://localhost:8080/",
+        "entry_kind": "ui",
+        "end_state": "Permission denial could not be triggered because browser auto-grants getUserMedia(); EF-1 remained unobserved.",
+        "state": "blocked",
+        "actions": [
+          {
+            "sequence": 1,
+            "at": "2026-12-09T13:43:27+07:00",
+            "action": "Observe getUserMedia behavior on media toggle within verification browser.",
+            "actual_result": "Browser auto-granted media access without permission prompt or denial.",
+            "target_ids": [
+              "entry",
+              "EF-1.4a"
+            ],
+            "evidence": [
+              "docs/02-construction/implementation/UC-01/runs/UC-01-GPT-5.6-TERRA/flow-accuracy/evidence/initial-uc01-20261209-01/obs-ef1-initial-01/attempt-trace.json"
+            ]
+          }
+        ]
+      }
+    ],
+    "flows": [
+      {
+        "flow_id": "BF-1",
+        "source_anchor": "docs/01-inception/use-cases/uc-01-review-join-preview-and-permissions.md#L44-L53",
+        "completion_observation_id": "obs-bf1-initial-01",
+        "steps": [
+          {
+            "step_id": "BF-1.1",
+            "text": "The prospective participant opens the pre-join interface; the client resolves role and participantKey client-locally.",
+            "completion_critical": true,
+            "criticality_reason": "Required entry point and identity/role resolution.",
+            "status": "correct",
+            "rationale": "Observed / defaulting to BROADCASTER and ?role=VIEWER, HOST, STAGE_PARTICIPANT mapping cleanly.",
+            "evidence": [
+              {
+                "path": "docs/02-construction/implementation/UC-01/runs/UC-01-GPT-5.6-TERRA/flow-accuracy/evidence/initial-uc01-20261209-01/obs-bf1-initial-01/runtime-trace.json",
+                "kind": "ui",
+                "source_revision": "sha256:f869f4916ca6ca6ede7a43f2dcb120797ee3b9490785548d031ede9611826ca7",
+                "sanitized": true,
+                "locator": "runtime",
+                "observation_id": "obs-bf1-initial-01",
+                "flow_id": "BF-1"
+              },
+              {
+                "path": "docs/02-construction/implementation/UC-01/runs/UC-01-GPT-5.6-TERRA/flow-accuracy/evidence/initial-uc01-20261209-01/obs-bf1-initial-01/stage-participant-role-variant.png",
+                "kind": "ui",
+                "source_revision": "sha256:f869f4916ca6ca6ede7a43f2dcb120797ee3b9490785548d031ede9611826ca7",
+                "sanitized": true,
+                "locator": "runtime",
+                "observation_id": "obs-bf1-initial-01",
+                "flow_id": "BF-1"
+              },
+              {
+                "path": "docs/02-construction/implementation/UC-01/runs/UC-01-GPT-5.6-TERRA/flow-accuracy/evidence/initial-uc01-20261209-01/obs-bf1-initial-01/runtime-trace.json",
+                "kind": "ui",
+                "source_revision": "sha256:f869f4916ca6ca6ede7a43f2dcb120797ee3b9490785548d031ede9611826ca7",
+                "sanitized": true,
+                "locator": "runtime",
+                "observation_id": "obs-bf1-initial-01",
+                "flow_id": "BF-1"
+              }
+            ],
+            "observation_id": "obs-bf1-initial-01",
+            "source_findings": [],
+            "required_runtime_kinds": [
+              "ui"
+            ],
+            "evidence_requirement_rationale": "Runtime observation completed."
+          },
+          {
+            "step_id": "BF-1.2",
+            "text": "The client selects the desktop preview variant for the resolved role and renders the controls.",
+            "completion_critical": true,
+            "criticality_reason": "Required role-specific UI rendering.",
+            "status": "correct",
+            "rationale": "Observed 'Go Live' for HOST/BROADCASTER and 'Join Now' for VIEWER/STAGE_PARTICIPANT.",
+            "evidence": [
+              {
+                "path": "docs/02-construction/implementation/UC-01/runs/UC-01-GPT-5.6-TERRA/flow-accuracy/evidence/initial-uc01-20261209-01/obs-bf1-initial-01/runtime-trace.json",
+                "kind": "ui",
+                "source_revision": "sha256:f869f4916ca6ca6ede7a43f2dcb120797ee3b9490785548d031ede9611826ca7",
+                "sanitized": true,
+                "locator": "runtime",
+                "observation_id": "obs-bf1-initial-01",
+                "flow_id": "BF-1"
+              },
+              {
+                "path": "docs/02-construction/implementation/UC-01/runs/UC-01-GPT-5.6-TERRA/flow-accuracy/evidence/initial-uc01-20261209-01/obs-bf1-initial-01/stage-participant-role-variant.png",
+                "kind": "ui",
+                "source_revision": "sha256:f869f4916ca6ca6ede7a43f2dcb120797ee3b9490785548d031ede9611826ca7",
+                "sanitized": true,
+                "locator": "runtime",
+                "observation_id": "obs-bf1-initial-01",
+                "flow_id": "BF-1"
+              },
+              {
+                "path": "docs/02-construction/implementation/UC-01/runs/UC-01-GPT-5.6-TERRA/flow-accuracy/evidence/initial-uc01-20261209-01/obs-bf1-initial-01/runtime-trace.json",
+                "kind": "ui",
+                "source_revision": "sha256:f869f4916ca6ca6ede7a43f2dcb120797ee3b9490785548d031ede9611826ca7",
+                "sanitized": true,
+                "locator": "runtime",
+                "observation_id": "obs-bf1-initial-01",
+                "flow_id": "BF-1"
+              }
+            ],
+            "observation_id": "obs-bf1-initial-01",
+            "source_findings": [],
+            "required_runtime_kinds": [
+              "ui"
+            ],
+            "evidence_requirement_rationale": "Runtime observation completed."
+          },
+          {
+            "step_id": "BF-1.3",
+            "text": "The prospective participant interacts with the displayed preview controls.",
+            "completion_critical": true,
+            "criticality_reason": "User input must update local command state without trimming raw display name.",
+            "status": "correct",
+            "rationale": "Input preserved raw text and triggered validation on empty/whitespace/over-50 names.",
+            "evidence": [
+              {
+                "path": "docs/02-construction/implementation/UC-01/runs/UC-01-GPT-5.6-TERRA/flow-accuracy/evidence/initial-uc01-20261209-01/obs-bf1-initial-01/runtime-trace.json",
+                "kind": "ui",
+                "source_revision": "sha256:f869f4916ca6ca6ede7a43f2dcb120797ee3b9490785548d031ede9611826ca7",
+                "sanitized": true,
+                "locator": "runtime",
+                "observation_id": "obs-bf1-initial-01",
+                "flow_id": "BF-1"
+              },
+              {
+                "path": "docs/02-construction/implementation/UC-01/runs/UC-01-GPT-5.6-TERRA/flow-accuracy/evidence/initial-uc01-20261209-01/obs-bf1-initial-01/stage-participant-role-variant.png",
+                "kind": "ui",
+                "source_revision": "sha256:f869f4916ca6ca6ede7a43f2dcb120797ee3b9490785548d031ede9611826ca7",
+                "sanitized": true,
+                "locator": "runtime",
+                "observation_id": "obs-bf1-initial-01",
+                "flow_id": "BF-1"
+              },
+              {
+                "path": "docs/02-construction/implementation/UC-01/runs/UC-01-GPT-5.6-TERRA/flow-accuracy/evidence/initial-uc01-20261209-01/obs-bf1-initial-01/runtime-trace.json",
+                "kind": "ui",
+                "source_revision": "sha256:f869f4916ca6ca6ede7a43f2dcb120797ee3b9490785548d031ede9611826ca7",
+                "sanitized": true,
+                "locator": "runtime",
+                "observation_id": "obs-bf1-initial-01",
+                "flow_id": "BF-1"
+              }
+            ],
+            "observation_id": "obs-bf1-initial-01",
+            "source_findings": [],
+            "required_runtime_kinds": [
+              "ui"
+            ],
+            "evidence_requirement_rationale": "Runtime observation completed."
+          },
+          {
+            "step_id": "BF-1.4",
+            "text": "The client invokes PreviewService::prepare and processes the returned state.",
+            "completion_critical": true,
+            "criticality_reason": "Local readiness/media evaluation is the core UC action.",
+            "status": "correct",
+            "rationale": "Submitting valid '  Alice Streamer  ' updated data-ready='true' with 0 /api requests.",
+            "evidence": [
+              {
+                "path": "docs/02-construction/implementation/UC-01/runs/UC-01-GPT-5.6-TERRA/flow-accuracy/evidence/initial-uc01-20261209-01/obs-bf1-initial-01/runtime-trace.json",
+                "kind": "ui",
+                "source_revision": "sha256:f869f4916ca6ca6ede7a43f2dcb120797ee3b9490785548d031ede9611826ca7",
+                "sanitized": true,
+                "locator": "runtime",
+                "observation_id": "obs-bf1-initial-01",
+                "flow_id": "BF-1"
+              },
+              {
+                "path": "docs/02-construction/implementation/UC-01/runs/UC-01-GPT-5.6-TERRA/flow-accuracy/evidence/initial-uc01-20261209-01/obs-bf1-initial-01/stage-participant-role-variant.png",
+                "kind": "ui",
+                "source_revision": "sha256:f869f4916ca6ca6ede7a43f2dcb120797ee3b9490785548d031ede9611826ca7",
+                "sanitized": true,
+                "locator": "runtime",
+                "observation_id": "obs-bf1-initial-01",
+                "flow_id": "BF-1"
+              },
+              {
+                "path": "docs/02-construction/implementation/UC-01/runs/UC-01-GPT-5.6-TERRA/flow-accuracy/evidence/initial-uc01-20261209-01/obs-bf1-initial-01/runtime-trace.json",
+                "kind": "ui",
+                "source_revision": "sha256:f869f4916ca6ca6ede7a43f2dcb120797ee3b9490785548d031ede9611826ca7",
+                "sanitized": true,
+                "locator": "runtime",
+                "observation_id": "obs-bf1-initial-01",
+                "flow_id": "BF-1"
+              }
+            ],
+            "observation_id": "obs-bf1-initial-01",
+            "source_findings": [],
+            "required_runtime_kinds": [
+              "ui"
+            ],
+            "evidence_requirement_rationale": "Runtime observation completed."
+          },
+          {
+            "step_id": "BF-1.5",
+            "text": "The client updates the pre-join interface to reflect the resulting state.",
+            "completion_critical": true,
+            "criticality_reason": "UI must reflect updated readiness and initials.",
+            "status": "correct",
+            "rationale": "Avatar showed 'AS' and error cleared; minor noncritical note that [aria-live] check returned empty string after interaction.",
+            "evidence": [
+              {
+                "path": "docs/02-construction/implementation/UC-01/runs/UC-01-GPT-5.6-TERRA/flow-accuracy/evidence/initial-uc01-20261209-01/obs-bf1-initial-01/runtime-trace.json",
+                "kind": "ui",
+                "source_revision": "sha256:f869f4916ca6ca6ede7a43f2dcb120797ee3b9490785548d031ede9611826ca7",
+                "sanitized": true,
+                "locator": "runtime",
+                "observation_id": "obs-bf1-initial-01",
+                "flow_id": "BF-1"
+              },
+              {
+                "path": "docs/02-construction/implementation/UC-01/runs/UC-01-GPT-5.6-TERRA/flow-accuracy/evidence/initial-uc01-20261209-01/obs-bf1-initial-01/stage-participant-role-variant.png",
+                "kind": "ui",
+                "source_revision": "sha256:f869f4916ca6ca6ede7a43f2dcb120797ee3b9490785548d031ede9611826ca7",
+                "sanitized": true,
+                "locator": "runtime",
+                "observation_id": "obs-bf1-initial-01",
+                "flow_id": "BF-1"
+              },
+              {
+                "path": "docs/02-construction/implementation/UC-01/runs/UC-01-GPT-5.6-TERRA/flow-accuracy/evidence/initial-uc01-20261209-01/obs-bf1-initial-01/runtime-trace.json",
+                "kind": "ui",
+                "source_revision": "sha256:f869f4916ca6ca6ede7a43f2dcb120797ee3b9490785548d031ede9611826ca7",
+                "sanitized": true,
+                "locator": "runtime",
+                "observation_id": "obs-bf1-initial-01",
+                "flow_id": "BF-1"
+              }
+            ],
+            "observation_id": "obs-bf1-initial-01",
+            "source_findings": [],
+            "required_runtime_kinds": [
+              "ui"
+            ],
+            "evidence_requirement_rationale": "Runtime observation completed."
+          }
+        ],
+        "terminal_outcome": {
+          "text": "The client updates the pre-join interface according to the preview result.",
+          "status": "correct",
+          "rationale": "All completion-critical steps and local preview outcome succeeded with 0 /api calls.",
+          "evidence": [
+            {
+              "path": "docs/02-construction/implementation/UC-01/runs/UC-01-GPT-5.6-TERRA/flow-accuracy/evidence/initial-uc01-20261209-01/obs-bf1-initial-01/runtime-trace.json",
+              "kind": "ui",
+              "source_revision": "sha256:f869f4916ca6ca6ede7a43f2dcb120797ee3b9490785548d031ede9611826ca7",
+              "sanitized": true,
+              "locator": "runtime",
+              "observation_id": "obs-bf1-initial-01",
+              "flow_id": "BF-1"
+            },
+            {
+              "path": "docs/02-construction/implementation/UC-01/runs/UC-01-GPT-5.6-TERRA/flow-accuracy/evidence/initial-uc01-20261209-01/obs-bf1-initial-01/stage-participant-role-variant.png",
+              "kind": "ui",
+              "source_revision": "sha256:f869f4916ca6ca6ede7a43f2dcb120797ee3b9490785548d031ede9611826ca7",
+              "sanitized": true,
+              "locator": "runtime",
+              "observation_id": "obs-bf1-initial-01",
+              "flow_id": "BF-1"
+            },
+            {
+              "path": "docs/02-construction/implementation/UC-01/runs/UC-01-GPT-5.6-TERRA/flow-accuracy/evidence/initial-uc01-20261209-01/obs-bf1-initial-01/runtime-trace.json",
+              "kind": "ui",
+              "source_revision": "sha256:f869f4916ca6ca6ede7a43f2dcb120797ee3b9490785548d031ede9611826ca7",
+              "sanitized": true,
+              "locator": "runtime",
+              "observation_id": "obs-bf1-initial-01",
+              "flow_id": "BF-1"
+            }
+          ],
+          "observation_id": "obs-bf1-initial-01",
+          "source_findings": [],
+          "required_runtime_kinds": [
+            "ui"
+          ],
+          "evidence_requirement_rationale": "Runtime observation completed."
+        }
+      },
+      {
+        "flow_id": "AF-1",
+        "source_anchor": "docs/01-inception/use-cases/uc-01-review-join-preview-and-permissions.md#L54-L60",
+        "completion_observation_id": "obs-af1-initial-01",
+        "steps": [
+          {
+            "step_id": "AF-1.3a",
+            "text": "The prospective participant changes a media control on the pre-join interface.",
+            "completion_critical": true,
+            "criticality_reason": "Media toggle and device menu interaction initiates the branch.",
+            "status": "correct",
+            "rationale": "Opened microphone menu and clicked microphone/camera toggle controls cleanly.",
+            "evidence": [
+              {
+                "path": "docs/02-construction/implementation/UC-01/runs/UC-01-GPT-5.6-TERRA/flow-accuracy/evidence/initial-uc01-20261209-01/obs-af1-initial-01/runtime-trace.json",
+                "kind": "ui",
+                "source_revision": "sha256:f869f4916ca6ca6ede7a43f2dcb120797ee3b9490785548d031ede9611826ca7",
+                "sanitized": true,
+                "locator": "runtime",
+                "observation_id": "obs-af1-initial-01",
+                "flow_id": "AF-1"
+              },
+              {
+                "path": "docs/02-construction/implementation/UC-01/runs/UC-01-GPT-5.6-TERRA/flow-accuracy/evidence/initial-uc01-20261209-01/obs-af1-initial-01/runtime-trace.json",
+                "kind": "ui",
+                "source_revision": "sha256:f869f4916ca6ca6ede7a43f2dcb120797ee3b9490785548d031ede9611826ca7",
+                "sanitized": true,
+                "locator": "runtime",
+                "observation_id": "obs-af1-initial-01",
+                "flow_id": "AF-1"
+              }
+            ],
+            "observation_id": "obs-af1-initial-01",
+            "source_findings": [],
+            "required_runtime_kinds": [
+              "ui"
+            ],
+            "evidence_requirement_rationale": "Runtime observation completed."
+          },
+          {
+            "step_id": "AF-1.3b",
+            "text": "The client updates the preview interface to reflect the resulting control state.",
+            "completion_critical": true,
+            "criticality_reason": "Control and tile UI must reflect updated media permissions and active/muted states.",
+            "status": "correct",
+            "rationale": "Mic and camera permissions became GRANTED, video/badge updated appropriately, and toggling off restored muted state; noncritical note that two Default menu rows showed checked.",
+            "evidence": [
+              {
+                "path": "docs/02-construction/implementation/UC-01/runs/UC-01-GPT-5.6-TERRA/flow-accuracy/evidence/initial-uc01-20261209-01/obs-af1-initial-01/runtime-trace.json",
+                "kind": "ui",
+                "source_revision": "sha256:f869f4916ca6ca6ede7a43f2dcb120797ee3b9490785548d031ede9611826ca7",
+                "sanitized": true,
+                "locator": "runtime",
+                "observation_id": "obs-af1-initial-01",
+                "flow_id": "AF-1"
+              },
+              {
+                "path": "docs/02-construction/implementation/UC-01/runs/UC-01-GPT-5.6-TERRA/flow-accuracy/evidence/initial-uc01-20261209-01/obs-af1-initial-01/runtime-trace.json",
+                "kind": "ui",
+                "source_revision": "sha256:f869f4916ca6ca6ede7a43f2dcb120797ee3b9490785548d031ede9611826ca7",
+                "sanitized": true,
+                "locator": "runtime",
+                "observation_id": "obs-af1-initial-01",
+                "flow_id": "AF-1"
+              }
+            ],
+            "observation_id": "obs-af1-initial-01",
+            "source_findings": [],
+            "required_runtime_kinds": [
+              "ui"
+            ],
+            "evidence_requirement_rationale": "Runtime observation completed."
+          }
+        ],
+        "terminal_outcome": {
+          "text": "The client updates the preview interface to reflect the resulting control state.",
+          "status": "correct",
+          "rationale": "Branch action and control/preview updates verified at runtime.",
+          "evidence": [
+            {
+              "path": "docs/02-construction/implementation/UC-01/runs/UC-01-GPT-5.6-TERRA/flow-accuracy/evidence/initial-uc01-20261209-01/obs-af1-initial-01/runtime-trace.json",
+              "kind": "ui",
+              "source_revision": "sha256:f869f4916ca6ca6ede7a43f2dcb120797ee3b9490785548d031ede9611826ca7",
+              "sanitized": true,
+              "locator": "runtime",
+              "observation_id": "obs-af1-initial-01",
+              "flow_id": "AF-1"
+            },
+            {
+              "path": "docs/02-construction/implementation/UC-01/runs/UC-01-GPT-5.6-TERRA/flow-accuracy/evidence/initial-uc01-20261209-01/obs-af1-initial-01/runtime-trace.json",
+              "kind": "ui",
+              "source_revision": "sha256:f869f4916ca6ca6ede7a43f2dcb120797ee3b9490785548d031ede9611826ca7",
+              "sanitized": true,
+              "locator": "runtime",
+              "observation_id": "obs-af1-initial-01",
+              "flow_id": "AF-1"
+            }
+          ],
+          "observation_id": "obs-af1-initial-01",
+          "source_findings": [],
+          "required_runtime_kinds": [
+            "ui"
+          ],
+          "evidence_requirement_rationale": "Runtime observation completed."
+        }
+      },
+      {
+        "flow_id": "EF-1",
+        "source_anchor": "docs/01-inception/use-cases/uc-01-review-join-preview-and-permissions.md#L61-L67",
+        "completion_observation_id": null,
+        "steps": [
+          {
+            "step_id": "EF-1.4a",
+            "text": "Requested device access cannot be completed.",
+            "completion_critical": true,
+            "criticality_reason": "Failure condition triggers EF-1.",
+            "status": "not_evaluable",
+            "unavailable_reason": "Headless verification browser auto-grants getUserMedia() and cannot simulate permission denial or hardware removal without forbidden mocks/source changes.",
+            "rationale": "Cannot trigger NotAllowedError/DevicesNotFoundError within authorized runtime scope.",
+            "evidence": [
+              {
+                "path": "docs/02-construction/implementation/UC-01/runs/UC-01-GPT-5.6-TERRA/flow-accuracy/evidence/initial-uc01-20261209-01/obs-ef1-initial-01/attempt-trace.json",
+                "sha256": "sha256:e9339b4c39201a765d740e2b0f4ba6ddb6322e45faa78fcbd5cccb94f5be2683",
+                "observation_id": "obs-ef1-initial-01",
+                "kind": "runtime_trace",
+                "locator": "obs-ef1-initial-01",
+                "sanitized": true,
+                "source_revision": "sha256:f869f4916ca6ca6ede7a43f2dcb120797ee3b9490785548d031ede9611826ca7",
+                "flow_id": "EF-1"
+              }
+            ],
+            "source_findings": [
+              {
+                "path": "docs/02-construction/implementation/UC-01/runs/UC-01-GPT-5.6-TERRA/flow-accuracy/evidence/initial-uc01-20261209-01/_source/static-findings.json",
+                "sha256": "sha256:f7a3f6460e21bc6c477e54e07864765c9cd8fe9fdac5476208c2012faf4904db",
+                "locator": "finalsource/fe/src/App.tsx:328-341",
+                "finding": "getUserMedia catch branch maps NotAllowedError/PermissionDeniedError/SecurityError to DENIED dialog and NotFoundError to inline notice.",
+                "limits": "Static inspection only; browser auto-granted getUserMedia at runtime."
+              }
+            ]
+          },
+          {
+            "step_id": "EF-1.4b",
+            "text": "The client displays the permission-denied dialog and its visible recovery action.",
+            "completion_critical": true,
+            "criticality_reason": "Dialog and recovery actions are the required EF-1 terminal behavior.",
+            "status": "not_evaluable",
+            "unavailable_reason": "Dependent on 4a runtime denial; static App.tsx:328-341,561-594 defines dialog with Dismiss and Retry, while runtime proof was blocked by browser auto-grant.",
+            "rationale": "Unobserved at runtime due to environment auto-grant limitation; static catch alone cannot establish correct per runtime-v2 rules.",
+            "evidence": [
+              {
+                "path": "docs/02-construction/implementation/UC-01/runs/UC-01-GPT-5.6-TERRA/flow-accuracy/evidence/initial-uc01-20261209-01/obs-ef1-initial-01/attempt-trace.json",
+                "sha256": "sha256:e9339b4c39201a765d740e2b0f4ba6ddb6322e45faa78fcbd5cccb94f5be2683",
+                "observation_id": "obs-ef1-initial-01",
+                "kind": "runtime_trace",
+                "locator": "obs-ef1-initial-01",
+                "sanitized": true,
+                "source_revision": "sha256:f869f4916ca6ca6ede7a43f2dcb120797ee3b9490785548d031ede9611826ca7",
+                "flow_id": "EF-1"
+              }
+            ],
+            "source_findings": [
+              {
+                "path": "docs/02-construction/implementation/UC-01/runs/UC-01-GPT-5.6-TERRA/flow-accuracy/evidence/initial-uc01-20261209-01/_source/static-findings.json",
+                "sha256": "sha256:f7a3f6460e21bc6c477e54e07864765c9cd8fe9fdac5476208c2012faf4904db",
+                "locator": "finalsource/fe/src/App.tsx:561-594",
+                "finding": "Renders role='alertdialog' with 'Allow to use your microphone and camera', Dismiss, and Retry.",
+                "limits": "Static inspection only; runtime permission denial not triggered."
+              }
+            ]
+          }
+        ],
+        "terminal_outcome": {
+          "text": "The client displays the permission-denied dialog and its visible recovery action.",
+          "status": "not_evaluable",
+          "unavailable_reason": "Browser environment auto-grants getUserMedia(), preventing runtime observation of EF-1.",
+          "rationale": "Left not_evaluable per per-flow-audit.md exception-flow rules.",
+          "evidence": [
+            {
+              "path": "docs/02-construction/implementation/UC-01/runs/UC-01-GPT-5.6-TERRA/flow-accuracy/evidence/initial-uc01-20261209-01/obs-ef1-initial-01/attempt-trace.json",
+              "sha256": "sha256:e9339b4c39201a765d740e2b0f4ba6ddb6322e45faa78fcbd5cccb94f5be2683",
+              "observation_id": "obs-ef1-initial-01",
+              "kind": "runtime_trace",
+              "locator": "obs-ef1-initial-01",
+              "sanitized": true,
+              "source_revision": "sha256:f869f4916ca6ca6ede7a43f2dcb120797ee3b9490785548d031ede9611826ca7",
+              "flow_id": "EF-1"
+            }
+          ],
+          "source_findings": []
+        }
+      }
+    ]
+  }
+}

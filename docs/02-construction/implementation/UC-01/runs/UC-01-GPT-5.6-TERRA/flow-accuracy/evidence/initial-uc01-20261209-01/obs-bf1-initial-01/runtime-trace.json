@@ -1,0 +1,35 @@
+{
+  "observation_id": "obs-bf1-initial-01",
+  "url_root": "http://localhost:8080/",
+  "viewport": "1512x982",
+  "network_api_requests": 0,
+  "static_requests_total": 12,
+  "console_errors": 0,
+  "steps": [
+    {
+      "seq": 1,
+      "url": "http://localhost:8080/",
+      "observed": "Heading 'Get Started', subtitle 'Setup your audio and video before joining', chip 'You are the first to join', CTA 'Go Live', data-role='BROADCASTER', cameraPermission='UNKNOWN', microphonePermission='UNKNOWN', data-ready='false'"
+    },
+    {
+      "seq": 2,
+      "action": "Submit empty, spaces-only ('   '), and 51 'a' characters",
+      "observed": "Inline alert 'Enter a name between 1 and 50 characters.'; untrimmed spaces preserved; data-ready='false'"
+    },
+    {
+      "seq": 3,
+      "action": "Enter '  Alice Streamer  ' and click 'Go Live'",
+      "observed": "Alert cleared; untrimmed value preserved in input; avatar initials 'AS'; data-ready='true'; 0 /api calls"
+    },
+    {
+      "seq": 4,
+      "action": "Open ?role=VIEWER&participantKey=viewer-42, enter 'Bob', click 'Join Now'",
+      "observed": "CTA 'Join Now', data-role='VIEWER', Turn mic/cam disabled=true, data-ready='true', avatar 'B'"
+    },
+    {
+      "seq": 5,
+      "action": "Open ?role=HOST and ?role=STAGE_PARTICIPANT",
+      "observed": "HOST renders CTA 'Go Live'; STAGE_PARTICIPANT renders CTA 'Join Now'"
+    }
+  ]
+}

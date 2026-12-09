@@ -1,0 +1,7 @@
+{
+  "observation_id": "obs-ef1-initial-01",
+  "url": "http://localhost:8080/",
+  "viewport": "1512x982",
+  "outcome": "blocked_by_environment",
+  "note": "Attempted to trigger getUserMedia() denial for EF-1 in built-in browser; environment auto-granted permissions so NotAllowedError / DevicesNotFoundError could not be observed within authorized scope."
+}

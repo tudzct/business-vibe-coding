@@ -1,0 +1,40 @@
+{
+  "captured_at": "2026-12-09T13:45:19+07:00",
+  "compose_version": 5,
+  "compose_project": "application-baseline",
+  "source_revision": "sha256:f869f4916ca6ca6ede7a43f2dcb120797ee3b9490785548d031ede9611826ca7",
+  "rebuilt_command": "docker compose --env-file finalsource/.env -f finalsource/compose.yaml up -d --build --no-deps backend frontend",
+  "build_assets_observed": [
+    {
+      "file": "/usr/share/nginx/html/assets/index-CV61B2OZ.css",
+      "size": 12310,
+      "built_at": "Dec 9 06:41 UTC"
+    },
+    {
+      "file": "/usr/share/nginx/html/assets/index-D3VLF8YG.js",
+      "size": 199520,
+      "built_at": "Dec 9 06:41 UTC"
+    }
+  ],
+  "database_baseline_status": "PASS",
+  "services": [
+    {
+      "name": "frontend",
+      "container_id": "0bdbfac1bd8b73f5a1ee6333c1ee256940ff6456850e7ed1",
+      "image_id": "sha256:02a08cdc006b69e85bb7aad23d7adde473e68e03e7b1add42eac14d20113256e",
+      "state": "running"
+    },
+    {
+      "name": "backend",
+      "container_id": "5bd47d1063a633d4f0b1af67eb8fa0bde2486b9f43326852407186d245fd970c",
+      "image_id": "sha256:2cb2456804ab001c4e9199a6cd19e35a47d4e21d8cbc8b5efc4235183de9d812",
+      "state": "running"
+    },
+    {
+      "name": "database",
+      "container_id": "9f01813bc5dab0a2300ec82111a99d0600e79ae6cbe65679ae4f60a4ae00dd9d",
+      "image_id": "sha256:b3b90af2a6552ae30c266fdb7d5dd55f3afb72404bb78d37fe8a23eb857fd3fb",
+      "state": "running"
+    }
+  ]
+}

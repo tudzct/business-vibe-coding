@@ -16,6 +16,14 @@
       "status": "closed",
       "first_turn_id": "01a2596c-8970-7c40-8363-6318d8f50424",
       "measurement_turn_id": "01a25983-14d1-7943-a098-a2eb0e0e4b53"
+    },
+    "sub_prompt_generation": {
+      "status": "skipped",
+      "reason": "No evidenced defects remain after the saved audit follow-up; repair is unnecessary."
+    },
+    "repair": {
+      "status": "skipped",
+      "reason": "No evidenced defects remain after the saved audit follow-up; repair is unnecessary."
     }
   },
   "segments": [
@@ -116,8 +124,14 @@
       "action": "close-phase:source_generation",
       "last_turn_id": "01a2596c-8970-7c40-8363-6318d8f50424",
       "evidence_sha256": "sha256:c5fae496106b9d25712db3cbb80d7d49c9bd0c3b1becdbfd7300202fbb276c13"
+    },
+    {
+      "measurement_turn_id": "01a25992-c487-72f3-abff-71c9ec5c11b4",
+      "action": "finalize-workflow",
+      "last_turn_id": "01a2596c-8970-7c40-8363-6318d8f50424",
+      "evidence_sha256": "sha256:c5fae496106b9d25712db3cbb80d7d49c9bd0c3b1becdbfd7300202fbb276c13"
     }
   ],
-  "workflow_status": "open",
+  "workflow_status": "finalized",
   "timing_protocol": "generation_execution_with_separate_sub_prompt_and_repair_v3"
 }

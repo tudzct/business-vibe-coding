@@ -1,0 +1,21 @@
+{
+  "source_revision": "sha256:f869f4916ca6ca6ede7a43f2dcb120797ee3b9490785548d031ede9611826ca7",
+  "file": "finalsource/fe/src/App.tsx",
+  "findings": [
+    {
+      "target": "BR-RJPP-04",
+      "lines": "94-122, 183-205",
+      "summary": "prepare() returns participantKey equal to command.participantKey; useEffect resolves ?participantKey= or generates/persists sessionStorage['uc01-preview-participant-key']."
+    },
+    {
+      "target": "EF-1, BR-RJPP-05, BR-RJPP-06",
+      "lines": "108-120, 328-341, 464, 510, 561-594",
+      "summary": "getUserMedia NotAllowedError/PermissionDeniedError/SecurityError sets permission DENIED, keeps enabled false, and opens alertdialog with Dismiss and Retry. Note non-critical quirk: when devicesScanned && !availability[kind] is true, toggle buttons are disabled at lines 464/510 so clicking to trigger L360-363 NotFound notice does not fire."
+    },
+    {
+      "target": "AF-1 (noncritical UI menu selection)",
+      "lines": "397-401, 484",
+      "summary": "Noncritical discrepancy: prepending {id: 'default', label: 'Default - ...'} alongside raw audioInputs causes two rows to match selectedMicId === 'default' when browser enumerateDevices() includes a device with deviceId === 'default'."
+    }
+  ]
+}
