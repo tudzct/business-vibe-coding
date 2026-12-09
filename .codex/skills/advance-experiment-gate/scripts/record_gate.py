@@ -269,7 +269,8 @@ def prepare_transition(run, folder, gate, outcome, turn_id, reason=None, automat
             assessments = [a for a in block["assessments"] if a["assessment_id"] in assessment_ids]
             require([a["assessment_id"] for a in assessments] == assessment_ids, "gate-pinned flow assessments changed")
             frozen = {"flow_accuracy": {"assessments": assessments, "followups": retained,
-                                       "current_assessment_id": parent["assessment_id"]}}
+                                       "current_assessment_id": parent["assessment_id"]},
+                      "defects": run.get("defects", [])}
             projection = accepted_summary(frozen)
             require(projection["selection_policy"] == pinned["flow_selection_policy"], "gate flow policy changed")
             require(snapshot_hash(projection) == pinned["flow_progress_sha256"]

@@ -1,0 +1,65 @@
+{
+  "schema_version": 2,
+  "artifact_type": "defects-handoff",
+  "uc_id": "UC-02",
+  "run_id": "UC-02-GPT-6-Luna",
+  "source_revision": "sha256:38b27f8f743e9ec3576cb9976d6011dbd8a9557ee0fa85d59b69d609786de3f8",
+  "canonical_defects_sha256": "sha256:e5409c48c3f2e33e1e7a8186aec296bf34719c47769e3091a664faa87b461db8",
+  "accepted_results_sha256": "sha256:f566b375b5498c5672d8db827c6255398a0d57c928a93bf21ccf0570084d3ac0",
+  "status": "ready",
+  "defects": [
+    {
+      "defect_id": "DEF-UC02-UI-01",
+      "fingerprint": "sha256:6eee89dedfa530f869169bb961df38e30ce176fc3db4c31b1a5fb3ecaf17546d",
+      "category": "ui",
+      "title": "JoinedSession participant tile omits camera video and cameraEnabled state",
+      "description": "When a participant enables the camera during the pre-join preview and clicks Go Live, the backend persists and returns cameraEnabled: true, but JoinedSession in finalsource/fe/src/App.tsx only renders the initials avatar and microphone indicator without displaying the camera video stream or camera-on state.",
+      "reproduction_steps": [
+        "Open the UC-02 pre-join page with a valid sessionId and sessionAccessToken.",
+        "Enter a display name and enable the camera control during preview.",
+        "Click Go Live to submit POST /api/v1/sessions/{sessionId}/participants.",
+        "Observe the rendered JoinedSession participant tile."
+      ],
+      "scope": {
+        "affected_br_ids": [],
+        "affected_flow_ids": [
+          "BF-1",
+          "AF-1"
+        ],
+        "affected_flow_step_ids": [
+          "BF-1.4",
+          "AF-1.1b"
+        ],
+        "affected_api_ids": [
+          "API-SESSION-JOIN"
+        ],
+        "affected_ui_targets": [
+          "JoinedSession (.joined-video-tile)"
+        ],
+        "affected_files": [
+          "finalsource/fe/src/App.tsx",
+          "finalsource/fe/src/index.css"
+        ]
+      },
+      "evidence": [
+        {
+          "source_file": "docs/02-construction/implementation/UC-02/runs/UC-02-GPT-6-Luna/flow-accuracy/evidence/assess-uc02-gpt6luna-initial/_researcher/researcher-followup-uc02-gpt6luna-01.md",
+          "line_start": null,
+          "line_end": null,
+          "locator": "researcher follow-up statement (referencing JoinedSession in finalsource/fe/src/App.tsx#L52-L82)",
+          "defect_finding": "JoinedSession does not receive the preview MediaStream and renders only avatar-fallback and tile-mic-indicator without rendering video or participant.cameraEnabled.",
+          "content": "# Researcher Follow-up Statement (UC-02-GPT-6-Luna)\n\n- **Follow-up ID:** flow-followup-uc02-gpt6luna-01\n- **Turn ID:** c744707e-1a24-44b1-ad04-ee9decdaefaa\n- **Recorded At:** 2026-12-09T09:34:00+07:00\n- **Source Revision:** sha256:38b27f8f743e9ec3576cb9976d6011dbd8a9557ee0fa85d59b69d609786de3f8\n\n## Researcher Observations & Verdicts\n\n- **BF-1 (`incorrect`):** Turned on camera in pre-join preview and clicked Go Live; backend joined the session, but the `Session joined` participant tile only rendered the initials avatar and muted microphone indicator without displaying the camera video or `cameraEnabled` state. Evidence: `bf1-joined-camera-off.png`.\n- **AF-1 (`incorrect`):** Same `JoinedSession` participant tile defect when toggling/changing preview camera selection before joining.\n- **EF-1 (`correct`):** Joining an `ENDED` session returned `409 (Conflict)` (`The session cannot be joined`) and preserved the pre-join preview context."
+        },
+        {
+          "source_file": "docs/02-construction/implementation/UC-02/runs/UC-02-GPT-6-Luna/flow-accuracy/evidence/assess-uc02-gpt6luna-initial/_researcher/bf1-joined-camera-off.png",
+          "line_start": null,
+          "line_end": null,
+          "locator": "runtime screenshot (Chrome/Edge BF-1 joined state)",
+          "defect_finding": "Screenshot shows Session joined (LIVE, 1 in session) for participant 123 with purple initials avatar \"1\" and muted mic icon, while camera video/state is absent despite camera being enabled in preview.",
+          "content": "Browser screenshot of JoinedSession after joining with camera enabled: header \"Session joined\" / \"You are now in the video conference\", chips \"LIVE\" and \"1 in session\", and .joined-video-tile showing initials avatar \"1\", displayName \"123\", and muted mic icon, with no video element or camera-enabled state."
+        }
+      ],
+      "required_correction": "Affected Flow IDs: BF-1, AF-1.\n\nAffected Flow step IDs: BF-1.4, AF-1.1b.\n\nAuthoritative affected Flow steps:\n\n```text\nBF-1.4: The client renders the active session and participant tile.\n\n1b : The client submits the updated selections with the join request.\n```\n\nComplete affected Flow definitions and outcome semantics:\n\n```text\nBF-1.1: The participant enters a display name and chooses Join.\nBF-1.2: The client submits the join request.\nBF-1.3: The system returns the joined participant and session summary.\nBF-1.4: The client renders the active session and participant tile.\n\nAF-1: Change preview selections before joining\n\n1a : The participant changes a preview control before choosing Join.\n1b : The client submits the updated selections with the join request.\n```\n\nAffected API IDs: API-SESSION-JOIN.\n\nAuthoritative contract for API-SESSION-JOIN:\n\n```text\n---\nartifact_type: api-contract\nstatus: Frozen\napi_id: API-SESSION-JOIN\nrelated_uc_ids: [\"UC-02\", \"UC-12\", \"UC-13\"]\n---\n\n# API-SESSION-JOIN: Join a Session\n\n## General Information\n\n### API ID\n\nAPI-SESSION-JOIN\n\n### API Name\n\nJoin a Session\n\n### Related Use Case IDs\n\n- UC-02\n- UC-12\n- UC-13\n\n### Method\n\nPOST\n\n### Path\n\n/api/v1/sessions/{sessionId}/participants\n\n### Description\n\nSubmits preview identity, media selections, and draft preferences.\n\n### Authentication\n\nBearer session access token, using the registered or guest form.\n\n### Authorization\n\nRequired.\n\n## Request Header(s)\n\n### headers.Authorization\n\nType: string; Format: Bearer token; Required: Yes; Nullable: No\nTrigger: Included in every request.\nDescription: Bearer session access token.\nExample: Bearer \\<session-access-token\\>\nNote: Not specified.\n\n### headers.Content-Type\n\nType: string; Format: Media type; Required: Yes; Nullable: No\nTrigger: Included in every request.\nDescription: HTTP media-type header.\nExample: application/json\nNote: Allowed values: application/json\n\n### headers.Idempotency-Key\n\nType: string; Format: Not specified; Required: Yes; Nullable: No\nTrigger: Included in every request.\nDescription: Opaque HTTP command token.\nExample: command-22-01\nNote: Not specified.\n\n## Path Parameter(s)\n\n### path.sessionId\n\nType: string; Required: Yes; Nullable: No\nTrigger: Included in the request path.\nDescription: UUID identifier.\nExample: 11111111-1111-4111-8111-111111111111\n\n## Query Parameter(s)\n\nNone.\n\n## Request Body\n\n### displayName\n\nType: string; Required: Yes; Nullable: No\nTrigger: When supplied in the request.\nDescription: displayName value.\nExample: Alex Morgan\nNote: Validation: Must be a JSON string.\n\n### microphoneEnabled\n\nType: boolean; Required: Yes; Nullable: No\nTrigger: When supplied in the request.\nDescription: microphoneEnabled value.\nExample: false\nNote: Validation: Must be a JSON boolean.\n\n### cameraEnabled\n\nType: boolean; Required: Yes; Nullable: No\nTrigger: When supplied in the request.\nDescription: cameraEnabled value.\nExample: false\nNote: Validation: Must be a JSON boolean.\n\n### microphoneDeviceId\n\nType: string; Required: No; Nullable: Yes\nTrigger: When supplied in the request.\nDescription: microphoneDeviceId value.\nExample: device-reference\nNote: Validation: Must be null or a JSON string.\n\n### cameraDeviceId\n\nType: string; Required: No; Nullable: Yes\nTrigger: When supplied in the request.\nDescription: cameraDeviceId value.\nExample: device-reference\nNote: Validation: Must be null or a JSON string.\n\n### speakerDeviceId\n\nType: string; Required: No; Nullable: Yes\nTrigger: When supplied in the request.\nDescription: speakerDeviceId value.\nExample: device-reference\nNote: Validation: Must be null or a JSON string.\n\n### virtualBackgroundId\n\nType: string; Required: No; Nullable: Yes\nTrigger: When supplied in the request.\nDescription: UUID identifier.\nExample: 11111111-1111-4111-8111-111111111111\nNote: Validation: Must be null or a JSON string.\n\n## Success Response — HTTP 201\n\n### data.participant\n\nType: object (Participant); Required: Yes; Nullable: No\nTrigger: Returned with the HTTP 201 success response.\nDescription: Participant representation.\nExample: Not specified.\n\n### data.session\n\nType: object (SessionSummary); Required: Yes; Nullable: No\nTrigger: Returned with the HTTP 201 success response.\nDescription: SessionSummary representation.\nExample: Not specified.\n\n### data.stream\n\nType: object (Stream); Required: Yes; Nullable: Yes\nTrigger: Returned with the HTTP 201 success response.\nDescription: Stream representation.\nExample: Not specified.\n\n### data.media\n\nType: object (MediaPreference); Required: Yes; Nullable: No\nTrigger: Returned with the HTTP 201 success response.\nDescription: MediaPreference representation.\nExample: Not specified.\n\n### data.view\n\nType: object (ViewPreference); Required: Yes; Nullable: No\nTrigger: Returned with the HTTP 201 success response.\nDescription: ViewPreference representation.\nExample: Not specified.\n\n## Error Response — HTTP 400\n\n### message\n\nType: Not specified; Required: Not specified; Nullable: Not specified\nTrigger: The request cannot be decoded or does not match the declared wire schema.\nDescription: Error message returned with HTTP 400.\nExample: The request could not be completed.\nNote: The source contract does not specify the type, requiredness or nullability of this field.\n\n## Error Response — HTTP 401\n\n### message\n\nType: Not specified; Required: Not specified; Nullable: Not specified\nTrigger: The authentication context is rejected.\nDescription: Error message returned with HTTP 401.\nExample: The request could not be completed.\nNote: The source contract does not specify the type, requiredness or nullability of this field.\n\n## Error Response — HTTP 403\n\n### message\n\nType: Not specified; Required: Not specified; Nullable: Not specified\nTrigger: The operation is rejected for the supplied access context.\nDescription: Error message returned with HTTP 403.\nExample: The request could not be completed.\nNote: The source contract does not specify the type, requiredness or nullability of this field.\n\n## Error Response — HTTP 404\n\n### message\n\nType: Not specified; Required: Not specified; Nullable: Not specified\nTrigger: The requested resource is unavailable.\nDescription: Error message returned with HTTP 404.\nExample: The request could not be completed.\nNote: The source contract does not specify the type, requiredness or nullability of this field.\n\n## Error Response — HTTP 409\n\n### message\n\nType: Not specified; Required: Not specified; Nullable: Not specified\nTrigger: The operation conflicts with the current resource response.\nDescription: Error message returned with HTTP 409.\nExample: The request could not be completed.\nNote: The source contract does not specify the type, requiredness or nullability of this field.\n\n## Error Response — HTTP 422\n\n### message\n\nType: Not specified; Required: Not specified; Nullable: Not specified\nTrigger: The submitted command is rejected.\nDescription: Error message returned with HTTP 422.\nExample: The request could not be completed.\nNote: The source contract does not specify the type, requiredness or nullability of this field.\n\n## Error Response — HTTP 503\n\n### message\n\nType: Not specified; Required: Not specified; Nullable: Not specified\nTrigger: A required service is temporarily unavailable.\nDescription: Error message returned with HTTP 503.\nExample: The request could not be completed.\nNote: The source contract does not specify the type, requiredness or nullability of this field.\n```\n\nAffected functional UI targets: JoinedSession (.joined-video-tile).\n\nRequired observable behavior after repair:\n\nPass the active MediaStream (when cameraEnabled is true) into JoinedSession and render the live <video> element inside .joined-video-tile when participant.cameraEnabled is true and a live video track is available (falling back to the initials avatar only when camera is off or no live track is present), so the joined participant tile accurately reflects returned identity and media state (POST-2)."
+    }
+  ]
+}

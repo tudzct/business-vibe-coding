@@ -20,7 +20,7 @@ export interface PreviewState {
   isReadyToJoin: boolean;
 }
 
-export interface PreviewPermissionState extends Omit<PreviewState, 'participantKey' | 'isReadyToJoin'> {}
+export type PreviewPermissionState = Omit<PreviewState, 'participantKey' | 'isReadyToJoin'>;
 
 export const PreviewService = {
   prepare(command: PreviewCommand, media: PreviewPermissionState): PreviewState {

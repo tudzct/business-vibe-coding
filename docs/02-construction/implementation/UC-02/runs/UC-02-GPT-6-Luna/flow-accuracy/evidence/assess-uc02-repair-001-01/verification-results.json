@@ -1,0 +1,107 @@
+{
+  "uc_id": "UC-02",
+  "run_id": "UC-02-GPT-6-Luna",
+  "assessment_id": "assess-uc02-repair-001-01",
+  "captured_at": "2026-12-09T09:50:08+07:00",
+  "limitations": [
+    {
+      "category": "environment",
+      "affected_targets": "BF-1, AF-1, EF-1, BR-JS-01..BR-JS-19, DEF-UC02-UI-01",
+      "reason": "The runtime page had no valid sessionId and sessionAccessToken context, so the client stopped before issuing the session join request. The joined-session tile and the ended-session 409 branch were unreachable.",
+      "impact": "Pre-join camera behavior and recovery messaging were observed, but joined-session media rendering and the complete API-backed Flow/BR outcomes could not be concluded in this attempt."
+    }
+  ],
+  "execution_blocker_defect_ids": [],
+  "flows": [
+    {
+      "flow_id": "BF-1",
+      "observation_id": "obs-bf1-repair-001-01",
+      "entry_point": "Opened the local UC-02 pre-join page.",
+      "entry_kind": "ui",
+      "actual_preconditions": "Docker Compose frontend, backend and database services were healthy; no session link context was present in the page.",
+      "end_state": "The pre-join context-recovery message was displayed and the preview remained available.",
+      "state": "blocked",
+      "actions": [
+        {"sequence": 1, "action": "Entered a display name and enabled the camera preview.", "actual_result": "The camera preview became active and Go Live became enabled.", "target_ids": ["entry"], "evidence": [{"path": "docs/02-construction/implementation/UC-02/runs/UC-02-GPT-6-Luna/flow-accuracy/evidence/assess-uc02-repair-001-01/obs-bf1-repair-001-01/ui-observation.md", "kind": "ui", "target_ids": ["entry"]}]},
+        {"sequence": 2, "action": "Selected Go Live.", "actual_result": "The client displayed the missing-session-context recovery message without reaching the join request.", "target_ids": ["BF-1.1", "BF-1.2", "branch"], "evidence": [{"path": "docs/02-construction/implementation/UC-02/runs/UC-02-GPT-6-Luna/flow-accuracy/evidence/assess-uc02-repair-001-01/obs-bf1-repair-001-01/ui-observation.md", "kind": "runtime_trace", "target_ids": ["BF-1.2", "branch"]}]},
+        {"sequence": 3, "action": "Checked the joined-session outcome.", "actual_result": "No joined session or participant tile was reachable because the page had no valid session context.", "target_ids": ["BF-1.3", "BF-1.4", "terminal_outcome"], "evidence": [{"path": "docs/02-construction/implementation/UC-02/runs/UC-02-GPT-6-Luna/flow-accuracy/evidence/assess-uc02-repair-001-01/obs-bf1-repair-001-01/ui-observation.md", "kind": "runtime_trace", "target_ids": ["terminal_outcome"]}]}
+      ],
+      "steps": [
+        {"step_id": "BF-1.1", "status": "not_evaluable", "rationale": "The display-name and preview actions were observed, but the frozen join flow could not proceed without a valid session context.", "unavailable_reason": "Missing valid sessionId/sessionAccessToken runtime context.", "evidence": [{"path": "docs/02-construction/implementation/UC-02/runs/UC-02-GPT-6-Luna/flow-accuracy/evidence/assess-uc02-repair-001-01/obs-bf1-repair-001-01/ui-observation.md", "kind": "ui", "target_ids": ["BF-1.1"]}]},
+        {"step_id": "BF-1.2", "status": "not_evaluable", "rationale": "No join request was issued by the client.", "unavailable_reason": "Missing valid sessionId/sessionAccessToken runtime context.", "evidence": [{"path": "docs/02-construction/implementation/UC-02/runs/UC-02-GPT-6-Luna/flow-accuracy/evidence/assess-uc02-repair-001-01/obs-bf1-repair-001-01/ui-observation.md", "kind": "runtime_trace", "target_ids": ["BF-1.2"]}]},
+        {"step_id": "BF-1.3", "status": "not_evaluable", "rationale": "No authoritative joined participant and session summary was returned.", "unavailable_reason": "Missing valid sessionId/sessionAccessToken runtime context.", "evidence": [{"path": "docs/02-construction/implementation/UC-02/runs/UC-02-GPT-6-Luna/flow-accuracy/evidence/assess-uc02-repair-001-01/obs-bf1-repair-001-01/ui-observation.md", "kind": "runtime_trace", "target_ids": ["BF-1.3"]}]},
+        {"step_id": "BF-1.4", "status": "not_evaluable", "rationale": "The JoinedSession participant tile could not be reached.", "unavailable_reason": "Missing valid sessionId/sessionAccessToken runtime context.", "evidence": [{"path": "docs/02-construction/implementation/UC-02/runs/UC-02-GPT-6-Luna/flow-accuracy/evidence/assess-uc02-repair-001-01/obs-bf1-repair-001-01/ui-observation.md", "kind": "runtime_trace", "target_ids": ["BF-1.4"]}]}
+      ],
+      "terminal_outcome": {"status": "not_evaluable", "rationale": "Joined-session media rendering could not be observed.", "unavailable_reason": "Missing valid sessionId/sessionAccessToken runtime context.", "evidence": [{"path": "docs/02-construction/implementation/UC-02/runs/UC-02-GPT-6-Luna/flow-accuracy/evidence/assess-uc02-repair-001-01/obs-bf1-repair-001-01/ui-observation.md", "kind": "runtime_trace", "target_ids": ["terminal_outcome"]}]}
+    },
+    {
+      "flow_id": "AF-1",
+      "observation_id": "obs-af1-repair-001-01",
+      "entry_point": "Opened the local UC-02 pre-join page.",
+      "entry_kind": "ui",
+      "actual_preconditions": "Docker Compose services were healthy; no session link context was present in the page.",
+      "end_state": "The updated preview selection remained visible and the client displayed the missing-session-context recovery message.",
+      "state": "blocked",
+      "actions": [
+        {"sequence": 1, "action": "Changed the camera preview control before choosing Go Live.", "actual_result": "The camera preview became active and the control exposed the on state.", "target_ids": ["entry", "branch"], "evidence": [{"path": "docs/02-construction/implementation/UC-02/runs/UC-02-GPT-6-Luna/flow-accuracy/evidence/assess-uc02-repair-001-01/obs-af1-repair-001-01/ui-observation.md", "kind": "ui", "target_ids": ["entry", "branch"]}]},
+        {"sequence": 2, "action": "Selected Go Live with the updated preview selection.", "actual_result": "The client stopped at the missing-session-context recovery message.", "target_ids": ["AF-1.1a", "AF-1.1b", "branch"], "evidence": [{"path": "docs/02-construction/implementation/UC-02/runs/UC-02-GPT-6-Luna/flow-accuracy/evidence/assess-uc02-repair-001-01/obs-af1-repair-001-01/ui-observation.md", "kind": "runtime_trace", "target_ids": ["AF-1.1b", "branch"]}]},
+        {"sequence": 3, "action": "Checked the joined-session outcome.", "actual_result": "The joined-session participant tile was unreachable.", "target_ids": ["terminal_outcome"], "evidence": [{"path": "docs/02-construction/implementation/UC-02/runs/UC-02-GPT-6-Luna/flow-accuracy/evidence/assess-uc02-repair-001-01/obs-af1-repair-001-01/ui-observation.md", "kind": "runtime_trace", "target_ids": ["terminal_outcome"]}]}
+      ],
+      "steps": [
+        {"step_id": "AF-1.1a", "status": "not_evaluable", "rationale": "The preview camera change was observed, but the complete alternative flow could not proceed.", "unavailable_reason": "Missing valid sessionId/sessionAccessToken runtime context.", "evidence": [{"path": "docs/02-construction/implementation/UC-02/runs/UC-02-GPT-6-Luna/flow-accuracy/evidence/assess-uc02-repair-001-01/obs-af1-repair-001-01/ui-observation.md", "kind": "ui", "target_ids": ["AF-1.1a"]}]},
+        {"step_id": "AF-1.1b", "status": "not_evaluable", "rationale": "No join request carrying the updated selection was issued.", "unavailable_reason": "Missing valid sessionId/sessionAccessToken runtime context.", "evidence": [{"path": "docs/02-construction/implementation/UC-02/runs/UC-02-GPT-6-Luna/flow-accuracy/evidence/assess-uc02-repair-001-01/obs-af1-repair-001-01/ui-observation.md", "kind": "runtime_trace", "target_ids": ["AF-1.1b"]}]}
+      ],
+      "terminal_outcome": {"status": "not_evaluable", "rationale": "The joined-session outcome could not be observed.", "unavailable_reason": "Missing valid sessionId/sessionAccessToken runtime context.", "evidence": [{"path": "docs/02-construction/implementation/UC-02/runs/UC-02-GPT-6-Luna/flow-accuracy/evidence/assess-uc02-repair-001-01/obs-af1-repair-001-01/ui-observation.md", "kind": "runtime_trace", "target_ids": ["terminal_outcome"]}]}
+    },
+    {
+      "flow_id": "EF-1",
+      "observation_id": "obs-ef1-repair-001-01",
+      "entry_point": "Opened the local UC-02 pre-join page.",
+      "entry_kind": "ui",
+      "actual_preconditions": "Docker Compose services were healthy; no session link context was present in the page.",
+      "end_state": "The client preserved the preview context and displayed its missing-session-context recovery message.",
+      "state": "blocked",
+      "actions": [
+        {"sequence": 1, "action": "Selected Go Live from the pre-join page.", "actual_result": "The client displayed a recovery alert while preserving the preview controls.", "target_ids": ["entry"], "evidence": [{"path": "docs/02-construction/implementation/UC-02/runs/UC-02-GPT-6-Luna/flow-accuracy/evidence/assess-uc02-repair-001-01/obs-ef1-repair-001-01/ui-observation.md", "kind": "ui", "target_ids": ["entry"]}]},
+        {"sequence": 2, "action": "Checked the exception branch.", "actual_result": "The missing-session-context recovery message was displayed; the frozen ended-session 409 branch was not reached.", "target_ids": ["branch"], "evidence": [{"path": "docs/02-construction/implementation/UC-02/runs/UC-02-GPT-6-Luna/flow-accuracy/evidence/assess-uc02-repair-001-01/obs-ef1-repair-001-01/ui-observation.md", "kind": "runtime_trace", "target_ids": ["branch"]}]},
+        {"sequence": 3, "action": "Checked the terminal recovery state.", "actual_result": "The preview context remained visible.", "target_ids": ["terminal_outcome"], "evidence": [{"path": "docs/02-construction/implementation/UC-02/runs/UC-02-GPT-6-Luna/flow-accuracy/evidence/assess-uc02-repair-001-01/obs-ef1-repair-001-01/ui-observation.md", "kind": "runtime_trace", "target_ids": ["terminal_outcome"]}]}
+      ],
+      "steps": [
+        {"step_id": "EF-1.3a", "status": "not_evaluable", "rationale": "The ended-session API rejection was not reached.", "unavailable_reason": "Missing valid sessionId/sessionAccessToken runtime context.", "evidence": [{"path": "docs/02-construction/implementation/UC-02/runs/UC-02-GPT-6-Luna/flow-accuracy/evidence/assess-uc02-repair-001-01/obs-ef1-repair-001-01/ui-observation.md", "kind": "runtime_trace", "target_ids": ["EF-1.3a"]}]},
+        {"step_id": "EF-1.3b", "status": "not_evaluable", "rationale": "Only the missing-context recovery state was observed, not the frozen ended-session recovery state.", "unavailable_reason": "Missing valid sessionId/sessionAccessToken runtime context.", "evidence": [{"path": "docs/02-construction/implementation/UC-02/runs/UC-02-GPT-6-Luna/flow-accuracy/evidence/assess-uc02-repair-001-01/obs-ef1-repair-001-01/ui-observation.md", "kind": "runtime_trace", "target_ids": ["EF-1.3b"]}]}
+      ],
+      "terminal_outcome": {"status": "not_evaluable", "rationale": "The frozen exception outcome could not be observed.", "unavailable_reason": "Missing valid sessionId/sessionAccessToken runtime context.", "evidence": [{"path": "docs/02-construction/implementation/UC-02/runs/UC-02-GPT-6-Luna/flow-accuracy/evidence/assess-uc02-repair-001-01/obs-ef1-repair-001-01/ui-observation.md", "kind": "runtime_trace", "target_ids": ["terminal_outcome"]}]}
+    }
+  ],
+  "business_rules": [
+    {"br_id": "BR-JS-01", "status": "not_evaluable", "rationale": "The complete join flow could not be exercised.", "unavailable_reason": "Missing valid sessionId/sessionAccessToken runtime context.", "evidence": ["docs/02-construction/implementation/UC-02/runs/UC-02-GPT-6-Luna/flow-accuracy/evidence/assess-uc02-repair-001-01/obs-bf1-repair-001-01/ui-observation.md"], "runtime_observation_ids": ["obs-bf1-repair-001-01"]},
+    {"br_id": "BR-JS-02", "status": "not_evaluable", "rationale": "The complete join flow could not be exercised.", "unavailable_reason": "Missing valid sessionId/sessionAccessToken runtime context.", "evidence": ["docs/02-construction/implementation/UC-02/runs/UC-02-GPT-6-Luna/flow-accuracy/evidence/assess-uc02-repair-001-01/obs-bf1-repair-001-01/ui-observation.md"], "runtime_observation_ids": ["obs-bf1-repair-001-01"]},
+    {"br_id": "BR-JS-03", "status": "not_evaluable", "rationale": "The complete join flow could not be exercised.", "unavailable_reason": "Missing valid sessionId/sessionAccessToken runtime context.", "evidence": ["docs/02-construction/implementation/UC-02/runs/UC-02-GPT-6-Luna/flow-accuracy/evidence/assess-uc02-repair-001-01/obs-bf1-repair-001-01/ui-observation.md"], "runtime_observation_ids": ["obs-bf1-repair-001-01"]},
+    {"br_id": "BR-JS-04", "status": "not_evaluable", "rationale": "The complete join flow could not be exercised.", "unavailable_reason": "Missing valid sessionId/sessionAccessToken runtime context.", "evidence": ["docs/02-construction/implementation/UC-02/runs/UC-02-GPT-6-Luna/flow-accuracy/evidence/assess-uc02-repair-001-01/obs-bf1-repair-001-01/ui-observation.md"], "runtime_observation_ids": ["obs-bf1-repair-001-01"]},
+    {"br_id": "BR-JS-05", "status": "not_evaluable", "rationale": "The complete join flow could not be exercised.", "unavailable_reason": "Missing valid sessionId/sessionAccessToken runtime context.", "evidence": ["docs/02-construction/implementation/UC-02/runs/UC-02-GPT-6-Luna/flow-accuracy/evidence/assess-uc02-repair-001-01/obs-bf1-repair-001-01/ui-observation.md"], "runtime_observation_ids": ["obs-bf1-repair-001-01"]},
+    {"br_id": "BR-JS-06", "status": "not_evaluable", "rationale": "The complete join flow could not be exercised.", "unavailable_reason": "Missing valid sessionId/sessionAccessToken runtime context.", "evidence": ["docs/02-construction/implementation/UC-02/runs/UC-02-GPT-6-Luna/flow-accuracy/evidence/assess-uc02-repair-001-01/obs-bf1-repair-001-01/ui-observation.md"], "runtime_observation_ids": ["obs-bf1-repair-001-01"]},
+    {"br_id": "BR-JS-07", "status": "not_evaluable", "rationale": "The complete join flow could not be exercised.", "unavailable_reason": "Missing valid sessionId/sessionAccessToken runtime context.", "evidence": ["docs/02-construction/implementation/UC-02/runs/UC-02-GPT-6-Luna/flow-accuracy/evidence/assess-uc02-repair-001-01/obs-bf1-repair-001-01/ui-observation.md"], "runtime_observation_ids": ["obs-bf1-repair-001-01"]},
+    {"br_id": "BR-JS-08", "status": "not_evaluable", "rationale": "The complete join flow could not be exercised.", "unavailable_reason": "Missing valid sessionId/sessionAccessToken runtime context.", "evidence": ["docs/02-construction/implementation/UC-02/runs/UC-02-GPT-6-Luna/flow-accuracy/evidence/assess-uc02-repair-001-01/obs-bf1-repair-001-01/ui-observation.md"], "runtime_observation_ids": ["obs-bf1-repair-001-01"]},
+    {"br_id": "BR-JS-09", "status": "not_evaluable", "rationale": "The complete join flow could not be exercised.", "unavailable_reason": "Missing valid sessionId/sessionAccessToken runtime context.", "evidence": ["docs/02-construction/implementation/UC-02/runs/UC-02-GPT-6-Luna/flow-accuracy/evidence/assess-uc02-repair-001-01/obs-bf1-repair-001-01/ui-observation.md"], "runtime_observation_ids": ["obs-bf1-repair-001-01"]},
+    {"br_id": "BR-JS-10", "status": "not_evaluable", "rationale": "The complete join flow could not be exercised.", "unavailable_reason": "Missing valid sessionId/sessionAccessToken runtime context.", "evidence": ["docs/02-construction/implementation/UC-02/runs/UC-02-GPT-6-Luna/flow-accuracy/evidence/assess-uc02-repair-001-01/obs-bf1-repair-001-01/ui-observation.md"], "runtime_observation_ids": ["obs-bf1-repair-001-01"]},
+    {"br_id": "BR-JS-11", "status": "not_evaluable", "rationale": "The complete join flow could not be exercised.", "unavailable_reason": "Missing valid sessionId/sessionAccessToken runtime context.", "evidence": ["docs/02-construction/implementation/UC-02/runs/UC-02-GPT-6-Luna/flow-accuracy/evidence/assess-uc02-repair-001-01/obs-bf1-repair-001-01/ui-observation.md"], "runtime_observation_ids": ["obs-bf1-repair-001-01"]},
+    {"br_id": "BR-JS-12", "status": "not_evaluable", "rationale": "The complete join flow could not be exercised.", "unavailable_reason": "Missing valid sessionId/sessionAccessToken runtime context.", "evidence": ["docs/02-construction/implementation/UC-02/runs/UC-02-GPT-6-Luna/flow-accuracy/evidence/assess-uc02-repair-001-01/obs-bf1-repair-001-01/ui-observation.md"], "runtime_observation_ids": ["obs-bf1-repair-001-01"]},
+    {"br_id": "BR-JS-13", "status": "not_evaluable", "rationale": "The complete join flow could not be exercised.", "unavailable_reason": "Missing valid sessionId/sessionAccessToken runtime context.", "evidence": ["docs/02-construction/implementation/UC-02/runs/UC-02-GPT-6-Luna/flow-accuracy/evidence/assess-uc02-repair-001-01/obs-bf1-repair-001-01/ui-observation.md"], "runtime_observation_ids": ["obs-bf1-repair-001-01"]},
+    {"br_id": "BR-JS-14", "status": "not_evaluable", "rationale": "The complete join flow could not be exercised.", "unavailable_reason": "Missing valid sessionId/sessionAccessToken runtime context.", "evidence": ["docs/02-construction/implementation/UC-02/runs/UC-02-GPT-6-Luna/flow-accuracy/evidence/assess-uc02-repair-001-01/obs-bf1-repair-001-01/ui-observation.md"], "runtime_observation_ids": ["obs-bf1-repair-001-01"]},
+    {"br_id": "BR-JS-15", "status": "not_evaluable", "rationale": "The complete join flow could not be exercised.", "unavailable_reason": "Missing valid sessionId/sessionAccessToken runtime context.", "evidence": ["docs/02-construction/implementation/UC-02/runs/UC-02-GPT-6-Luna/flow-accuracy/evidence/assess-uc02-repair-001-01/obs-bf1-repair-001-01/ui-observation.md"], "runtime_observation_ids": ["obs-bf1-repair-001-01"]},
+    {"br_id": "BR-JS-16", "status": "not_evaluable", "rationale": "The complete join flow could not be exercised.", "unavailable_reason": "Missing valid sessionId/sessionAccessToken runtime context.", "evidence": ["docs/02-construction/implementation/UC-02/runs/UC-02-GPT-6-Luna/flow-accuracy/evidence/assess-uc02-repair-001-01/obs-bf1-repair-001-01/ui-observation.md"], "runtime_observation_ids": ["obs-bf1-repair-001-01"]},
+    {"br_id": "BR-JS-17", "status": "not_evaluable", "rationale": "The complete join flow could not be exercised.", "unavailable_reason": "Missing valid sessionId/sessionAccessToken runtime context.", "evidence": ["docs/02-construction/implementation/UC-02/runs/UC-02-GPT-6-Luna/flow-accuracy/evidence/assess-uc02-repair-001-01/obs-bf1-repair-001-01/ui-observation.md"], "runtime_observation_ids": ["obs-bf1-repair-001-01"]},
+    {"br_id": "BR-JS-18", "status": "not_evaluable", "rationale": "The complete join flow could not be exercised.", "unavailable_reason": "Missing valid sessionId/sessionAccessToken runtime context.", "evidence": ["docs/02-construction/implementation/UC-02/runs/UC-02-GPT-6-Luna/flow-accuracy/evidence/assess-uc02-repair-001-01/obs-bf1-repair-001-01/ui-observation.md"], "runtime_observation_ids": ["obs-bf1-repair-001-01"]},
+    {"br_id": "BR-JS-19", "status": "not_evaluable", "rationale": "The complete join flow could not be exercised.", "unavailable_reason": "Missing valid sessionId/sessionAccessToken runtime context.", "evidence": ["docs/02-construction/implementation/UC-02/runs/UC-02-GPT-6-Luna/flow-accuracy/evidence/assess-uc02-repair-001-01/obs-bf1-repair-001-01/ui-observation.md"], "runtime_observation_ids": ["obs-bf1-repair-001-01"]}
+  ],
+  "defects": [
+    {
+      "defect_id": "DEF-UC02-UI-01",
+      "status": "unresolved",
+      "evidence": [
+        "docs/02-construction/implementation/UC-02/runs/UC-02-GPT-6-Luna/flow-accuracy/evidence/assess-uc02-repair-001-01/obs-bf1-repair-001-01/ui-observation.md",
+        "docs/02-construction/implementation/UC-02/runs/UC-02-GPT-6-Luna/flow-accuracy/evidence/assess-uc02-repair-001-01/obs-af1-repair-001-01/ui-observation.md"
+      ]
+    }
+  ]
+}

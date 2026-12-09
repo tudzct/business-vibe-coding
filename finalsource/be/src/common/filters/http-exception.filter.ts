@@ -18,12 +18,15 @@ export class HttpExceptionFilter implements ExceptionFilter {
         ? exception.getStatus()
         : HttpStatus.INTERNAL_SERVER_ERROR;
 
+    const message =
+      exception instanceof HttpException
+        ? exception.message
+        : 'Internal server error';
+
     response.status(status).json({
       success: false,
-      message:
-        exception instanceof HttpException
-          ? exception.message
-          : 'Internal server error',
+      statusCode: status,
+      message,
       path: request.url,
       timestamp: new Date().toISOString(),
     });

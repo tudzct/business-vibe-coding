@@ -1,0 +1,16 @@
+{
+  "artifact_type": "run-activation",
+  "gate_version": 5,
+  "uc_id": "UC-02",
+  "run_id": "UC-02-GPT-6-Luna",
+  "configuration_artifact": "docs/04-experiments/configurations/CFG-UC-02-GPT-6-Luna.json",
+  "configuration_checksum": "sha256:ffaa593813030fe7858bc95d7d3d8156eef0d6b617d67bae68d7960a30fcd3ad",
+  "activated_at": "2026-12-08T15:02:02.016099Z",
+  "status": "Confirmed",
+  "approved_prompt": {
+    "path": "docs/02-construction/implementation/UC-02/runs/UC-02-GPT-6-Luna/approved-prompt/UC-02-coding-prompt.md",
+    "sha256": "sha256:5f40970e7bcce419ea4266f62be3c90f6bf0ebb6b4a3d21543aa315e23407e4c"
+  },
+  "created_by": "measure_prompt_close",
+  "prompt_close_turn_id": "01a2562b-5b00-7401-8dde-43387f5912d8"
+}

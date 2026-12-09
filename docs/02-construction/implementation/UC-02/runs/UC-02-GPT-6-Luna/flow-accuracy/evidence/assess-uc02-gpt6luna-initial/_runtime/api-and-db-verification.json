@@ -1,0 +1,279 @@
+{
+  "note": "Supplemental direct backend API and MySQL 8.4 verification (sanitized, no tokens)",
+  "api_results": {
+    "bf1_join": [
+      201,
+      {
+        "success": true,
+        "message": "Session joined successfully",
+        "data": {
+          "participant": {
+            "id": "8c2af60a-834a-4322-9a57-ffc0428ac7ca",
+            "sessionId": "11111111-1111-4111-8111-111111111101",
+            "principalId": "22222222-2222-4222-8222-222222222201",
+            "userId": "audit-bf1-user",
+            "displayName": "Alex Morgan",
+            "role": "HOST",
+            "status": "JOINED",
+            "joinedAt": "2026-12-08T15:53:09.086Z",
+            "leftAt": null,
+            "microphoneEnabled": true,
+            "cameraEnabled": false,
+            "version": 1
+          },
+          "session": {
+            "id": "11111111-1111-4111-8111-111111111101",
+            "kind": "VIDEO_CONFERENCE",
+            "status": "LIVE",
+            "hostParticipantId": "8c2af60a-834a-4322-9a57-ffc0428ac7ca",
+            "version": 1,
+            "participantCount": 1
+          },
+          "stream": null,
+          "media": {
+            "participantId": "8c2af60a-834a-4322-9a57-ffc0428ac7ca",
+            "microphoneDeviceId": null,
+            "cameraDeviceId": null,
+            "speakerDeviceId": null,
+            "virtualBackgroundId": null,
+            "updatedAt": "2026-12-08T15:53:09.086Z"
+          },
+          "view": {
+            "participantId": "8c2af60a-834a-4322-9a57-ffc0428ac7ca",
+            "layout": "EQUAL_PROMINENCE",
+            "focusedParticipantId": null,
+            "sidePanel": null,
+            "pictureInPicture": false,
+            "updatedAt": "2026-12-08T15:53:09.086Z"
+          }
+        }
+      }
+    ],
+    "bf1_replay": [
+      201,
+      {
+        "data": {
+          "view": {
+            "layout": "EQUAL_PROMINENCE",
+            "sidePanel": null,
+            "updatedAt": "2026-12-08T15:53:09.086Z",
+            "participantId": "8c2af60a-834a-4322-9a57-ffc0428ac7ca",
+            "pictureInPicture": false,
+            "focusedParticipantId": null
+          },
+          "media": {
+            "updatedAt": "2026-12-08T15:53:09.086Z",
+            "participantId": "8c2af60a-834a-4322-9a57-ffc0428ac7ca",
+            "cameraDeviceId": null,
+            "speakerDeviceId": null,
+            "microphoneDeviceId": null,
+            "virtualBackgroundId": null
+          },
+          "stream": null,
+          "session": {
+            "id": "11111111-1111-4111-8111-111111111101",
+            "kind": "VIDEO_CONFERENCE",
+            "status": "LIVE",
+            "version": 1,
+            "participantCount": 1,
+            "hostParticipantId": "8c2af60a-834a-4322-9a57-ffc0428ac7ca"
+          },
+          "participant": {
+            "id": "8c2af60a-834a-4322-9a57-ffc0428ac7ca",
+            "role": "HOST",
+            "leftAt": null,
+            "status": "JOINED",
+            "userId": "audit-bf1-user",
+            "version": 1,
+            "joinedAt": "2026-12-08T15:53:09.086Z",
+            "sessionId": "11111111-1111-4111-8111-111111111101",
+            "displayName": "Alex Morgan",
+            "principalId": "22222222-2222-4222-8222-222222222201",
+            "cameraEnabled": false,
+            "microphoneEnabled": true
+          }
+        },
+        "message": "Session joined successfully",
+        "success": true
+      }
+    ],
+    "bf1_conflict": [
+      409,
+      {
+        "success": false,
+        "statusCode": 409,
+        "message": "The idempotency key was used with a different command",
+        "path": "/api/v1/sessions/11111111-1111-4111-8111-111111111101/participants",
+        "timestamp": "2026-12-08T15:53:09.127Z"
+      }
+    ],
+    "bf1_duplicate": [
+      409,
+      {
+        "success": false,
+        "statusCode": 409,
+        "message": "The participant has already joined this session",
+        "path": "/api/v1/sessions/11111111-1111-4111-8111-111111111101/participants",
+        "timestamp": "2026-12-08T15:53:09.130Z"
+      }
+    ],
+    "bf1_state": [
+      200,
+      {
+        "success": true,
+        "message": "Session state loaded successfully",
+        "data": {
+          "session": {
+            "id": "11111111-1111-4111-8111-111111111101",
+            "kind": "VIDEO_CONFERENCE",
+            "status": "LIVE",
+            "hostParticipantId": "8c2af60a-834a-4322-9a57-ffc0428ac7ca",
+            "version": 1
+          },
+          "selfParticipant": {
+            "id": "8c2af60a-834a-4322-9a57-ffc0428ac7ca",
+            "sessionId": "11111111-1111-4111-8111-111111111101",
+            "principalId": "22222222-2222-4222-8222-222222222201",
+            "userId": "audit-bf1-user",
+            "displayName": "Alex Morgan",
+            "role": "HOST",
+            "status": "JOINED",
+            "joinedAt": "2026-12-08T15:53:09.086Z",
+            "leftAt": null,
+            "microphoneEnabled": true,
+            "cameraEnabled": false,
+            "version": 1
+          },
+          "stream": null,
+          "recording": null,
+          "share": null,
+          "media": {
+            "participantId": "8c2af60a-834a-4322-9a57-ffc0428ac7ca",
+            "microphoneDeviceId": null,
+            "cameraDeviceId": null,
+            "speakerDeviceId": null,
+            "virtualBackgroundId": null,
+            "updatedAt": "2026-12-08T15:53:09.086Z"
+          },
+          "view": {
+            "participantId": "8c2af60a-834a-4322-9a57-ffc0428ac7ca",
+            "layout": "EQUAL_PROMINENCE",
+            "focusedParticipantId": null,
+            "sidePanel": null,
+            "pictureInPicture": false,
+            "updatedAt": "2026-12-08T15:53:09.086Z"
+          },
+          "stageRequests": [],
+          "reactions": [],
+          "nextReactionCursor": ""
+        }
+      }
+    ],
+    "af1_join": [
+      201,
+      {
+        "success": true,
+        "message": "Session joined successfully",
+        "data": {
+          "participant": {
+            "id": "a086b9b5-8b3b-4a62-a963-df493c22b74b",
+            "sessionId": "11111111-1111-4111-8111-111111111102",
+            "principalId": "22222222-2222-4222-8222-222222222202",
+            "userId": "audit-af1-user",
+            "displayName": "Taylor Chen",
+            "role": "BROADCASTER",
+            "status": "JOINED",
+            "joinedAt": "2026-12-08T15:53:09.142Z",
+            "leftAt": null,
+            "microphoneEnabled": true,
+            "cameraEnabled": false,
+            "version": 1
+          },
+          "session": {
+            "id": "11111111-1111-4111-8111-111111111102",
+            "kind": "VIDEO_CONFERENCE",
+            "status": "LOBBY",
+            "hostParticipantId": null,
+            "version": 1,
+            "participantCount": 1
+          },
+          "stream": null,
+          "media": {
+            "participantId": "a086b9b5-8b3b-4a62-a963-df493c22b74b",
+            "microphoneDeviceId": "mic-1",
+            "cameraDeviceId": null,
+            "speakerDeviceId": "spk-1",
+            "virtualBackgroundId": null,
+            "updatedAt": "2026-12-08T15:53:09.142Z"
+          },
+          "view": {
+            "participantId": "a086b9b5-8b3b-4a62-a963-df493c22b74b",
+            "layout": "EQUAL_PROMINENCE",
+            "focusedParticipantId": null,
+            "sidePanel": null,
+            "pictureInPicture": false,
+            "updatedAt": "2026-12-08T15:53:09.142Z"
+          }
+        }
+      }
+    ],
+    "ef1_join": [
+      409,
+      {
+        "success": false,
+        "statusCode": 409,
+        "message": "The session cannot be joined",
+        "path": "/api/v1/sessions/11111111-1111-4111-8111-111111111103/participants",
+        "timestamp": "2026-12-08T15:53:09.155Z"
+      }
+    ],
+    "br01_mismatch": [
+      403,
+      {
+        "success": false,
+        "statusCode": 403,
+        "message": "The operation is rejected for the supplied access context",
+        "path": "/api/v1/sessions/11111111-1111-4111-8111-111111111102/participants",
+        "timestamp": "2026-12-08T15:53:09.157Z"
+      }
+    ],
+    "br04_blank_name": [
+      422,
+      {
+        "success": false,
+        "statusCode": 422,
+        "message": "The display name must contain 1 to 50 characters",
+        "path": "/api/v1/sessions/11111111-1111-4111-8111-111111111102/participants",
+        "timestamp": "2026-12-08T15:53:09.158Z"
+      }
+    ]
+  },
+  "mysql_verified": {
+    "bf1_session": {
+      "id": "11111111-1111-4111-8111-111111111101",
+      "status": "LIVE",
+      "version": 1,
+      "participant_role": "HOST",
+      "display_name": "Alex Morgan",
+      "media_preference_created": true,
+      "view_preference_created": true,
+      "idempotency_ttl_hours": 24
+    },
+    "af1_session": {
+      "id": "11111111-1111-4111-8111-111111111102",
+      "status": "LOBBY",
+      "version": 1,
+      "participant_role": "BROADCASTER",
+      "display_name": "Taylor Chen",
+      "media_preference_created": true,
+      "view_preference_created": true,
+      "idempotency_ttl_hours": 24
+    },
+    "ef1_session": {
+      "id": "11111111-1111-4111-8111-111111111103",
+      "status": "ENDED",
+      "version": 0,
+      "participants_count": 0
+    }
+  }
+}

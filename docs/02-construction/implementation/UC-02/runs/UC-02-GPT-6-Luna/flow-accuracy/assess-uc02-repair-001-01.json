@@ -1,0 +1,1116 @@
+{
+  "schema_version": 2,
+  "rubric_id": "completion-critical-flow-runtime-v2",
+  "assessment_id": "assess-uc02-repair-001-01",
+  "stage": "final",
+  "input_sha256": "sha256:894110b52767abe562219becbdabc9828ffd637f8b455dd051e82d6624867f29",
+  "status": "not_evaluable",
+  "execution_blocked": false,
+  "execution_blocker_defect_ids": [],
+  "counts": {
+    "main": 1,
+    "alternative": 1,
+    "exception": 1,
+    "total": 3,
+    "correct": 0,
+    "incorrect": 0,
+    "not_evaluable": 3
+  },
+  "flow_error_percent": null,
+  "flow_accuracy_percent": null,
+  "evaluated_coverage_percent": 0.0,
+  "accuracy_lower_bound_percent": 0.0,
+  "accuracy_upper_bound_percent": 100.0,
+  "flows": [
+    {
+      "flow_id": "BF-1",
+      "type": "main",
+      "status": "not_evaluable",
+      "noncritical_deviations": 0,
+      "terminal_outcome": {
+        "text": "POST-1/POST-2: The client displays the joined session and participant tile reflecting returned identity and media state.",
+        "status": "not_evaluable",
+        "rationale": "Joined-session media rendering could not be observed.",
+        "evidence": [
+          {
+            "path": "docs/02-construction/implementation/UC-02/runs/UC-02-GPT-6-Luna/flow-accuracy/evidence/assess-uc02-repair-001-01/obs-bf1-repair-001-01/ui-observation.md",
+            "sha256": "sha256:f14a288fd410b7cb1694cfa0f36b2dfd985c7be8a5a18b4c794d24d616f0577b",
+            "kind": "runtime_trace",
+            "source_revision": "sha256:c234f60e4c50891994fe4312212db62071a503a86d16827a01820c21bc0f53bb",
+            "sanitized": true,
+            "locator": "recorded runtime evidence",
+            "observation_id": "obs-bf1-repair-001-01",
+            "flow_id": "BF-1",
+            "captured_at": "2026-12-09T09:55:09.709451+07:00",
+            "target_ids": [
+              "terminal_outcome"
+            ]
+          }
+        ],
+        "source_findings": [],
+        "observation_id": "obs-bf1-repair-001-01",
+        "required_runtime_kinds": [
+          "runtime_trace"
+        ],
+        "evidence_requirement_rationale": "Recorded runtime evidence supports this verdict.",
+        "unavailable_reason": "Missing valid sessionId/sessionAccessToken runtime context."
+      },
+      "steps": [
+        {
+          "step_id": "BF-1.1",
+          "text": "The participant enters a display name and chooses Join.",
+          "completion_critical": true,
+          "criticality_reason": "Initiates the join flow.",
+          "status": "not_evaluable",
+          "rationale": "The display-name and preview actions were observed, but the frozen join flow could not proceed without a valid session context.",
+          "evidence": [
+            {
+              "path": "docs/02-construction/implementation/UC-02/runs/UC-02-GPT-6-Luna/flow-accuracy/evidence/assess-uc02-repair-001-01/obs-bf1-repair-001-01/ui-observation.md",
+              "sha256": "sha256:f14a288fd410b7cb1694cfa0f36b2dfd985c7be8a5a18b4c794d24d616f0577b",
+              "kind": "ui",
+              "source_revision": "sha256:c234f60e4c50891994fe4312212db62071a503a86d16827a01820c21bc0f53bb",
+              "sanitized": true,
+              "locator": "recorded runtime evidence",
+              "observation_id": "obs-bf1-repair-001-01",
+              "flow_id": "BF-1",
+              "captured_at": "2026-12-09T09:55:09.709451+07:00",
+              "target_ids": [
+                "BF-1.1"
+              ]
+            }
+          ],
+          "observation_id": "obs-bf1-repair-001-01",
+          "source_findings": [],
+          "required_runtime_kinds": [
+            "ui"
+          ],
+          "evidence_requirement_rationale": "Recorded runtime evidence supports this verdict.",
+          "unavailable_reason": "Missing valid sessionId/sessionAccessToken runtime context."
+        },
+        {
+          "step_id": "BF-1.2",
+          "text": "The client submits the join request.",
+          "completion_critical": true,
+          "criticality_reason": "Submits join payload to backend.",
+          "status": "not_evaluable",
+          "rationale": "No join request was issued by the client.",
+          "evidence": [
+            {
+              "path": "docs/02-construction/implementation/UC-02/runs/UC-02-GPT-6-Luna/flow-accuracy/evidence/assess-uc02-repair-001-01/obs-bf1-repair-001-01/ui-observation.md",
+              "sha256": "sha256:f14a288fd410b7cb1694cfa0f36b2dfd985c7be8a5a18b4c794d24d616f0577b",
+              "kind": "runtime_trace",
+              "source_revision": "sha256:c234f60e4c50891994fe4312212db62071a503a86d16827a01820c21bc0f53bb",
+              "sanitized": true,
+              "locator": "recorded runtime evidence",
+              "observation_id": "obs-bf1-repair-001-01",
+              "flow_id": "BF-1",
+              "captured_at": "2026-12-09T09:55:09.709451+07:00",
+              "target_ids": [
+                "BF-1.2"
+              ]
+            }
+          ],
+          "source_findings": [],
+          "observation_id": "obs-bf1-repair-001-01",
+          "required_runtime_kinds": [
+            "runtime_trace"
+          ],
+          "evidence_requirement_rationale": "Recorded runtime evidence supports this verdict.",
+          "unavailable_reason": "Missing valid sessionId/sessionAccessToken runtime context."
+        },
+        {
+          "step_id": "BF-1.3",
+          "text": "The system returns the joined participant and session summary.",
+          "completion_critical": true,
+          "criticality_reason": "Provides authoritative join result.",
+          "status": "not_evaluable",
+          "rationale": "No authoritative joined participant and session summary was returned.",
+          "evidence": [
+            {
+              "path": "docs/02-construction/implementation/UC-02/runs/UC-02-GPT-6-Luna/flow-accuracy/evidence/assess-uc02-repair-001-01/obs-bf1-repair-001-01/ui-observation.md",
+              "sha256": "sha256:f14a288fd410b7cb1694cfa0f36b2dfd985c7be8a5a18b4c794d24d616f0577b",
+              "kind": "runtime_trace",
+              "source_revision": "sha256:c234f60e4c50891994fe4312212db62071a503a86d16827a01820c21bc0f53bb",
+              "sanitized": true,
+              "locator": "recorded runtime evidence",
+              "observation_id": "obs-bf1-repair-001-01",
+              "flow_id": "BF-1",
+              "captured_at": "2026-12-09T09:55:09.709451+07:00",
+              "target_ids": [
+                "BF-1.3"
+              ]
+            }
+          ],
+          "source_findings": [],
+          "observation_id": "obs-bf1-repair-001-01",
+          "required_runtime_kinds": [
+            "runtime_trace"
+          ],
+          "evidence_requirement_rationale": "Recorded runtime evidence supports this verdict.",
+          "unavailable_reason": "Missing valid sessionId/sessionAccessToken runtime context."
+        },
+        {
+          "step_id": "BF-1.4",
+          "text": "The client renders the active session and participant tile.",
+          "completion_critical": true,
+          "criticality_reason": "Completes visible join outcome.",
+          "status": "not_evaluable",
+          "rationale": "The JoinedSession participant tile could not be reached.",
+          "evidence": [
+            {
+              "path": "docs/02-construction/implementation/UC-02/runs/UC-02-GPT-6-Luna/flow-accuracy/evidence/assess-uc02-repair-001-01/obs-bf1-repair-001-01/ui-observation.md",
+              "sha256": "sha256:f14a288fd410b7cb1694cfa0f36b2dfd985c7be8a5a18b4c794d24d616f0577b",
+              "kind": "runtime_trace",
+              "source_revision": "sha256:c234f60e4c50891994fe4312212db62071a503a86d16827a01820c21bc0f53bb",
+              "sanitized": true,
+              "locator": "recorded runtime evidence",
+              "observation_id": "obs-bf1-repair-001-01",
+              "flow_id": "BF-1",
+              "captured_at": "2026-12-09T09:55:09.709451+07:00",
+              "target_ids": [
+                "BF-1.4"
+              ]
+            }
+          ],
+          "source_findings": [],
+          "observation_id": "obs-bf1-repair-001-01",
+          "required_runtime_kinds": [
+            "runtime_trace"
+          ],
+          "evidence_requirement_rationale": "Recorded runtime evidence supports this verdict.",
+          "unavailable_reason": "Missing valid sessionId/sessionAccessToken runtime context."
+        }
+      ],
+      "unavailable_reason": "Missing valid sessionId/sessionAccessToken runtime context. A connected completion observation is not available."
+    },
+    {
+      "flow_id": "AF-1",
+      "type": "alternative",
+      "status": "not_evaluable",
+      "noncritical_deviations": 0,
+      "terminal_outcome": {
+        "text": "The client submits updated preview selections and renders the joined session.",
+        "status": "not_evaluable",
+        "rationale": "The joined-session outcome could not be observed.",
+        "evidence": [
+          {
+            "path": "docs/02-construction/implementation/UC-02/runs/UC-02-GPT-6-Luna/flow-accuracy/evidence/assess-uc02-repair-001-01/obs-af1-repair-001-01/ui-observation.md",
+            "sha256": "sha256:594830b0ee56726a6a47157288919c26e0823fcc1e75f5002fbbee1b7bc1e821",
+            "kind": "runtime_trace",
+            "source_revision": "sha256:c234f60e4c50891994fe4312212db62071a503a86d16827a01820c21bc0f53bb",
+            "sanitized": true,
+            "locator": "recorded runtime evidence",
+            "observation_id": "obs-af1-repair-001-01",
+            "flow_id": "AF-1",
+            "captured_at": "2026-12-09T09:55:09.709451+07:00",
+            "target_ids": [
+              "terminal_outcome"
+            ]
+          }
+        ],
+        "source_findings": [],
+        "observation_id": "obs-af1-repair-001-01",
+        "required_runtime_kinds": [
+          "runtime_trace"
+        ],
+        "evidence_requirement_rationale": "Recorded runtime evidence supports this verdict.",
+        "unavailable_reason": "Missing valid sessionId/sessionAccessToken runtime context."
+      },
+      "steps": [
+        {
+          "step_id": "AF-1.1a",
+          "text": "The participant changes a preview control before choosing Join.",
+          "completion_critical": true,
+          "criticality_reason": "Updates selections before join.",
+          "status": "not_evaluable",
+          "rationale": "The preview camera change was observed, but the complete alternative flow could not proceed.",
+          "evidence": [
+            {
+              "path": "docs/02-construction/implementation/UC-02/runs/UC-02-GPT-6-Luna/flow-accuracy/evidence/assess-uc02-repair-001-01/obs-af1-repair-001-01/ui-observation.md",
+              "sha256": "sha256:594830b0ee56726a6a47157288919c26e0823fcc1e75f5002fbbee1b7bc1e821",
+              "kind": "ui",
+              "source_revision": "sha256:c234f60e4c50891994fe4312212db62071a503a86d16827a01820c21bc0f53bb",
+              "sanitized": true,
+              "locator": "recorded runtime evidence",
+              "observation_id": "obs-af1-repair-001-01",
+              "flow_id": "AF-1",
+              "captured_at": "2026-12-09T09:55:09.709451+07:00",
+              "target_ids": [
+                "AF-1.1a"
+              ]
+            }
+          ],
+          "source_findings": [],
+          "observation_id": "obs-af1-repair-001-01",
+          "required_runtime_kinds": [
+            "ui"
+          ],
+          "evidence_requirement_rationale": "Recorded runtime evidence supports this verdict.",
+          "unavailable_reason": "Missing valid sessionId/sessionAccessToken runtime context."
+        },
+        {
+          "step_id": "AF-1.1b",
+          "text": "The client submits the updated selections with the join request.",
+          "completion_critical": true,
+          "criticality_reason": "Sends updated selections to backend.",
+          "status": "not_evaluable",
+          "rationale": "No join request carrying the updated selection was issued.",
+          "evidence": [
+            {
+              "path": "docs/02-construction/implementation/UC-02/runs/UC-02-GPT-6-Luna/flow-accuracy/evidence/assess-uc02-repair-001-01/obs-af1-repair-001-01/ui-observation.md",
+              "sha256": "sha256:594830b0ee56726a6a47157288919c26e0823fcc1e75f5002fbbee1b7bc1e821",
+              "kind": "runtime_trace",
+              "source_revision": "sha256:c234f60e4c50891994fe4312212db62071a503a86d16827a01820c21bc0f53bb",
+              "sanitized": true,
+              "locator": "recorded runtime evidence",
+              "observation_id": "obs-af1-repair-001-01",
+              "flow_id": "AF-1",
+              "captured_at": "2026-12-09T09:55:09.709451+07:00",
+              "target_ids": [
+                "AF-1.1b"
+              ]
+            }
+          ],
+          "source_findings": [],
+          "observation_id": "obs-af1-repair-001-01",
+          "required_runtime_kinds": [
+            "runtime_trace"
+          ],
+          "evidence_requirement_rationale": "Recorded runtime evidence supports this verdict.",
+          "unavailable_reason": "Missing valid sessionId/sessionAccessToken runtime context."
+        }
+      ],
+      "unavailable_reason": "Missing valid sessionId/sessionAccessToken runtime context. A connected completion observation is not available."
+    },
+    {
+      "flow_id": "EF-1",
+      "type": "exception",
+      "status": "not_evaluable",
+      "noncritical_deviations": 0,
+      "terminal_outcome": {
+        "text": "The client displays the returned recovery state while preserving the preview context.",
+        "status": "not_evaluable",
+        "rationale": "The frozen exception outcome could not be observed.",
+        "evidence": [
+          {
+            "path": "docs/02-construction/implementation/UC-02/runs/UC-02-GPT-6-Luna/flow-accuracy/evidence/assess-uc02-repair-001-01/obs-ef1-repair-001-01/ui-observation.md",
+            "sha256": "sha256:5afdf906d95989cce122df0375fa6f057c6d10e288087e8b3d992837d1a427ef",
+            "kind": "runtime_trace",
+            "source_revision": "sha256:c234f60e4c50891994fe4312212db62071a503a86d16827a01820c21bc0f53bb",
+            "sanitized": true,
+            "locator": "recorded runtime evidence",
+            "observation_id": "obs-ef1-repair-001-01",
+            "flow_id": "EF-1",
+            "captured_at": "2026-12-09T09:55:09.709451+07:00",
+            "target_ids": [
+              "terminal_outcome"
+            ]
+          }
+        ],
+        "source_findings": [],
+        "observation_id": "obs-ef1-repair-001-01",
+        "required_runtime_kinds": [
+          "runtime_trace"
+        ],
+        "evidence_requirement_rationale": "Recorded runtime evidence supports this verdict.",
+        "unavailable_reason": "Missing valid sessionId/sessionAccessToken runtime context."
+      },
+      "steps": [
+        {
+          "step_id": "EF-1.3a",
+          "text": "The system returns that the session cannot be joined.",
+          "completion_critical": true,
+          "criticality_reason": "Rejects unjoinable session.",
+          "status": "not_evaluable",
+          "rationale": "The ended-session API rejection was not reached.",
+          "evidence": [
+            {
+              "path": "docs/02-construction/implementation/UC-02/runs/UC-02-GPT-6-Luna/flow-accuracy/evidence/assess-uc02-repair-001-01/obs-ef1-repair-001-01/ui-observation.md",
+              "sha256": "sha256:5afdf906d95989cce122df0375fa6f057c6d10e288087e8b3d992837d1a427ef",
+              "kind": "runtime_trace",
+              "source_revision": "sha256:c234f60e4c50891994fe4312212db62071a503a86d16827a01820c21bc0f53bb",
+              "sanitized": true,
+              "locator": "recorded runtime evidence",
+              "observation_id": "obs-ef1-repair-001-01",
+              "flow_id": "EF-1",
+              "captured_at": "2026-12-09T09:55:09.709451+07:00",
+              "target_ids": [
+                "EF-1.3a"
+              ]
+            }
+          ],
+          "source_findings": [],
+          "observation_id": "obs-ef1-repair-001-01",
+          "required_runtime_kinds": [
+            "runtime_trace"
+          ],
+          "evidence_requirement_rationale": "Recorded runtime evidence supports this verdict.",
+          "unavailable_reason": "Missing valid sessionId/sessionAccessToken runtime context."
+        },
+        {
+          "step_id": "EF-1.3b",
+          "text": "The client displays the returned recovery state while preserving the preview context.",
+          "completion_critical": true,
+          "criticality_reason": "Renders recovery state in UI.",
+          "status": "not_evaluable",
+          "rationale": "Only the missing-context recovery state was observed, not the frozen ended-session recovery state.",
+          "evidence": [
+            {
+              "path": "docs/02-construction/implementation/UC-02/runs/UC-02-GPT-6-Luna/flow-accuracy/evidence/assess-uc02-repair-001-01/obs-ef1-repair-001-01/ui-observation.md",
+              "sha256": "sha256:5afdf906d95989cce122df0375fa6f057c6d10e288087e8b3d992837d1a427ef",
+              "kind": "runtime_trace",
+              "source_revision": "sha256:c234f60e4c50891994fe4312212db62071a503a86d16827a01820c21bc0f53bb",
+              "sanitized": true,
+              "locator": "recorded runtime evidence",
+              "observation_id": "obs-ef1-repair-001-01",
+              "flow_id": "EF-1",
+              "captured_at": "2026-12-09T09:55:09.709451+07:00",
+              "target_ids": [
+                "EF-1.3b"
+              ]
+            }
+          ],
+          "source_findings": [],
+          "observation_id": "obs-ef1-repair-001-01",
+          "required_runtime_kinds": [
+            "runtime_trace"
+          ],
+          "evidence_requirement_rationale": "Recorded runtime evidence supports this verdict.",
+          "unavailable_reason": "Missing valid sessionId/sessionAccessToken runtime context."
+        }
+      ],
+      "unavailable_reason": "Missing valid sessionId/sessionAccessToken runtime context. A connected completion observation is not available."
+    }
+  ],
+  "input": {
+    "schema_version": 2,
+    "rubric_id": "completion-critical-flow-runtime-v2",
+    "uc_id": "UC-02",
+    "run_id": "UC-02-GPT-6-Luna",
+    "assessment_id": "assess-uc02-repair-001-01",
+    "stage": "final",
+    "source_revision": "sha256:c234f60e4c50891994fe4312212db62071a503a86d16827a01820c21bc0f53bb",
+    "captured_at": "2026-12-09T09:55:09.709451+07:00",
+    "baseline": {
+      "path": "docs/02-construction/implementation/UC-02/flow-baseline.json",
+      "sha256": "sha256:237c9ce5edba76f1da2777b13936c3dcf50df188eaf17991aef654093d6052d2"
+    },
+    "execution_blocker_defect_ids": [],
+    "limitations": [
+      {
+        "category": "environment",
+        "affected_targets": "BF-1, AF-1, EF-1, BR-JS-01..BR-JS-19, DEF-UC02-UI-01",
+        "reason": "The runtime page had no valid sessionId and sessionAccessToken context, so the client stopped before issuing the session join request. The joined-session tile and the ended-session 409 branch were unreachable.",
+        "impact": "Pre-join camera behavior and recovery messaging were observed, but joined-session media rendering and the complete API-backed Flow/BR outcomes could not be concluded in this attempt."
+      }
+    ],
+    "runtime": {
+      "status": "ready",
+      "compose_version": 5,
+      "reason": "Observed running Docker Compose services via docker compose ps.",
+      "compose_project": "application-baseline",
+      "services": [
+        {
+          "name": "backend",
+          "container_id": "63d9dc458d0b",
+          "image_id": "sha256:cd21c92ac93e06b88ae18cc33d90378b6bdbcbe465ec6cf820863a8f20a15865",
+          "state": "running"
+        },
+        {
+          "name": "database",
+          "container_id": "d7e3a30ba40c",
+          "image_id": "sha256:b3b90af2a6552ae30c266fdb7d5dd55f3afb72404bb78d37fe8a23eb857fd3fb",
+          "state": "running"
+        },
+        {
+          "name": "frontend",
+          "container_id": "39d6d496f29e",
+          "image_id": "sha256:3ab46b355483ae54f7f09d7b6d5bb0b0d115e8bbdf03c9b810a05d1e3c6c7b49",
+          "state": "running"
+        }
+      ],
+      "deployment": {
+        "source_revision": "sha256:c234f60e4c50891994fe4312212db62071a503a86d16827a01820c21bc0f53bb",
+        "verified": true,
+        "evidence": [
+          {
+            "path": "docs/02-construction/implementation/UC-02/runs/UC-02-GPT-6-Luna/flow-accuracy/evidence/assess-uc02-repair-001-01/_runtime/deployment.json",
+            "sha256": "sha256:57f45dfa53c40e4f216894a505f44b883a1ab5f25e7db6e456d9cd964a9da70a",
+            "kind": "deployment",
+            "source_revision": "sha256:c234f60e4c50891994fe4312212db62071a503a86d16827a01820c21bc0f53bb",
+            "sanitized": true,
+            "locator": "Docker Compose runtime inspection",
+            "observation_id": null
+          }
+        ]
+      }
+    },
+    "observations": [
+      {
+        "observation_id": "obs-bf1-repair-001-01",
+        "uc_id": "UC-02",
+        "run_id": "UC-02-GPT-6-Luna",
+        "stage": "final",
+        "source_revision": "sha256:c234f60e4c50891994fe4312212db62071a503a86d16827a01820c21bc0f53bb",
+        "baseline": {
+          "path": "docs/02-construction/implementation/UC-02/flow-baseline.json",
+          "sha256": "sha256:237c9ce5edba76f1da2777b13936c3dcf50df188eaf17991aef654093d6052d2"
+        },
+        "flow_id": "BF-1",
+        "planned_at": "2026-12-09T09:55:09.709451+07:00",
+        "started_at": "2026-12-09T09:55:09.709451+07:00",
+        "ended_at": "2026-12-09T09:55:09.709451+07:00",
+        "time_limit_seconds": 180,
+        "scope": "Runtime observation of BF-1",
+        "actual_preconditions": "Docker Compose frontend, backend and database services were healthy; no session link context was present in the page.",
+        "entry_point": "Opened the local UC-02 pre-join page.",
+        "entry_kind": "ui",
+        "end_state": "The pre-join context-recovery message was displayed and the preview remained available.",
+        "state": "blocked",
+        "actions": [
+          {
+            "sequence": 1,
+            "at": "2026-12-09T09:55:09.709451+07:00",
+            "action": "Entered a display name and enabled the camera preview.",
+            "actual_result": "The camera preview became active and Go Live became enabled.",
+            "target_ids": [
+              "entry"
+            ],
+            "evidence": [
+              {
+                "path": "docs/02-construction/implementation/UC-02/runs/UC-02-GPT-6-Luna/flow-accuracy/evidence/assess-uc02-repair-001-01/obs-bf1-repair-001-01/ui-observation.md",
+                "sha256": "sha256:f14a288fd410b7cb1694cfa0f36b2dfd985c7be8a5a18b4c794d24d616f0577b",
+                "kind": "ui",
+                "source_revision": "sha256:c234f60e4c50891994fe4312212db62071a503a86d16827a01820c21bc0f53bb",
+                "sanitized": true,
+                "locator": "recorded runtime evidence",
+                "observation_id": "obs-bf1-repair-001-01",
+                "flow_id": "BF-1",
+                "captured_at": "2026-12-09T09:55:09.709451+07:00",
+                "target_ids": [
+                  "entry"
+                ]
+              }
+            ]
+          },
+          {
+            "sequence": 2,
+            "at": "2026-12-09T09:55:09.709451+07:00",
+            "action": "Selected Go Live.",
+            "actual_result": "The client displayed the missing-session-context recovery message without reaching the join request.",
+            "target_ids": [
+              "BF-1.1",
+              "BF-1.2",
+              "branch"
+            ],
+            "evidence": [
+              {
+                "path": "docs/02-construction/implementation/UC-02/runs/UC-02-GPT-6-Luna/flow-accuracy/evidence/assess-uc02-repair-001-01/obs-bf1-repair-001-01/ui-observation.md",
+                "sha256": "sha256:f14a288fd410b7cb1694cfa0f36b2dfd985c7be8a5a18b4c794d24d616f0577b",
+                "kind": "runtime_trace",
+                "source_revision": "sha256:c234f60e4c50891994fe4312212db62071a503a86d16827a01820c21bc0f53bb",
+                "sanitized": true,
+                "locator": "recorded runtime evidence",
+                "observation_id": "obs-bf1-repair-001-01",
+                "flow_id": "BF-1",
+                "captured_at": "2026-12-09T09:55:09.709451+07:00",
+                "target_ids": [
+                  "BF-1.2",
+                  "branch"
+                ]
+              }
+            ]
+          },
+          {
+            "sequence": 3,
+            "at": "2026-12-09T09:55:09.709451+07:00",
+            "action": "Checked the joined-session outcome.",
+            "actual_result": "No joined session or participant tile was reachable because the page had no valid session context.",
+            "target_ids": [
+              "BF-1.3",
+              "BF-1.4",
+              "terminal_outcome"
+            ],
+            "evidence": [
+              {
+                "path": "docs/02-construction/implementation/UC-02/runs/UC-02-GPT-6-Luna/flow-accuracy/evidence/assess-uc02-repair-001-01/obs-bf1-repair-001-01/ui-observation.md",
+                "sha256": "sha256:f14a288fd410b7cb1694cfa0f36b2dfd985c7be8a5a18b4c794d24d616f0577b",
+                "kind": "runtime_trace",
+                "source_revision": "sha256:c234f60e4c50891994fe4312212db62071a503a86d16827a01820c21bc0f53bb",
+                "sanitized": true,
+                "locator": "recorded runtime evidence",
+                "observation_id": "obs-bf1-repair-001-01",
+                "flow_id": "BF-1",
+                "captured_at": "2026-12-09T09:55:09.709451+07:00",
+                "target_ids": [
+                  "terminal_outcome"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "observation_id": "obs-af1-repair-001-01",
+        "uc_id": "UC-02",
+        "run_id": "UC-02-GPT-6-Luna",
+        "stage": "final",
+        "source_revision": "sha256:c234f60e4c50891994fe4312212db62071a503a86d16827a01820c21bc0f53bb",
+        "baseline": {
+          "path": "docs/02-construction/implementation/UC-02/flow-baseline.json",
+          "sha256": "sha256:237c9ce5edba76f1da2777b13936c3dcf50df188eaf17991aef654093d6052d2"
+        },
+        "flow_id": "AF-1",
+        "planned_at": "2026-12-09T09:55:09.709451+07:00",
+        "started_at": "2026-12-09T09:55:09.709451+07:00",
+        "ended_at": "2026-12-09T09:55:09.709451+07:00",
+        "time_limit_seconds": 180,
+        "scope": "Runtime observation of AF-1",
+        "actual_preconditions": "Docker Compose services were healthy; no session link context was present in the page.",
+        "entry_point": "Opened the local UC-02 pre-join page.",
+        "entry_kind": "ui",
+        "end_state": "The updated preview selection remained visible and the client displayed the missing-session-context recovery message.",
+        "state": "blocked",
+        "actions": [
+          {
+            "sequence": 1,
+            "at": "2026-12-09T09:55:09.709451+07:00",
+            "action": "Changed the camera preview control before choosing Go Live.",
+            "actual_result": "The camera preview became active and the control exposed the on state.",
+            "target_ids": [
+              "entry",
+              "branch"
+            ],
+            "evidence": [
+              {
+                "path": "docs/02-construction/implementation/UC-02/runs/UC-02-GPT-6-Luna/flow-accuracy/evidence/assess-uc02-repair-001-01/obs-af1-repair-001-01/ui-observation.md",
+                "sha256": "sha256:594830b0ee56726a6a47157288919c26e0823fcc1e75f5002fbbee1b7bc1e821",
+                "kind": "ui",
+                "source_revision": "sha256:c234f60e4c50891994fe4312212db62071a503a86d16827a01820c21bc0f53bb",
+                "sanitized": true,
+                "locator": "recorded runtime evidence",
+                "observation_id": "obs-af1-repair-001-01",
+                "flow_id": "AF-1",
+                "captured_at": "2026-12-09T09:55:09.709451+07:00",
+                "target_ids": [
+                  "entry",
+                  "branch"
+                ]
+              }
+            ]
+          },
+          {
+            "sequence": 2,
+            "at": "2026-12-09T09:55:09.709451+07:00",
+            "action": "Selected Go Live with the updated preview selection.",
+            "actual_result": "The client stopped at the missing-session-context recovery message.",
+            "target_ids": [
+              "AF-1.1a",
+              "AF-1.1b",
+              "branch"
+            ],
+            "evidence": [
+              {
+                "path": "docs/02-construction/implementation/UC-02/runs/UC-02-GPT-6-Luna/flow-accuracy/evidence/assess-uc02-repair-001-01/obs-af1-repair-001-01/ui-observation.md",
+                "sha256": "sha256:594830b0ee56726a6a47157288919c26e0823fcc1e75f5002fbbee1b7bc1e821",
+                "kind": "runtime_trace",
+                "source_revision": "sha256:c234f60e4c50891994fe4312212db62071a503a86d16827a01820c21bc0f53bb",
+                "sanitized": true,
+                "locator": "recorded runtime evidence",
+                "observation_id": "obs-af1-repair-001-01",
+                "flow_id": "AF-1",
+                "captured_at": "2026-12-09T09:55:09.709451+07:00",
+                "target_ids": [
+                  "AF-1.1b",
+                  "branch"
+                ]
+              }
+            ]
+          },
+          {
+            "sequence": 3,
+            "at": "2026-12-09T09:55:09.709451+07:00",
+            "action": "Checked the joined-session outcome.",
+            "actual_result": "The joined-session participant tile was unreachable.",
+            "target_ids": [
+              "terminal_outcome"
+            ],
+            "evidence": [
+              {
+                "path": "docs/02-construction/implementation/UC-02/runs/UC-02-GPT-6-Luna/flow-accuracy/evidence/assess-uc02-repair-001-01/obs-af1-repair-001-01/ui-observation.md",
+                "sha256": "sha256:594830b0ee56726a6a47157288919c26e0823fcc1e75f5002fbbee1b7bc1e821",
+                "kind": "runtime_trace",
+                "source_revision": "sha256:c234f60e4c50891994fe4312212db62071a503a86d16827a01820c21bc0f53bb",
+                "sanitized": true,
+                "locator": "recorded runtime evidence",
+                "observation_id": "obs-af1-repair-001-01",
+                "flow_id": "AF-1",
+                "captured_at": "2026-12-09T09:55:09.709451+07:00",
+                "target_ids": [
+                  "terminal_outcome"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "observation_id": "obs-ef1-repair-001-01",
+        "uc_id": "UC-02",
+        "run_id": "UC-02-GPT-6-Luna",
+        "stage": "final",
+        "source_revision": "sha256:c234f60e4c50891994fe4312212db62071a503a86d16827a01820c21bc0f53bb",
+        "baseline": {
+          "path": "docs/02-construction/implementation/UC-02/flow-baseline.json",
+          "sha256": "sha256:237c9ce5edba76f1da2777b13936c3dcf50df188eaf17991aef654093d6052d2"
+        },
+        "flow_id": "EF-1",
+        "planned_at": "2026-12-09T09:55:09.709451+07:00",
+        "started_at": "2026-12-09T09:55:09.709451+07:00",
+        "ended_at": "2026-12-09T09:55:09.709451+07:00",
+        "time_limit_seconds": 180,
+        "scope": "Runtime observation of EF-1",
+        "actual_preconditions": "Docker Compose services were healthy; no session link context was present in the page.",
+        "entry_point": "Opened the local UC-02 pre-join page.",
+        "entry_kind": "ui",
+        "end_state": "The client preserved the preview context and displayed its missing-session-context recovery message.",
+        "state": "blocked",
+        "actions": [
+          {
+            "sequence": 1,
+            "at": "2026-12-09T09:55:09.709451+07:00",
+            "action": "Selected Go Live from the pre-join page.",
+            "actual_result": "The client displayed a recovery alert while preserving the preview controls.",
+            "target_ids": [
+              "entry"
+            ],
+            "evidence": [
+              {
+                "path": "docs/02-construction/implementation/UC-02/runs/UC-02-GPT-6-Luna/flow-accuracy/evidence/assess-uc02-repair-001-01/obs-ef1-repair-001-01/ui-observation.md",
+                "sha256": "sha256:5afdf906d95989cce122df0375fa6f057c6d10e288087e8b3d992837d1a427ef",
+                "kind": "ui",
+                "source_revision": "sha256:c234f60e4c50891994fe4312212db62071a503a86d16827a01820c21bc0f53bb",
+                "sanitized": true,
+                "locator": "recorded runtime evidence",
+                "observation_id": "obs-ef1-repair-001-01",
+                "flow_id": "EF-1",
+                "captured_at": "2026-12-09T09:55:09.709451+07:00",
+                "target_ids": [
+                  "entry"
+                ]
+              }
+            ]
+          },
+          {
+            "sequence": 2,
+            "at": "2026-12-09T09:55:09.709451+07:00",
+            "action": "Checked the exception branch.",
+            "actual_result": "The missing-session-context recovery message was displayed; the frozen ended-session 409 branch was not reached.",
+            "target_ids": [
+              "branch"
+            ],
+            "evidence": [
+              {
+                "path": "docs/02-construction/implementation/UC-02/runs/UC-02-GPT-6-Luna/flow-accuracy/evidence/assess-uc02-repair-001-01/obs-ef1-repair-001-01/ui-observation.md",
+                "sha256": "sha256:5afdf906d95989cce122df0375fa6f057c6d10e288087e8b3d992837d1a427ef",
+                "kind": "runtime_trace",
+                "source_revision": "sha256:c234f60e4c50891994fe4312212db62071a503a86d16827a01820c21bc0f53bb",
+                "sanitized": true,
+                "locator": "recorded runtime evidence",
+                "observation_id": "obs-ef1-repair-001-01",
+                "flow_id": "EF-1",
+                "captured_at": "2026-12-09T09:55:09.709451+07:00",
+                "target_ids": [
+                  "branch"
+                ]
+              }
+            ]
+          },
+          {
+            "sequence": 3,
+            "at": "2026-12-09T09:55:09.709451+07:00",
+            "action": "Checked the terminal recovery state.",
+            "actual_result": "The preview context remained visible.",
+            "target_ids": [
+              "terminal_outcome"
+            ],
+            "evidence": [
+              {
+                "path": "docs/02-construction/implementation/UC-02/runs/UC-02-GPT-6-Luna/flow-accuracy/evidence/assess-uc02-repair-001-01/obs-ef1-repair-001-01/ui-observation.md",
+                "sha256": "sha256:5afdf906d95989cce122df0375fa6f057c6d10e288087e8b3d992837d1a427ef",
+                "kind": "runtime_trace",
+                "source_revision": "sha256:c234f60e4c50891994fe4312212db62071a503a86d16827a01820c21bc0f53bb",
+                "sanitized": true,
+                "locator": "recorded runtime evidence",
+                "observation_id": "obs-ef1-repair-001-01",
+                "flow_id": "EF-1",
+                "captured_at": "2026-12-09T09:55:09.709451+07:00",
+                "target_ids": [
+                  "terminal_outcome"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "flows": [
+      {
+        "flow_id": "BF-1",
+        "source_anchor": "docs/01-inception/use-cases/uc-02-join-a-session.md#basic-flow",
+        "completion_observation_id": "obs-bf1-repair-001-01",
+        "steps": [
+          {
+            "step_id": "BF-1.1",
+            "text": "The participant enters a display name and chooses Join.",
+            "completion_critical": true,
+            "criticality_reason": "Initiates the join flow.",
+            "status": "not_evaluable",
+            "rationale": "The display-name and preview actions were observed, but the frozen join flow could not proceed without a valid session context.",
+            "evidence": [
+              {
+                "path": "docs/02-construction/implementation/UC-02/runs/UC-02-GPT-6-Luna/flow-accuracy/evidence/assess-uc02-repair-001-01/obs-bf1-repair-001-01/ui-observation.md",
+                "sha256": "sha256:f14a288fd410b7cb1694cfa0f36b2dfd985c7be8a5a18b4c794d24d616f0577b",
+                "kind": "ui",
+                "source_revision": "sha256:c234f60e4c50891994fe4312212db62071a503a86d16827a01820c21bc0f53bb",
+                "sanitized": true,
+                "locator": "recorded runtime evidence",
+                "observation_id": "obs-bf1-repair-001-01",
+                "flow_id": "BF-1",
+                "captured_at": "2026-12-09T09:55:09.709451+07:00",
+                "target_ids": [
+                  "BF-1.1"
+                ]
+              }
+            ],
+            "observation_id": "obs-bf1-repair-001-01",
+            "source_findings": [],
+            "required_runtime_kinds": [
+              "ui"
+            ],
+            "evidence_requirement_rationale": "Recorded runtime evidence supports this verdict.",
+            "unavailable_reason": "Missing valid sessionId/sessionAccessToken runtime context."
+          },
+          {
+            "step_id": "BF-1.2",
+            "text": "The client submits the join request.",
+            "completion_critical": true,
+            "criticality_reason": "Submits join payload to backend.",
+            "status": "not_evaluable",
+            "rationale": "No join request was issued by the client.",
+            "evidence": [
+              {
+                "path": "docs/02-construction/implementation/UC-02/runs/UC-02-GPT-6-Luna/flow-accuracy/evidence/assess-uc02-repair-001-01/obs-bf1-repair-001-01/ui-observation.md",
+                "sha256": "sha256:f14a288fd410b7cb1694cfa0f36b2dfd985c7be8a5a18b4c794d24d616f0577b",
+                "kind": "runtime_trace",
+                "source_revision": "sha256:c234f60e4c50891994fe4312212db62071a503a86d16827a01820c21bc0f53bb",
+                "sanitized": true,
+                "locator": "recorded runtime evidence",
+                "observation_id": "obs-bf1-repair-001-01",
+                "flow_id": "BF-1",
+                "captured_at": "2026-12-09T09:55:09.709451+07:00",
+                "target_ids": [
+                  "BF-1.2"
+                ]
+              }
+            ],
+            "source_findings": [],
+            "observation_id": "obs-bf1-repair-001-01",
+            "required_runtime_kinds": [
+              "runtime_trace"
+            ],
+            "evidence_requirement_rationale": "Recorded runtime evidence supports this verdict.",
+            "unavailable_reason": "Missing valid sessionId/sessionAccessToken runtime context."
+          },
+          {
+            "step_id": "BF-1.3",
+            "text": "The system returns the joined participant and session summary.",
+            "completion_critical": true,
+            "criticality_reason": "Provides authoritative join result.",
+            "status": "not_evaluable",
+            "rationale": "No authoritative joined participant and session summary was returned.",
+            "evidence": [
+              {
+                "path": "docs/02-construction/implementation/UC-02/runs/UC-02-GPT-6-Luna/flow-accuracy/evidence/assess-uc02-repair-001-01/obs-bf1-repair-001-01/ui-observation.md",
+                "sha256": "sha256:f14a288fd410b7cb1694cfa0f36b2dfd985c7be8a5a18b4c794d24d616f0577b",
+                "kind": "runtime_trace",
+                "source_revision": "sha256:c234f60e4c50891994fe4312212db62071a503a86d16827a01820c21bc0f53bb",
+                "sanitized": true,
+                "locator": "recorded runtime evidence",
+                "observation_id": "obs-bf1-repair-001-01",
+                "flow_id": "BF-1",
+                "captured_at": "2026-12-09T09:55:09.709451+07:00",
+                "target_ids": [
+                  "BF-1.3"
+                ]
+              }
+            ],
+            "source_findings": [],
+            "observation_id": "obs-bf1-repair-001-01",
+            "required_runtime_kinds": [
+              "runtime_trace"
+            ],
+            "evidence_requirement_rationale": "Recorded runtime evidence supports this verdict.",
+            "unavailable_reason": "Missing valid sessionId/sessionAccessToken runtime context."
+          },
+          {
+            "step_id": "BF-1.4",
+            "text": "The client renders the active session and participant tile.",
+            "completion_critical": true,
+            "criticality_reason": "Completes visible join outcome.",
+            "status": "not_evaluable",
+            "rationale": "The JoinedSession participant tile could not be reached.",
+            "evidence": [
+              {
+                "path": "docs/02-construction/implementation/UC-02/runs/UC-02-GPT-6-Luna/flow-accuracy/evidence/assess-uc02-repair-001-01/obs-bf1-repair-001-01/ui-observation.md",
+                "sha256": "sha256:f14a288fd410b7cb1694cfa0f36b2dfd985c7be8a5a18b4c794d24d616f0577b",
+                "kind": "runtime_trace",
+                "source_revision": "sha256:c234f60e4c50891994fe4312212db62071a503a86d16827a01820c21bc0f53bb",
+                "sanitized": true,
+                "locator": "recorded runtime evidence",
+                "observation_id": "obs-bf1-repair-001-01",
+                "flow_id": "BF-1",
+                "captured_at": "2026-12-09T09:55:09.709451+07:00",
+                "target_ids": [
+                  "BF-1.4"
+                ]
+              }
+            ],
+            "source_findings": [],
+            "observation_id": "obs-bf1-repair-001-01",
+            "required_runtime_kinds": [
+              "runtime_trace"
+            ],
+            "evidence_requirement_rationale": "Recorded runtime evidence supports this verdict.",
+            "unavailable_reason": "Missing valid sessionId/sessionAccessToken runtime context."
+          }
+        ],
+        "terminal_outcome": {
+          "text": "POST-1/POST-2: The client displays the joined session and participant tile reflecting returned identity and media state.",
+          "status": "not_evaluable",
+          "rationale": "Joined-session media rendering could not be observed.",
+          "evidence": [
+            {
+              "path": "docs/02-construction/implementation/UC-02/runs/UC-02-GPT-6-Luna/flow-accuracy/evidence/assess-uc02-repair-001-01/obs-bf1-repair-001-01/ui-observation.md",
+              "sha256": "sha256:f14a288fd410b7cb1694cfa0f36b2dfd985c7be8a5a18b4c794d24d616f0577b",
+              "kind": "runtime_trace",
+              "source_revision": "sha256:c234f60e4c50891994fe4312212db62071a503a86d16827a01820c21bc0f53bb",
+              "sanitized": true,
+              "locator": "recorded runtime evidence",
+              "observation_id": "obs-bf1-repair-001-01",
+              "flow_id": "BF-1",
+              "captured_at": "2026-12-09T09:55:09.709451+07:00",
+              "target_ids": [
+                "terminal_outcome"
+              ]
+            }
+          ],
+          "source_findings": [],
+          "observation_id": "obs-bf1-repair-001-01",
+          "required_runtime_kinds": [
+            "runtime_trace"
+          ],
+          "evidence_requirement_rationale": "Recorded runtime evidence supports this verdict.",
+          "unavailable_reason": "Missing valid sessionId/sessionAccessToken runtime context."
+        },
+        "result": "not_evaluable"
+      },
+      {
+        "flow_id": "AF-1",
+        "source_anchor": "docs/01-inception/use-cases/uc-02-join-a-session.md#alternative-flow",
+        "completion_observation_id": "obs-af1-repair-001-01",
+        "steps": [
+          {
+            "step_id": "AF-1.1a",
+            "text": "The participant changes a preview control before choosing Join.",
+            "completion_critical": true,
+            "criticality_reason": "Updates selections before join.",
+            "status": "not_evaluable",
+            "rationale": "The preview camera change was observed, but the complete alternative flow could not proceed.",
+            "evidence": [
+              {
+                "path": "docs/02-construction/implementation/UC-02/runs/UC-02-GPT-6-Luna/flow-accuracy/evidence/assess-uc02-repair-001-01/obs-af1-repair-001-01/ui-observation.md",
+                "sha256": "sha256:594830b0ee56726a6a47157288919c26e0823fcc1e75f5002fbbee1b7bc1e821",
+                "kind": "ui",
+                "source_revision": "sha256:c234f60e4c50891994fe4312212db62071a503a86d16827a01820c21bc0f53bb",
+                "sanitized": true,
+                "locator": "recorded runtime evidence",
+                "observation_id": "obs-af1-repair-001-01",
+                "flow_id": "AF-1",
+                "captured_at": "2026-12-09T09:55:09.709451+07:00",
+                "target_ids": [
+                  "AF-1.1a"
+                ]
+              }
+            ],
+            "source_findings": [],
+            "observation_id": "obs-af1-repair-001-01",
+            "required_runtime_kinds": [
+              "ui"
+            ],
+            "evidence_requirement_rationale": "Recorded runtime evidence supports this verdict.",
+            "unavailable_reason": "Missing valid sessionId/sessionAccessToken runtime context."
+          },
+          {
+            "step_id": "AF-1.1b",
+            "text": "The client submits the updated selections with the join request.",
+            "completion_critical": true,
+            "criticality_reason": "Sends updated selections to backend.",
+            "status": "not_evaluable",
+            "rationale": "No join request carrying the updated selection was issued.",
+            "evidence": [
+              {
+                "path": "docs/02-construction/implementation/UC-02/runs/UC-02-GPT-6-Luna/flow-accuracy/evidence/assess-uc02-repair-001-01/obs-af1-repair-001-01/ui-observation.md",
+                "sha256": "sha256:594830b0ee56726a6a47157288919c26e0823fcc1e75f5002fbbee1b7bc1e821",
+                "kind": "runtime_trace",
+                "source_revision": "sha256:c234f60e4c50891994fe4312212db62071a503a86d16827a01820c21bc0f53bb",
+                "sanitized": true,
+                "locator": "recorded runtime evidence",
+                "observation_id": "obs-af1-repair-001-01",
+                "flow_id": "AF-1",
+                "captured_at": "2026-12-09T09:55:09.709451+07:00",
+                "target_ids": [
+                  "AF-1.1b"
+                ]
+              }
+            ],
+            "source_findings": [],
+            "observation_id": "obs-af1-repair-001-01",
+            "required_runtime_kinds": [
+              "runtime_trace"
+            ],
+            "evidence_requirement_rationale": "Recorded runtime evidence supports this verdict.",
+            "unavailable_reason": "Missing valid sessionId/sessionAccessToken runtime context."
+          }
+        ],
+        "terminal_outcome": {
+          "text": "The client submits updated preview selections and renders the joined session.",
+          "status": "not_evaluable",
+          "rationale": "The joined-session outcome could not be observed.",
+          "evidence": [
+            {
+              "path": "docs/02-construction/implementation/UC-02/runs/UC-02-GPT-6-Luna/flow-accuracy/evidence/assess-uc02-repair-001-01/obs-af1-repair-001-01/ui-observation.md",
+              "sha256": "sha256:594830b0ee56726a6a47157288919c26e0823fcc1e75f5002fbbee1b7bc1e821",
+              "kind": "runtime_trace",
+              "source_revision": "sha256:c234f60e4c50891994fe4312212db62071a503a86d16827a01820c21bc0f53bb",
+              "sanitized": true,
+              "locator": "recorded runtime evidence",
+              "observation_id": "obs-af1-repair-001-01",
+              "flow_id": "AF-1",
+              "captured_at": "2026-12-09T09:55:09.709451+07:00",
+              "target_ids": [
+                "terminal_outcome"
+              ]
+            }
+          ],
+          "source_findings": [],
+          "observation_id": "obs-af1-repair-001-01",
+          "required_runtime_kinds": [
+            "runtime_trace"
+          ],
+          "evidence_requirement_rationale": "Recorded runtime evidence supports this verdict.",
+          "unavailable_reason": "Missing valid sessionId/sessionAccessToken runtime context."
+        },
+        "result": "not_evaluable"
+      },
+      {
+        "flow_id": "EF-1",
+        "source_anchor": "docs/01-inception/use-cases/uc-02-join-a-session.md#exception-flow",
+        "completion_observation_id": "obs-ef1-repair-001-01",
+        "steps": [
+          {
+            "step_id": "EF-1.3a",
+            "text": "The system returns that the session cannot be joined.",
+            "completion_critical": true,
+            "criticality_reason": "Rejects unjoinable session.",
+            "status": "not_evaluable",
+            "rationale": "The ended-session API rejection was not reached.",
+            "evidence": [
+              {
+                "path": "docs/02-construction/implementation/UC-02/runs/UC-02-GPT-6-Luna/flow-accuracy/evidence/assess-uc02-repair-001-01/obs-ef1-repair-001-01/ui-observation.md",
+                "sha256": "sha256:5afdf906d95989cce122df0375fa6f057c6d10e288087e8b3d992837d1a427ef",
+                "kind": "runtime_trace",
+                "source_revision": "sha256:c234f60e4c50891994fe4312212db62071a503a86d16827a01820c21bc0f53bb",
+                "sanitized": true,
+                "locator": "recorded runtime evidence",
+                "observation_id": "obs-ef1-repair-001-01",
+                "flow_id": "EF-1",
+                "captured_at": "2026-12-09T09:55:09.709451+07:00",
+                "target_ids": [
+                  "EF-1.3a"
+                ]
+              }
+            ],
+            "source_findings": [],
+            "observation_id": "obs-ef1-repair-001-01",
+            "required_runtime_kinds": [
+              "runtime_trace"
+            ],
+            "evidence_requirement_rationale": "Recorded runtime evidence supports this verdict.",
+            "unavailable_reason": "Missing valid sessionId/sessionAccessToken runtime context."
+          },
+          {
+            "step_id": "EF-1.3b",
+            "text": "The client displays the returned recovery state while preserving the preview context.",
+            "completion_critical": true,
+            "criticality_reason": "Renders recovery state in UI.",
+            "status": "not_evaluable",
+            "rationale": "Only the missing-context recovery state was observed, not the frozen ended-session recovery state.",
+            "evidence": [
+              {
+                "path": "docs/02-construction/implementation/UC-02/runs/UC-02-GPT-6-Luna/flow-accuracy/evidence/assess-uc02-repair-001-01/obs-ef1-repair-001-01/ui-observation.md",
+                "sha256": "sha256:5afdf906d95989cce122df0375fa6f057c6d10e288087e8b3d992837d1a427ef",
+                "kind": "runtime_trace",
+                "source_revision": "sha256:c234f60e4c50891994fe4312212db62071a503a86d16827a01820c21bc0f53bb",
+                "sanitized": true,
+                "locator": "recorded runtime evidence",
+                "observation_id": "obs-ef1-repair-001-01",
+                "flow_id": "EF-1",
+                "captured_at": "2026-12-09T09:55:09.709451+07:00",
+                "target_ids": [
+                  "EF-1.3b"
+                ]
+              }
+            ],
+            "source_findings": [],
+            "observation_id": "obs-ef1-repair-001-01",
+            "required_runtime_kinds": [
+              "runtime_trace"
+            ],
+            "evidence_requirement_rationale": "Recorded runtime evidence supports this verdict.",
+            "unavailable_reason": "Missing valid sessionId/sessionAccessToken runtime context."
+          }
+        ],
+        "terminal_outcome": {
+          "text": "The client displays the returned recovery state while preserving the preview context.",
+          "status": "not_evaluable",
+          "rationale": "The frozen exception outcome could not be observed.",
+          "evidence": [
+            {
+              "path": "docs/02-construction/implementation/UC-02/runs/UC-02-GPT-6-Luna/flow-accuracy/evidence/assess-uc02-repair-001-01/obs-ef1-repair-001-01/ui-observation.md",
+              "sha256": "sha256:5afdf906d95989cce122df0375fa6f057c6d10e288087e8b3d992837d1a427ef",
+              "kind": "runtime_trace",
+              "source_revision": "sha256:c234f60e4c50891994fe4312212db62071a503a86d16827a01820c21bc0f53bb",
+              "sanitized": true,
+              "locator": "recorded runtime evidence",
+              "observation_id": "obs-ef1-repair-001-01",
+              "flow_id": "EF-1",
+              "captured_at": "2026-12-09T09:55:09.709451+07:00",
+              "target_ids": [
+                "terminal_outcome"
+              ]
+            }
+          ],
+          "source_findings": [],
+          "observation_id": "obs-ef1-repair-001-01",
+          "required_runtime_kinds": [
+            "runtime_trace"
+          ],
+          "evidence_requirement_rationale": "Recorded runtime evidence supports this verdict.",
+          "unavailable_reason": "Missing valid sessionId/sessionAccessToken runtime context."
+        },
+        "result": "not_evaluable"
+      }
+    ]
+  }
+}

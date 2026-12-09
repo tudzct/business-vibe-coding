@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "operation": "source_generation",
+  "uc_id": "UC-02",
+  "run_id": "UC-02-GPT-6-Luna",
+  "configuration_id": "CFG-UC-02-GPT-6-Luna",
+  "configuration_checksum": "sha256:ffaa593813030fe7858bc95d7d3d8156eef0d6b617d67bae68d7960a30fcd3ad",
+  "model": "gpt-5.6-luna",
+  "replicate": null,
+  "order": null,
+  "approved_prompt": {
+    "path": "docs/02-construction/coding-prompts/UC-02-coding-prompt.md",
+    "sha256": "sha256:8bf044119876f939e5e6d038d74e13d9824887f02fde8cfc45532e047f2fb73c"
+  },
+  "current_input_hash": "sha256:6c76565813dbac2755fd893b33a30bf290646489c78086e26362e7944607a843",
+  "predecessor_hash": null,
+  "null_field_reason": "replicate, order and predecessor hash were not emitted by the permitted active-run validation output"
+}

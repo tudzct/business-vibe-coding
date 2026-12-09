@@ -133,7 +133,7 @@ def accepted_summary(run):
                 causes = list(original.get("caused_by_defect_ids", []))
                 if mode == "researcher_result":
                     causes = [defect["defect_id"] for defect in run.get("defects", [])
-                              if defect.get("status") == "open"
+                              if defect.get("status") in {"open", "resolved"}
                               and defect.get("researcher_followup_id") == identity
                               and flow_id in defect.get("affected_flow_ids", [])]
                 require(causes, f"incorrect accepted Flow lacks causing defects: {flow_id}")

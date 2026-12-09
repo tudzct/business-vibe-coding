@@ -1,0 +1,6 @@
+{
+  "flow_id": "BF-1",
+  "url": "http://localhost:8081/?sessionId=11111111-1111-4111-8111-111111111101",
+  "ui_action": "Entered Alex Morgan, clicked Go Live",
+  "observed_ui_result": "Displayed pre-join UI and client alert: The session context is unavailable. Open the session link again and retry. (webview_browser cannot inject sessionStorage.sessionAccessToken)"
+}

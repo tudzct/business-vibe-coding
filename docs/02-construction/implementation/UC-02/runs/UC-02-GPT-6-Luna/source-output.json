@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "operation": "source_generation",
+  "uc_id": "UC-02",
+  "run_id": "UC-02-GPT-6-Luna",
+  "segment_id": "source-generation-UC-02-GPT-6-Luna-20261208-01",
+  "source_revision_at_start": "sha256:6c76565813dbac2755fd893b33a30bf290646489c78086e26362e7944607a843",
+  "source_revision_at_end_boundary": "sha256:e81aab86307171c59c45b67f10d3de0f06491df21326b97db72efd158223fa20",
+  "final_validated_source_revision": "sha256:38b27f8f743e9ec3576cb9976d6011dbd8a9557ee0fa85d59b69d609786de3f8",
+  "timing": {
+    "start": "2026-12-08T22:09:38.274+07:00",
+    "end": "2026-12-08T22:18:28.841+07:00"
+  },
+  "changed_files": [
+    "finalsource/be/src/app.module.ts",
+    "finalsource/be/src/common/filters/http-exception.filter.ts",
+    "finalsource/be/src/main.ts",
+    "finalsource/be/src/modules/session-join/session-access-token.strategy.ts",
+    "finalsource/be/src/modules/session-join/session-join.controller.ts",
+    "finalsource/be/src/modules/session-join/session-join.dto.ts",
+    "finalsource/be/src/modules/session-join/session-join.module.ts",
+    "finalsource/be/src/modules/session-join/session-join.service.ts",
+    "finalsource/be/src/modules/session-join/session.entity.ts",
+    "finalsource/be/src/types/passport-jwt.d.ts",
+    "finalsource/fe/src/App.tsx",
+    "finalsource/fe/src/index.css",
+    "finalsource/fe/src/previewService.ts",
+    "finalsource/fe/src/sessionApi.ts"
+  ],
+  "checks": [
+    { "command": "npm run lint", "workspace": "finalsource/be", "status": "passed" },
+    { "command": "npm run build", "workspace": "finalsource/be", "status": "passed" },
+    { "command": "npm run lint", "workspace": "finalsource/fe", "status": "passed" },
+    { "command": "npm run build", "workspace": "finalsource/fe", "status": "passed" }
+  ],
+  "dependency_bootstrap": {
+    "command": "npm ci --ignore-scripts",
+    "status": "passed",
+    "audit_warning": "npm reported dependency vulnerabilities; no audit fix was run"
+  },
+  "post_boundary_remediation": [
+    "Added the local passport-jwt declaration required by the installed package.",
+    "Removed an unused backend import.",
+    "Converted an empty frontend interface to a type alias."
+  ]
+}

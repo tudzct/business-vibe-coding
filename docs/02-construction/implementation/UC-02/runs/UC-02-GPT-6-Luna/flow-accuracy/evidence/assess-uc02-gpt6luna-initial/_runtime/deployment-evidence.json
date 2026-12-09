@@ -1,0 +1,25 @@
+{
+  "compose_project": "application-baseline",
+  "source_revision": "sha256:38b27f8f743e9ec3576cb9976d6011dbd8a9557ee0fa85d59b69d609786de3f8",
+  "source_output_artifact": "docs/02-construction/implementation/UC-02/runs/UC-02-GPT-6-Luna/source-output.json",
+  "services": [
+    {
+      "name": "backend",
+      "container_id": "6a0db5e06277",
+      "image_id": "sha256:ae81bd5f8feb933b4663eec0bbd8939dbe3407cd61b79f59e4539f64ccc01464",
+      "state": "running (healthy)"
+    },
+    {
+      "name": "frontend",
+      "container_id": "2a07607154ca",
+      "image_id": "sha256:dd0a12c0fcfb8ef62b7bc45cc5a769c65dd6cfe8fc1b865559e2387983971962",
+      "state": "running (healthy)"
+    },
+    {
+      "name": "database",
+      "container_id": "d7e3a30ba40c",
+      "image_id": "sha256:b3b90af2a6552ae30c266fdb7d5dd55f3afb72404bb78d37fe8a23eb857fd3fb",
+      "state": "running (healthy)"
+    }
+  ]
+}
