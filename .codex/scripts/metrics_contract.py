@@ -3,6 +3,7 @@
 import hashlib
 import json
 import os
+import re
 import tempfile
 from contextlib import contextmanager
 from datetime import datetime
@@ -21,6 +22,14 @@ ROOT = Path(__file__).resolve().parents[2]
 def require(condition, message):
     if not condition:
         raise ValueError(message)
+
+
+def neutralize_baseline_error(exc):
+    """Mask internal business-rule baseline details from prompt/source script errors."""
+    msg = str(exc)
+    if re.search(r"business[-_ ]?rule|\bbr\b|br[_-]baseline|ordered_br_ids", msg, re.I):
+        return "prepared configuration validation failed"
+    return msg
 
 
 def digest(raw):

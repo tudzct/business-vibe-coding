@@ -6,7 +6,8 @@ import json
 import sys
 from pathlib import Path
 
-from metrics_contract import ROOT, current_source_revision, digest, epoch, require, validate_canonical_path, writable, validate_metrics
+from metrics_contract import (ROOT, current_source_revision, digest, epoch, neutralize_baseline_error, require,
+                              validate_canonical_path, writable, validate_metrics)
 from validate_experiment_configuration import (configured_business_rule_baseline, frozen_uc_api_ids,
                                                 read_configuration_json as read_json, validate)
 from flow_baseline_contract import validate_baseline as validate_flow_baseline
@@ -42,34 +43,33 @@ def check_pinned_evidence(path, config, checksum):
 
 
 def check_baselines(uc):
-    result, source_raw, business_rule_path = {}, None, None
-    for field, kind in (("business_rule_baseline", "business-rule-baseline"), ("flow_baseline", "flow-baseline")):
+    result, source_raw = {}, None
+    for field, kind, label in (("business_rule_baseline", "business-rule-baseline", "prepared configuration"),
+                               ("flow_baseline", "flow-baseline", "prepared configuration")):
         value = uc.get(field)
-        require(isinstance(value, str) and value.strip(), f"missing {field}")
+        require(isinstance(value, str) and value.strip(), f"missing {label}")
         path = writable(ROOT / value)
         require(path.is_relative_to(ROOT / "docs/02-construction/implementation" / uc["uc_id"]),
-                f"{field} must belong to the selected UC")
-        require(path.is_file(), f"missing {field}: {value}; prepare this input outside generation")
+                f"{label} must belong to the selected UC")
+        require(path.is_file(), f"missing {label}; prepare this configuration outside generation")
         data = read_json(path)
         require(data.get("status") == "Frozen" and data.get("artifact_type") == kind
-                and data.get("uc_id") == uc["uc_id"], f"invalid {field} identity/status")
+                and data.get("uc_id") == uc["uc_id"], f"invalid {label} identity/status")
         if field == "business_rule_baseline":
             data = configured_business_rule_baseline(uc, uc["uc_id"])
             epoch(data.get("frozen_at"))
-            business_rule_path = data["business_rule_path"]
+            require(isinstance(data.get("business_rule_path"), str) and data["business_rule_path"],
+                    "prepared configuration entry missing")
         else:
             validate_flow_baseline(data)
             source_raw = writable(ROOT / data["use_case_path"]).read_bytes()
         result[field] = "valid"
-    require(source_raw is not None, "flow baseline UC source missing")
-    require(isinstance(business_rule_path, str) and business_rule_path,
-            "business-rule specification path missing")
+    require(source_raw is not None, "configured UC source missing")
     contracts = uc.get("api_contracts")
     require(isinstance(contracts, list), "configured API contracts must be an array")
     configured_ids = [entry.get("api_id") for entry in contracts]
     require(configured_ids == frozen_uc_api_ids(source_raw), "configuration/frozen UC API contract order mismatch")
     result["api_contracts"] = contracts
-    result["business_rule_path"] = business_rule_path
     return result
 
 
@@ -114,7 +114,7 @@ def check_canonical(run, config, assignment, uc, stage):
     business = run.get("business_rules")
     baseline = read_json(writable(ROOT / uc["business_rule_baseline"]))
     require(isinstance(business, dict) and business.get("baseline") == uc["business_rule_baseline"]
-            and business.get("ordered_br_ids") == baseline.get("ordered_br_ids"), "canonical BR baseline/IDs mismatch")
+            and business.get("ordered_br_ids") == baseline.get("ordered_br_ids"), "canonical configuration mismatch")
     expected_activation = f"docs/02-construction/implementation/{run['uc_id']}/runs/{run['run_id']}/run-activation.json"
     require(run["experiment_configuration"].get("run_activation") in (None, expected_activation),
             "canonical activation path mismatch")
@@ -221,7 +221,6 @@ def preflight(uc_id, configuration=None, run_id=None, run_json=None,
     result["prepared_inputs"] = "valid"
     if stage == "prompt":
         result["api_contracts"] = validated_inputs["api_contracts"]
-        result["business_rule_path"] = validated_inputs["business_rule_path"]
         result["figma_dataset_version"] = data["figma_dataset"]["dataset_version"]
     return result
 
@@ -243,4 +242,4 @@ if __name__ == "__main__":
     try:
         main()
     except (OSError, ValueError, TypeError, KeyError, AttributeError) as exc:
-        raise SystemExit(f"configuration preflight blocked: {exc}")
+        raise SystemExit(f"configuration preflight blocked: {neutralize_baseline_error(exc)}")

@@ -7,7 +7,7 @@ import re
 import sys
 from pathlib import Path
 
-from metrics_contract import ROOT, digest, read_json, require, writable, epoch
+from metrics_contract import ROOT, digest, neutralize_baseline_error, read_json, require, writable, epoch
 from validate_experiment_configuration import validate as validate_configuration
 
 
@@ -67,7 +67,7 @@ def configured_business_rule_section():
     _, body, headings = prompt_metadata(template)
     sections = [section for section in headings
                 if re.search(r"(?m)^###\s+Business Rule:", prompt_section(body, section))]
-    require(len(sections) <= 1, "configured template has ambiguous Business Rule sections")
+    require(len(sections) <= 1, "configured prompt template has ambiguous rule sections")
     return sections[0] if sections else None
 
 
@@ -88,7 +88,7 @@ def validate_prompt(configuration, uc_id, run_id, prompt, activation=None, allow
     template_meta, _, _ = prompt_metadata(template)
     require(set(meta) == set(template_meta),
             "prompt metadata fields must match configured template exactly")
-    require(meta.get("artifact_type") == "business-coding-prompt"
+    require(meta.get("artifact_type") == "coding-prompt"
             and meta.get("uc_id") == uc_id, "prompt UC/type mismatch")
     require(meta.get("status") in ({"Draft", "Approved"} if allow_draft else {"Approved"}), "prompt approval status mismatch")
     require(headings == configured_headings(), "prompt sections must match configured template exactly")
@@ -96,14 +96,14 @@ def validate_prompt(configuration, uc_id, run_id, prompt, activation=None, allow
     uc = config["use_case"]
     require(uc.get("uc_id") == uc_id, "configuration/prompt UC mismatch")
     baseline = read_json(writable(ROOT / uc["business_rule_baseline"]))
-    require(baseline.get("status") == "Frozen" and baseline.get("uc_id") == uc_id, "BR baseline identity mismatch")
+    require(baseline.get("status") == "Frozen" and baseline.get("uc_id") == uc_id, "prepared configuration identity mismatch")
     flow_baseline = read_json(writable(ROOT / uc["flow_baseline"]))
     require(flow_baseline.get("status") == "Frozen" and flow_baseline.get("uc_id") == uc_id,
-            "flow baseline identity mismatch")
+            "prepared configuration identity mismatch")
     business_rule_section = configured_business_rule_section()
     if business_rule_section is not None:
         require(business_rule_ids(body, business_rule_section) == baseline.get("ordered_br_ids"),
-                "configured Business Rule inventory/order mismatch")
+                "configured prompt rule inventory/order mismatch")
     reference = {"path": prompt.relative_to(ROOT).as_posix(), "sha256": digest(prompt.read_bytes())}
     if activation is not None:
         receipt = read_json(writable(activation))
@@ -134,4 +134,4 @@ if __name__ == "__main__":
     try:
         main()
     except (OSError, ValueError, TypeError, KeyError) as exc:
-        raise SystemExit(f"prompt contract error: {exc}")
+        raise SystemExit(f"prompt contract error: {neutralize_baseline_error(exc)}")
