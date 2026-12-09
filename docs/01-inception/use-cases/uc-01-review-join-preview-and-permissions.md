@@ -67,8 +67,8 @@ EF-1: Device access unavailable
 
 ### Related UI
 
-- Broadcaster Preview 6007:51245.
-- Video Conferencing Desktop Preview 6066:89727.
+- Live Streaming Broadcaster Preview (`6007:51246` A/V Muted `"Go Live"`, `6007:51266` Permission Denied Dialog, `6007:51296` Permission, `6007:51317` Device Menu) — used for `HOST` and `BROADCASTER` roles.
+- Video Conferencing Desktop Preview (`6066:89729` A/V Muted `"Join Now"`, `6066:89749` Permission Denied Dialog, `6066:89779` Permission) — used for `VIEWER` and `STAGE_PARTICIPANT` roles.
 
 ### Related API IDs
 
@@ -76,7 +76,7 @@ None.
 
 ### Notes
 
-Desktop-only viewport scope; mobile preview is out of scope.
+Desktop-only viewport scope; mobile preview is out of scope. Frame mapping follows `PreviewCommand.role`: `HOST` and `BROADCASTER` map to the Live Streaming Broadcaster Preview variant (`"Go Live"`), while `VIEWER` and `STAGE_PARTICIPANT` map to the Video Conferencing Desktop Preview variant (`"Join Now"`).
 
 ## UML Model
 

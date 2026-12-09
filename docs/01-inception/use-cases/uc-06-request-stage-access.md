@@ -68,9 +68,7 @@ EF-1: Stage request fails
 
 ### Related UI
 
-- Live Streaming Viewer 6007:51397.
-- Live Streaming Desktop Features 6007:86770.
-- Live Streaming Mobile Features 6012:90506.
+- Live Streaming Desktop Features (`6007:87266` Join / Stage Invitation Prompt, `6007:87261` Notification, `6007:87286` Joined).
 
 ### Related API IDs
 
@@ -79,7 +77,7 @@ API-SESSION-STATE.
 
 ### Notes
 
-The shared model defines trusted context, persistence mapping, and query helpers. Server mutation execution uses MutationGateway. API command dispatch selects the named operation. Read operations have no domain writes.
+Desktop-only viewport scope; mobile UI is out of scope. Stage-access requests and withdrawals are initiated via the bottom-bar hand-raise control, while `6007:87266` illustrates the stage-join preview modal (`"You’re invited to join the stage"`, `"Decline"`, `"Join Now"`), `6007:87261` shows the raised-hand notification state, and `6007:87286` shows the joined on-stage view. The shared model defines trusted context, persistence mapping, and query helpers. Server mutation execution uses MutationGateway. API command dispatch selects the named operation. Read operations have no domain writes.
 
 ## UML Model
 

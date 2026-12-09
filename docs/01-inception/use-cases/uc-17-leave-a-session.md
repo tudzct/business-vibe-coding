@@ -69,10 +69,8 @@ EF-1: Session departure fails
 
 ### Related UI
 
-- Live Streaming Desktop Features 6007:86770.
-- Video Conferencing Desktop Features 6007:55138.
-- Live Streaming Mobile Features 6012:90506.
-- Video Conferencing Mobile Features 6012:52233.
+- Video Conferencing Desktop Features (`6007:58149` Leave Session Dialog, `6007:58163` Left `"You left the meeting"`) — used for video conference sessions.
+- Live Streaming Desktop Features (`6007:87165` Leave Session Dialog, `6007:87163` Left `"You left the stream"`) — used for live stream sessions.
 
 ### Related API IDs
 
@@ -81,7 +79,7 @@ API-SESSION-STATE.
 
 ### Notes
 
-The shared model defines trusted context, persistence mapping, and query helpers. Server mutation execution uses MutationGateway. API command dispatch selects the named operation. Read operations have no domain writes.
+Desktop-only viewport scope; mobile UI is out of scope. Dialog and post-leave copy follow session kind (`"You left the meeting"` for video conferencing vs `"You left the stream"` for live streaming); the `"Rejoin"` button shown on `6007:58163`/`6007:87163` is design-only outside UC-17 departure scope. The shared model defines trusted context, persistence mapping, and query helpers. Server mutation execution uses MutationGateway. API command dispatch selects the named operation. Read operations have no domain writes.
 
 ## UML Model
 

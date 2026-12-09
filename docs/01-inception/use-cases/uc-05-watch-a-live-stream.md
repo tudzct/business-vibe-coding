@@ -66,8 +66,8 @@ EF-1: Live-session representation unavailable
 
 ### Related UI
 
-- Live Streaming Viewer 6007:51397.
-- Live Streaming Mobile Preview 6012:44409.
+- Live Streaming Desktop Features (`6007:87420` Playing, `6007:87410` Empty Session / Viewer Menu, `6007:87425` Paused).
+- Live Streaming Desktop Preview (`6007:51398` Live Preview).
 
 ### Related API IDs
 
@@ -76,7 +76,7 @@ API-SESSION-STATE.
 
 ### Notes
 
-The shared model defines trusted context, persistence mapping, and query helpers. Server mutation execution uses MutationGateway. API command dispatch selects the named operation. Read operations have no domain writes.
+Desktop-only viewport scope; mobile UI is out of scope. The shared model defines trusted context, persistence mapping, and query helpers. Server mutation execution uses MutationGateway. API command dispatch selects the named operation. Read operations have no domain writes.
 
 ## UML Model
 

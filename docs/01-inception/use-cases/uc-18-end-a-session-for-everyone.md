@@ -68,10 +68,8 @@ EF-1: Session termination fails
 
 ### Related UI
 
-- Live Streaming Desktop Features 6007:86770.
-- Video Conferencing Desktop Features 6007:55138.
-- Live Streaming Mobile Features 6012:90506.
-- Video Conferencing Mobile Features 6012:52233.
+- Video Conferencing Desktop Features (`6007:58165` End Session Dialog, `6007:58147` Ended `"Session ended"`) — used for video conference sessions.
+- Live Streaming Desktop Features (`6007:87132` End Session Dialog, `6007:87130` Ended `"Stream ended"`) — used for live stream sessions.
 
 ### Related API IDs
 
@@ -80,7 +78,7 @@ API-SESSION-STATE.
 
 ### Notes
 
-The shared model defines trusted context, persistence mapping, and query helpers. Server mutation execution uses MutationGateway. API command dispatch selects the named operation. Read operations have no domain writes.
+Desktop-only viewport scope; mobile UI is out of scope. Dialog and post-end copy follow session kind (`"Session ended"` for video conferencing vs `"Stream ended"` for live streaming); the `"Restart"` button shown on `6007:58147`/`6007:87130` is design-only outside UC-18 termination scope. The shared model defines trusted context, persistence mapping, and query helpers. Server mutation execution uses MutationGateway. API command dispatch selects the named operation. Read operations have no domain writes.
 
 ## UML Model
 

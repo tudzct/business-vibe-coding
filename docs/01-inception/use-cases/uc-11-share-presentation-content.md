@@ -73,10 +73,8 @@ EF-1: Content sharing fails
 
 ### Related UI
 
-- Live Streaming Desktop Features 6007:86770.
-- Video Conferencing Desktop Features 6007:55138.
-- Video Conferencing Desktop Layouts 6007:77656.
-- Video Conferencing Mobile Features 6012:52233.
+- Video Conferencing Desktop Features & Layouts (`6007:58057` Share Screen Menu, `6007:58063` Share PDF, `6007:58070` Share Screen, `6007:77993` Single Screenshare) — used when `SessionKind::VIDEO_CONFERENCE`.
+- Live Streaming Desktop Features (`6007:87336` Share PDF, `6007:87343` Share Screen) — used when `SessionKind::LIVE_STREAM`.
 
 ### Related API IDs
 
@@ -85,7 +83,7 @@ API-SESSION-STATE.
 
 ### Notes
 
-The shared model defines trusted context, persistence mapping, and query helpers. Server mutation execution uses MutationGateway. API command dispatch selects the named operation. Read operations have no domain writes.
+Desktop-only viewport scope; mobile UI is out of scope. Share frame variants follow `SessionKind`: `VIDEO_CONFERENCE` uses the Video Conferencing (`REC`) share frames and `LIVE_STREAM` uses the Live Streaming (`LIVE`) share frames. The shared model defines trusted context, persistence mapping, and query helpers. Server mutation execution uses MutationGateway. API command dispatch selects the named operation. Read operations have no domain writes.
 
 ## UML Model
 

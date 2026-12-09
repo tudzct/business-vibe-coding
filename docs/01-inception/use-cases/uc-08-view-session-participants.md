@@ -66,10 +66,7 @@ EF-1: Participant list unavailable
 
 ### Related UI
 
-- Live Streaming Desktop Features 6007:86770.
-- Video Conferencing Desktop Features 6007:55138.
-- Live Streaming Mobile Features 6012:90506.
-- Video Conferencing Mobile Features 6012:52233.
+- Video Conferencing Desktop Features (`6007:58204` Default Participants Panel, `6007:58211` Participant Menu, `6007:58218` Group Menu).
 
 ### Related API IDs
 
@@ -78,7 +75,7 @@ API-SESSION-STATE.
 
 ### Notes
 
-The shared model defines trusted context, persistence mapping, and query helpers. Server mutation execution uses MutationGateway. API command dispatch selects the named operation. Read operations have no domain writes.
+Desktop-only viewport scope; mobile UI is out of scope. Participant management actions inside `6007:58211`/`6007:58218` outside viewing participants remain design-only within UC-08 or belong to separate UCs. The shared model defines trusted context, persistence mapping, and query helpers. Server mutation execution uses MutationGateway. API command dispatch selects the named operation. Read operations have no domain writes.
 
 ## UML Model
 

@@ -68,7 +68,7 @@ EF-1: Background preference cannot be applied
 
 ### Related UI
 
-- Virtual Background 6026:1184329.
+- Live Streaming Desktop Preview (`6026:1184330` Preview without background, `6026:1184356` Preview with Virtual Background panel).
 
 ### Related API IDs
 
@@ -79,7 +79,7 @@ API-SESSION-STATE.
 
 ### Notes
 
-The shared model defines trusted context, persistence mapping, and query helpers. Server mutation execution uses MutationGateway. API command dispatch selects the named operation. Read operations have no domain writes.
+Desktop-only viewport scope; mobile UI is out of scope. The shared model defines trusted context, persistence mapping, and query helpers. Server mutation execution uses MutationGateway. API command dispatch selects the named operation. Read operations have no domain writes.
 
 Preference updates are handled by PreferenceService.update. Field-presence guards determine which values change. Client-local preview operations do not call this server operation.
 

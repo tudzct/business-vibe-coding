@@ -68,10 +68,7 @@ EF-1: Message creation fails
 
 ### Related UI
 
-- Live Streaming Desktop Features 6007:86770.
-- Video Conferencing Desktop Features 6007:55138.
-- Live Streaming Mobile Features 6012:90506.
-- Video Conferencing Mobile Features 6012:52233.
+- Video Conferencing Desktop Features (`6007:58181` Messages & Pinned, `6007:58174` Empty Chat, `6007:58188` New Messages).
 
 ### Related API IDs
 
@@ -80,7 +77,7 @@ API-CHAT-MESSAGE-LIST.
 
 ### Notes
 
-The shared model defines trusted context, persistence mapping, and query helpers. Server mutation execution uses MutationGateway. API command dispatch selects the named operation. Read operations have no domain writes.
+Desktop-only viewport scope; mobile UI is out of scope. Message pinning/moderation options outside sending and viewing messages remain design-only within UC-09. The shared model defines trusted context, persistence mapping, and query helpers. Server mutation execution uses MutationGateway. API command dispatch selects the named operation. Read operations have no domain writes.
 
 ## UML Model
 

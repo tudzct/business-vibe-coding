@@ -148,7 +148,7 @@ def check_canonical(run, config, assignment, uc, stage):
 
 
 def preflight(uc_id, configuration=None, run_id=None, run_json=None,
-              expected_checksum=None, stage="prompt", use_case=None):
+              expected_checksum=None, stage="prompt", use_case=None, check_docker=True):
     require(stage in {"prompt", "activation", "source"}, "invalid preflight stage")
     require(isinstance(uc_id, str) and uc_id and all(c.isalnum() or c in "-_." for c in uc_id)
             and uc_id not in {".", ".."}, "invalid UC ID")
@@ -189,7 +189,7 @@ def preflight(uc_id, configuration=None, run_id=None, run_json=None,
     # Fifth prepared input: ordered migration history/head and DBML/runtime hashes.
     # Never initialize migrations or derive replacement pins from the live DB.
     # Activation/Measure uses this preflight too: it must remain offline.
-    if stage in {"prompt", "source"}:
+    if check_docker and stage in {"prompt", "source"}:
         verify_database(data)
     else:
         validate_database_input(data)

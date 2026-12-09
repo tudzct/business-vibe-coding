@@ -67,10 +67,9 @@ EF-1: Session cannot be joined
 
 ### Related UI
 
-- Broadcaster Preview 6007:51245.
-- Video Conferencing Desktop Preview 6066:89727.
-- Live Streaming Mobile Preview 6012:44409.
-- Video Conferencing Mobile Preview 6066:89005.
+- Video Conferencing Desktop Preview (`6066:89824` Details Filled `"Join Now"`) — used when `SessionKind::VIDEO_CONFERENCE`.
+- Live Streaming Broadcaster Preview (`6007:51341` Details Filled `"Go Live"`, `6007:51391` Starting `"Going live..."`) — used when `SessionKind::LIVE_STREAM` for `HOST` and `BROADCASTER` roles.
+- Live Streaming Viewer Preview (`6007:51418` Details Filled `"Join Now"`) — used when `SessionKind::LIVE_STREAM` for `VIEWER` and `STAGE_PARTICIPANT` roles.
 
 ### Related API IDs
 
@@ -79,7 +78,7 @@ API-SESSION-STATE.
 
 ### Notes
 
-The shared model defines trusted context, persistence mapping, and query helpers. Server mutation execution uses MutationGateway. API command dispatch selects the named operation. Read operations have no domain writes.
+Desktop-only viewport scope; mobile UI is out of scope. Preview join action label follows `SessionKind` and `ParticipantRole`: `LIVE_STREAM` broadcasters use `"Go Live"`, whereas `VIDEO_CONFERENCE` participants and `LIVE_STREAM` viewers use `"Join Now"`. The shared model defines trusted context, persistence mapping, and query helpers. Server mutation execution uses MutationGateway. API command dispatch selects the named operation. Read operations have no domain writes.
 
 ## UML Model
 

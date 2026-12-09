@@ -69,8 +69,7 @@ EF-1: Stream stop fails
 
 ### Related UI
 
-- Live Streaming Desktop Features 6007:86770.
-- Live Streaming Mobile Features 6012:90506.
+- Live Streaming Desktop Features (`6007:87446` End Dialog, `6007:87130` Ended).
 
 ### Related API IDs
 
@@ -79,7 +78,7 @@ API-SESSION-STATE.
 
 ### Notes
 
-The shared model defines trusted context, persistence mapping, and query helpers. Server mutation execution uses MutationGateway. API command dispatch selects the named operation. Read operations have no domain writes.
+Desktop-only viewport scope; mobile UI is out of scope. The `"Restart"` control displayed in `6007:87130` (*Ended*) is visual/design-only within UC-04 and does not execute stream restart behavior here. The shared model defines trusted context, persistence mapping, and query helpers. Server mutation execution uses MutationGateway. API command dispatch selects the named operation. Read operations have no domain writes.
 
 ## UML Model
 

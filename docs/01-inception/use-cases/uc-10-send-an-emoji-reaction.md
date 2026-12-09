@@ -68,8 +68,8 @@ EF-1: Reaction creation fails
 
 ### Related UI
 
-- Video Conferencing Desktop Features 6007:55138.
-- Component evidence: Modal/Emoji Reactions.
+- Video Conferencing Desktop Features (`6007:58047` Reactions).
+- Component evidence: Modal / Emoji Reactions (`6045:42131`).
 
 ### Related API IDs
 
@@ -78,7 +78,7 @@ API-SESSION-STATE.
 
 ### Notes
 
-The shared model defines trusted context, persistence mapping, and query helpers. Server mutation execution uses MutationGateway. API command dispatch selects the named operation. Read operations have no domain writes.
+Desktop-only viewport scope; mobile UI is out of scope. The shared model defines trusted context, persistence mapping, and query helpers. Server mutation execution uses MutationGateway. API command dispatch selects the named operation. Read operations have no domain writes.
 
 ## UML Model
 

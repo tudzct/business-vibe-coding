@@ -68,9 +68,8 @@ EF-1: Device preference cannot be applied
 
 ### Related UI
 
-- Settings 6007:51132.
-- Video Conferencing Desktop Preview 6066:89727.
-- Video Conferencing Mobile Preview 6066:89005.
+- Live Streaming Desktop Preview (`6007:51133` Device Settings modal, `6007:51161` Device Notifications).
+- Video Conferencing Desktop Preview (`6066:89800` Device Selection Menu).
 
 ### Related API IDs
 
@@ -80,7 +79,7 @@ API-SESSION-STATE.
 
 ### Notes
 
-The shared model defines trusted context, persistence mapping, and query helpers. Server mutation execution uses MutationGateway. API command dispatch selects the named operation. Read operations have no domain writes.
+Desktop-only viewport scope; mobile UI is out of scope. The shared model defines trusted context, persistence mapping, and query helpers. Server mutation execution uses MutationGateway. API command dispatch selects the named operation. Read operations have no domain writes.
 
 Preference updates are handled by PreferenceService.update. Field-presence guards determine which values change. Client-local preview operations do not call this server operation.
 

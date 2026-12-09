@@ -81,9 +81,8 @@ EF-1: Focus preference update fails
 
 ### Related UI
 
-- Video Conferencing Desktop Features 6007:55138.
-- Video Conferencing Mobile Layouts 6012:78022.
-- Component evidence: Panel/Tile Menu 6073:15912, including Pin Tile for Myself and Spotlight Tile for Everyone.
+- Video Conferencing Desktop Features (`6007:57911` Remote Tile: Spotlighted, `6007:57904` Remote Tile: Menu, `6007:58234` 2 peers).
+- Component evidence: Panel/Tile Menu (`6073:21769` Tile Menu, including `"Pin Tile for Myself"` and `"Spotlight Tile for Everyone"`).
 
 ### Related API IDs
 
@@ -94,7 +93,7 @@ API-SESSION-STATE.
 
 ### Notes
 
-The shared model defines trusted context, persistence mapping, and query helpers. Server mutation execution uses MutationGateway. API command dispatch selects the named operation. Read operations have no domain writes.
+Desktop-only viewport scope; mobile UI is out of scope. Other menu actions displayed in `6007:57904` or `6073:21769` (such as `"Change Name"`, `"Minimise Your Tile"`, and `"Mute Audio"`) are design-only controls outside UC-15 scope. The shared model defines trusted context, persistence mapping, and query helpers. Server mutation execution uses MutationGateway. API command dispatch selects the named operation. Read operations have no domain writes.
 
 Personal pin updates are handled by PreferenceService.update. Shared session spotlight updates are handled by SpotlightService.update. Client-local preview operations do not call either server operation.
 

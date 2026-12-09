@@ -68,9 +68,7 @@ EF-1: Recording control fails
 
 ### Related UI
 
-- Video Conferencing Desktop Features 6007:55138.
-- Live Streaming Mobile Features 6012:90506.
-- Video Conferencing Mobile Features 6012:52233.
+- Video Conferencing Desktop Features (`6007:57969` Recording, `6007:57964` Default, `6007:57974` Starting, `6007:57979` Stop Recording dialog).
 
 ### Related API IDs
 
@@ -79,7 +77,7 @@ API-SESSION-STATE.
 
 ### Notes
 
-The shared model defines trusted context, persistence mapping, and query helpers. Server mutation execution uses MutationGateway. API command dispatch selects the named operation. Read operations have no domain writes.
+Desktop-only viewport scope; mobile UI is out of scope. The shared model defines trusted context, persistence mapping, and query helpers. Server mutation execution uses MutationGateway. API command dispatch selects the named operation. Read operations have no domain writes.
 
 ## UML Model
 

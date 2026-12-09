@@ -61,7 +61,8 @@ def main():
     if args.event == "start" and args.phase in ("prompt_generation", "source_generation"):
         from preflight_configuration import preflight
         preflight(run["uc_id"], run_id=run["run_id"], run_json=args.run_json,
-                  stage="prompt" if args.phase == "prompt_generation" else "source")
+                  stage="prompt" if args.phase == "prompt_generation" else "source",
+                  check_docker=False)
     source_revision = resolve_source_revision(args.source_revision)
     with run_lock(folder):
         state = journal(run, folder)

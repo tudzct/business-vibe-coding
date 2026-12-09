@@ -69,8 +69,7 @@ EF-1: Stage response fails
 
 ### Related UI
 
-- Live Streaming Desktop Features 6007:86770.
-- Live Streaming Mobile Features 6012:90506.
+- Live Streaming Desktop Features (`6007:87235` Notification, `6007:87241` Notification - Multiple Raise Hand, `6007:87247` Joined, `6007:87253` Participant Menu).
 
 ### Related API IDs
 
@@ -79,7 +78,7 @@ API-SESSION-STATE.
 
 ### Notes
 
-The shared model defines trusted context, persistence mapping, and query helpers. Server mutation execution uses MutationGateway. API command dispatch selects the named operation. Read operations have no domain writes.
+Desktop-only viewport scope; mobile UI is out of scope. The shared model defines trusted context, persistence mapping, and query helpers. Server mutation execution uses MutationGateway. API command dispatch selects the named operation. Read operations have no domain writes.
 
 ## UML Model
 

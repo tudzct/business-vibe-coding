@@ -73,10 +73,8 @@ EF-1: Layout preference update fails
 
 ### Related UI
 
-- Live Streaming Desktop Layouts 6007:96234.
-- Live Streaming Mobile Layouts 6012:102740.
-- Video Conferencing Desktop Layouts 6007:77656.
-- Video Conferencing Mobile Layouts 6012:78022.
+- Live Streaming Desktop Layouts & Features (`6007:96237` 1 peer, `6007:96344` 1 peer, `6007:96540` 1 peer with side panel, `6007:96324` 9 Peers+, `6007:87353` PiP - Default, `6007:87359` PiP - Hover) — used for live stream sessions.
+- Video Conferencing Desktop Layouts & Features (`6007:77668` 2 Peers, `6007:77774` 2 Peers, `6007:77874` 2 Peers with side panel, `6007:78001` Screenshare without Chat, `6007:58080` PiP - Default) — used for video conference sessions.
 
 ### Related API IDs
 
@@ -85,7 +83,7 @@ API-SESSION-STATE.
 
 ### Notes
 
-The shared model defines trusted context, persistence mapping, and query helpers. Server mutation execution uses MutationGateway. API command dispatch selects the named operation. Read operations have no domain writes.
+Desktop-only viewport scope; mobile UI is out of scope. Layout frames follow session type: Live Streaming layouts (`LIVE`) use the Live Streaming Desktop Layouts/PiP frames, whereas Video Conferencing layouts (`REC`) use the Video Conferencing Desktop Layouts/PiP frames. The shared model defines trusted context, persistence mapping, and query helpers. Server mutation execution uses MutationGateway. API command dispatch selects the named operation. Read operations have no domain writes.
 
 Preference updates are handled by PreferenceService.update. Field-presence guards determine which values change. Client-local preview operations do not call this server operation.
 

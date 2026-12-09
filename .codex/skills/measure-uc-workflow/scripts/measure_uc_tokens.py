@@ -92,8 +92,11 @@ def measure(args):
                 "unsupported timing protocol")
         session = analyze_session(extra_session_ids=ledger_session_ids(state, run.get("metrics")))
         current_turns = [t for t in session["turns"] if t["session_id"] == session["session_id"]]
+        require(current_turns, "rollout contains no turns")
+        if args.measurement_turn_id.strip().lower() == "auto":
+            args.measurement_turn_id = current_turns[-1]["turn_id"]
         measurement = find_turn(session, args.measurement_turn_id)
-        require(current_turns and measurement == current_turns[-1] and not measurement["completed"],
+        require(measurement == current_turns[-1] and not measurement["completed"],
                 "measurement ID must identify the current active turn")
         register_session_id(state, session["session_id"])
         ids = [s["turn_id"] for s in selection["turns"]]
@@ -270,7 +273,8 @@ def main():
         sub = commands.add_parser(command)
         sub.add_argument("--run-json", type=Path, required=True)
         sub.add_argument("--selection", type=Path, required=True)
-        sub.add_argument("--measurement-turn-id", required=True)
+        sub.add_argument("--measurement-turn-id", default="auto",
+                         help="Active measurement turn ID, or 'auto' (default) to use the current active turn")
         if command == "close-phase":
             sub.add_argument("--phase", choices=("prompt_generation", "source_generation",
                                                   "sub_prompt_generation"), required=True)

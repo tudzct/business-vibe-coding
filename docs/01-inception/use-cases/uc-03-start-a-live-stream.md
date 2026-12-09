@@ -68,10 +68,8 @@ EF-1: Stream start fails
 
 ### Related UI
 
-- Broadcaster Preview 6007:51245.
-- Live Session 6007:51075.
-- Live Streaming Desktop Features 6007:86770.
-- Live Streaming Mobile Features 6012:90506.
+- Live Streaming Desktop Features (`6007:87452` Go Live, `6007:87457` Live, `6007:87462` Starting, `6007:87294` Session Menu).
+- Live Streaming Desktop Preview (`6007:51102` Details Filled).
 
 ### Related API IDs
 
@@ -80,7 +78,7 @@ API-SESSION-STATE.
 
 ### Notes
 
-The shared model defines trusted context, persistence mapping, and query helpers. Server mutation execution uses MutationGateway. API command dispatch selects the named operation. Read operations have no domain writes.
+Desktop-only viewport scope; mobile UI is out of scope. Secondary actions visible in `6007:87462` or `6007:87294` (such as recording, embed URL, fullscreen, or unrelated settings) are design-only or owned by separate UCs and remain outside UC-03 stream-start behavior. The shared model defines trusted context, persistence mapping, and query helpers. Server mutation execution uses MutationGateway. API command dispatch selects the named operation. Read operations have no domain writes.
 
 ## UML Model
 
