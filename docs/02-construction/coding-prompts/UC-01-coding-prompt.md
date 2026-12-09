@@ -1,6 +1,6 @@
 ---
 artifact_type: business-coding-prompt
-status: Draft
+status: Approved
 uc_id: UC-01
 uc_name: "Review Join Preview and Permissions"
 generated_at: 2026-12-09T12:59:19+07:00

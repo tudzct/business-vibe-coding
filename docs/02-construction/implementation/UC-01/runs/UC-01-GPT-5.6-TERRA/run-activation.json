@@ -1,0 +1,16 @@
+{
+  "artifact_type": "run-activation",
+  "gate_version": 5,
+  "uc_id": "UC-01",
+  "run_id": "UC-01-GPT-5.6-TERRA",
+  "configuration_artifact": "docs/04-experiments/configurations/CFG-UC-01-GPT-5.6-TERRA.json",
+  "configuration_checksum": "sha256:4351d9b11e6961fb06263f06b9becd19b0ea87bf4bfe4509f6f57de6271f1d5d",
+  "activated_at": "2026-12-09T06:08:36.031675Z",
+  "status": "Confirmed",
+  "approved_prompt": {
+    "path": "docs/02-construction/implementation/UC-01/runs/UC-01-GPT-5.6-TERRA/approved-prompt/UC-01-coding-prompt.md",
+    "sha256": "sha256:0e8d4b6aac7f5684bfc33e4fcc72274993012cbce0e2a6f63fbb850c992845fb"
+  },
+  "created_by": "measure_prompt_close",
+  "prompt_close_turn_id": "01a25968-aef3-7f92-93be-57eff83b97f4"
+}

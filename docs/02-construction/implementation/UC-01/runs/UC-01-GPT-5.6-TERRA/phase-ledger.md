@@ -6,7 +6,7 @@ Machine authority: phase-ledger.json. Each turn belongs to one phase.
 
 | Phase | Status | First turn | Measurement boundary (excluded) |
 |---|---|---|---|
-| prompt_generation | open | 01a2595f-24a1-7b13-b010-39f538cedfa8 |  |
+| prompt_generation | closed | 01a2595f-24a1-7b13-b010-39f538cedfa8 | 01a25968-aef3-7f92-93be-57eff83b97f4 |
 | source_generation | not_started |  |  |
 | sub_prompt_generation | not_started |  |  |
 | repair | not_started |  |  |
@@ -17,3 +17,4 @@ Workflow: open
 
 All measurement turns are excluded from phase and workflow metrics.
 
+- `01a25968-aef3-7f92-93be-57eff83b97f4`: close-phase:prompt_generation; last selected turn `01a2595f-24a1-7b13-b010-39f538cedfa8`; evidence `sha256:0b09092507d9cefce30ef3eb361434012c99cb6cc08efba8fce9a9e3a512d869`

@@ -8,8 +8,9 @@
   ],
   "phases": {
     "prompt_generation": {
-      "status": "open",
-      "first_turn_id": "01a2595f-24a1-7b13-b010-39f538cedfa8"
+      "status": "closed",
+      "first_turn_id": "01a2595f-24a1-7b13-b010-39f538cedfa8",
+      "measurement_turn_id": "01a25968-aef3-7f92-93be-57eff83b97f4"
     }
   },
   "segments": [
@@ -42,7 +43,14 @@
       }
     }
   ],
-  "observations": [],
+  "observations": [
+    {
+      "measurement_turn_id": "01a25968-aef3-7f92-93be-57eff83b97f4",
+      "action": "close-phase:prompt_generation",
+      "last_turn_id": "01a2595f-24a1-7b13-b010-39f538cedfa8",
+      "evidence_sha256": "sha256:0b09092507d9cefce30ef3eb361434012c99cb6cc08efba8fce9a9e3a512d869"
+    }
+  ],
   "workflow_status": "open",
   "timing_protocol": "generation_execution_with_separate_sub_prompt_and_repair_v3"
 }
